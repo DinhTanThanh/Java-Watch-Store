@@ -1,0 +1,788 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Hỗ Trợ Concierge - Horologe Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7b7c82",
+                        "surface-container-highest": "#333535",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary": "#2f3035",
+                        "background": "#121414",
+                        "secondary": "#bec6e1",
+                        "surface-container": "#1e2020",
+                        "on-background": "#e2e2e2",
+                        "tertiary-fixed": "#ffe088",
+                        "primary-fixed": "#e2e2e8",
+                        "on-secondary-fixed": "#131b2f",
+                        "on-tertiary-container": "#987900",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-bright": "#38393a",
+                        "tertiary-container": "#171000",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-secondary": "#283045",
+                        "surface": "#121414",
+                        "on-tertiary": "#3c2f00",
+                        "on-secondary-container": "#b0b8d2",
+                        "surface-container-high": "#282a2b",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error": "#690005",
+                        "outline-variant": "#45474b",
+                        "outline": "#909095",
+                        "surface-tint": "#c6c6cc",
+                        "on-surface": "#e2e2e2",
+                        "inverse-primary": "#5d5e63",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#45474b",
+                        "secondary-container": "#41495f",
+                        "surface-dim": "#121414",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-container-low": "#1a1c1c",
+                        "on-primary-fixed": "#1a1c20",
+                        "secondary-fixed": "#dae2fe",
+                        "error": "#ffb4ab",
+                        "primary-container": "#0f1115",
+                        "primary": "#c6c6cc",
+                        "tertiary": "#e9c349",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-edge": "64px",
+                        "gutter": "32px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Lora", "serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "display-xl": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-shadow {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(233, 195, 73, 0.1);
+        }
+
+        /* Custom Scrollbar for Chat Columns */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(233, 195, 73, 0.2);
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(233, 195, 73, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen flex overflow-hidden">
+
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- SideNavBar -->
+<aside class="flex flex-col h-full py-8 bg-primary-container dark:bg-primary-container h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <img alt="Admin User Profile" class="w-10 h-10 rounded-full border border-tertiary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCgpac__lFuGDAVUsM9mym0q_ZU_TqKQXFt2s-DdRksjebYi7GIo0YWfNHcDSFHyfFjSQy309q0klgKatGxkZ0c0WOHCUFjR9H0TYJVyMxj6oEpznXJ1mP3LqVEWi8CTcS6m8Q-6pANXEfMjpmabvn1OsqVyPSjGymBeBiMLFTu008OnwmjNItiliE9oxbLg8dPa0FS5XcyLEKDPdE8-cEpzPlmsSdWpf2s1K5PwnEqvmddi4kD3d9O_FeiWzSo8eCOp4VCp2ETAM"/>
+        <div>
+            <p class="font-label text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="font-body text-xs text-on-surface-variant">Quản lý Excellence</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto pb-10 custom-scrollbar">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <!-- Active Tab: Hỗ Trợ Concierge -->
+            <li>
+                <a class="flex items-center gap-4 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+                    <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlythuonghieu"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">branding_watermark</span> THƯƠNG HIỆU</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhacungcap"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">local_shipping</span> NHÀ CUNG CẤP</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhaphang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span> NHẬP HÀNG</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 bg-surface overflow-hidden pt-20 flex flex-col h-screen">
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Left Sidebar: Chat Sessions List -->
+        <div class="w-80 border-r border-outline-variant/20 bg-primary-container/30 flex flex-col h-full">
+            <div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-primary-container">
+                <h3 class="font-serif text-sm tracking-wider uppercase text-yellow-500">HỘI THOẠI CONCIERGE</h3>
+                <span class="material-symbols-outlined text-yellow-600">forum</span>
+            </div>
+            
+            <!-- Search bar -->
+            <div class="p-3 border-b border-outline-variant/10 bg-primary-container/20">
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-500">search</span>
+                    <input type="text" id="searchUser" placeholder="Tìm kiếm khách hàng..." onkeyup="filterUsers()" class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-DEFAULT pl-9 pr-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary/20 placeholder-gray-600 transition-all"/>
+                </div>
+            </div>
+            
+            <!-- Users List Container -->
+            <div id="usersList" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-outline-variant/10">
+                <div class="p-8 text-center text-xs text-gray-500">Đang tải danh sách cuộc trò chuyện...</div>
+            </div>
+        </div>
+
+        <!-- Right Content: Active Chat Area -->
+        <div id="chatBoxContainer" class="flex-1 flex flex-col h-full bg-[#0b0c0e] relative">
+            
+            <!-- Empty State -->
+            <div id="emptyChatState" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#0d0f11]">
+                <div class="w-20 h-20 rounded-full border border-yellow-500/10 flex items-center justify-center mb-6 bg-yellow-500/5 shadow-2xl animate-pulse">
+                    <span class="material-symbols-outlined text-4xl text-yellow-500">support_agent</span>
+                </div>
+                <h3 class="font-serif text-lg tracking-wider text-yellow-500 uppercase mb-2">Trung tâm Chăm sóc Khách hàng</h3>
+                <p class="text-xs text-gray-500 max-w-sm leading-relaxed">Chọn một hội thoại ở danh sách bên trái để bắt đầu tư vấn trực tuyến và hỗ trợ khách hàng của Horologé.</p>
+            </div>
+
+            <!-- Active Chat Pane -->
+            <div id="activeChat" class="flex-1 flex flex-col h-full hidden">
+                <!-- Active Chat Header -->
+                <div class="p-4 border-b border-outline-variant/20 bg-primary-container flex items-center justify-between shadow-md">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-yellow-600/10 border border-yellow-500/30 flex items-center justify-center font-serif text-yellow-500 font-bold" id="activeUserInitials">
+                            C
+                        </div>
+                        <div>
+                            <h4 id="activeUserName" class="font-serif text-sm text-yellow-500 uppercase tracking-wider">Khách Hàng</h4>
+                            <p id="activeUserEmail" class="text-[10px] text-gray-500">email@example.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-[10px] font-serif uppercase tracking-widest text-gray-400">Đang Trực Tuyến</span>
+                    </div>
+                </div>
+
+                <!-- Messages area -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar bg-[#090a0c]">
+                    <!-- Messages will load dynamically -->
+                </div>
+
+                <!-- Input box -->
+                <div class="p-4 border-t border-outline-variant/20 bg-primary-container">
+                    <form id="adminChatForm" onsubmit="sendAdminMessage(event)" class="flex gap-3 m-0">
+                        <input type="hidden" id="activeCustomerId" value=""/>
+                        <input type="text" id="chatInput" placeholder="Nhập câu trả lời tư vấn cho khách hàng..." class="flex-1 bg-surface-container/50 border border-outline-variant/30 rounded-DEFAULT px-4 py-3 text-sm text-on-surface focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary/20 placeholder-gray-500 transition-all" autocomplete="off"/>
+                        <button type="submit" class="px-6 bg-tertiary text-on-tertiary font-serif text-xs tracking-widest uppercase hover:bg-tertiary-fixed-dim transition-colors rounded-DEFAULT flex items-center gap-2 shadow-lg">
+                            Gửi <span class="material-symbols-outlined text-sm">send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+</main>
+
+<!-- Notification Toast Container -->
+<div id="admin-toast-container" class="fixed top-24 right-6 z-50 flex flex-col gap-4 max-w-sm pointer-events-none"></div>
+
+<script>
+    let activeCustomerId = null;
+    let usersData = [];
+    let usersPollInterval = null;
+    let messagesPollInterval = null;
+    let isUserScrolling = false;
+    let usersUnreadStates = {}; // key: customerId, value: unreadCount
+    let activeChatMsgCount = 0; // tracking messages for active conversation
+
+    function playLuxuryChime() {
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const ctx = new AudioContext();
+            
+            function playTone(freq1, freq2, delay, duration) {
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                
+                osc1.type = 'sine';
+                osc2.type = 'sine';
+                
+                osc1.frequency.setValueAtTime(freq1, ctx.currentTime + delay);
+                osc2.frequency.setValueAtTime(freq2, ctx.currentTime + delay);
+                
+                gainNode.gain.setValueAtTime(0, ctx.currentTime + delay);
+                gainNode.gain.linearRampToValueAtTime(0.35, ctx.currentTime + delay + 0.02);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+                
+                osc1.connect(gainNode);
+                osc2.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                
+                osc1.start(ctx.currentTime + delay);
+                osc2.start(ctx.currentTime + delay);
+                
+                osc1.stop(ctx.currentTime + delay + duration);
+                osc2.stop(ctx.currentTime + delay + duration);
+            }
+            
+            // Crystalline luxury ding-ding chime
+            playTone(880, 1320, 0, 1.0); // A5 + E6
+            playTone(1046.5, 1568, 0.12, 1.2); // C6 + G6
+        } catch (e) {
+            console.warn("AudioContext blocked or not supported", e);
+        }
+    }
+
+    function showAdminToast(customerId, name, email, text) {
+        const container = document.getElementById('admin-toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = "pointer-events-auto w-80 bg-[#0F1115] border border-yellow-500/30 rounded-lg shadow-2xl p-4 flex gap-3 transform translate-x-12 opacity-0 transition-all duration-500 hover:border-yellow-500/60";
+        
+        const escapedName = name.replace(/'/g, "\\'");
+        const escapedEmail = email.replace(/'/g, "\\'");
+        const previewText = text && text.length > 50 ? text.substring(0, 47) + "..." : text;
+
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-yellow-500 text-2xl flex-shrink-0">chat</span>
+            <div class="flex-grow min-w-0">
+                <h5 class="font-serif text-xs font-bold text-yellow-500 uppercase tracking-wider truncate">${name}</h5>
+                <p class="text-[11px] text-gray-300 mt-1 leading-normal line-clamp-2">${previewText}</p>
+                <button onclick="handleToastClick(${customerId}, '${escapedName}', '${escapedEmail}', this)" class="mt-2.5 px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-black font-serif text-[9px] tracking-widest uppercase rounded shadow transition-all active:scale-95">
+                    Trò chuyện
+                </button>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-gray-500 hover:text-white transition-colors self-start flex-shrink-0">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        `;
+        
+        container.appendChild(toast);
+        
+        // Animate in
+        setTimeout(() => {
+            toast.classList.remove('translate-x-12', 'opacity-0');
+        }, 50);
+        
+        // Auto-remove after 8 seconds
+        setTimeout(() => {
+            if (toast.parentElement) {
+                toast.classList.add('translate-x-12', 'opacity-0');
+                setTimeout(() => toast.remove(), 500);
+            }
+        }, 8000);
+    }
+
+    function handleToastClick(customerId, name, email, buttonElement) {
+        selectUser(customerId, name, email);
+        if (buttonElement && buttonElement.parentElement && buttonElement.parentElement.parentElement) {
+            buttonElement.parentElement.parentElement.remove();
+        }
+    }
+
+    // Detect if admin is scrolling up in the chat window to pause auto-scroll
+    const chatMessagesContainer = document.getElementById('chatMessages');
+    chatMessagesContainer.addEventListener('scroll', () => {
+        const threshold = 50; // pixels from bottom
+        const isAtBottom = chatMessagesContainer.scrollHeight - chatMessagesContainer.clientHeight - chatMessagesContainer.scrollTop < threshold;
+        isUserScrolling = !isAtBottom;
+    });
+
+    // Delegated click listener for older product cards that query product ID by name
+    if (chatMessagesContainer) {
+        chatMessagesContainer.addEventListener('click', function(e) {
+            const card = e.target.closest('a[data-product-name]');
+            if (card && card.getAttribute('href') === '#') {
+                e.preventDefault();
+                const productName = card.getAttribute('data-product-name');
+                if (!productName) return;
+                
+                card.style.pointerEvents = 'none';
+                card.style.opacity = '0.7';
+                
+                fetch('/api/products/by-name?name=' + encodeURIComponent(productName))
+                    .then(res => {
+                        if (!res.ok) throw new Error('Product not found');
+                        return res.json();
+                    })
+                    .then(data => {
+                        card.style.pointerEvents = '';
+                        card.style.opacity = '';
+                        if (data && data.id) {
+                            window.location.href = '/chitietsanpham?id=' + data.id;
+                        }
+                    })
+                    .catch(err => {
+                        card.style.pointerEvents = '';
+                        card.style.opacity = '';
+                        console.error("Error finding product by name:", err);
+                        window.location.href = '/bosuatap?keyword=' + encodeURIComponent(productName);
+                    });
+            }
+        });
+    }
+
+    // Handle initial loading
+    window.addEventListener('DOMContentLoaded', () => {
+        loadUsersList();
+        // Poll users list every 3 seconds
+        usersPollInterval = setInterval(loadUsersList, 3000);
+    });
+
+    // Clear intervals when leaving page
+    window.addEventListener('beforeunload', () => {
+        if (usersPollInterval) clearInterval(usersPollInterval);
+        if (messagesPollInterval) clearInterval(messagesPollInterval);
+    });
+
+    // Load active chat sessions
+    function loadUsersList() {
+        fetch('/admin/concierge/users')
+            .then(res => {
+                if (res.status === 401) {
+                    window.location.href = '/dangnhap';
+                    return null;
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (!data) return;
+
+                let shouldPlayChime = false;
+                data.forEach(user => {
+                    const prevCount = usersUnreadStates[user.customerId];
+                    if (prevCount !== undefined && user.unreadCount > prevCount) {
+                        if (activeCustomerId !== user.customerId) {
+                            shouldPlayChime = true;
+                            showAdminToast(user.customerId, user.name, user.email, user.lastMessage || 'Tin nhắn mới');
+                        }
+                    }
+                    usersUnreadStates[user.customerId] = user.unreadCount;
+                });
+
+                if (shouldPlayChime) {
+                    playLuxuryChime();
+                }
+
+                usersData = data;
+                renderUsersList();
+            })
+            .catch(err => console.error("Error loading concierge users:", err));
+    }
+
+    // Escape HTML to prevent layout breaks and XSS
+    function escapeHtml(unsafe) {
+        if (!unsafe) return '';
+        return unsafe.toString()
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function processMessageContent(content) {
+        if (!content) return '';
+        // Robust check for the consultation card (matches old max-w-[280px] and new w-72 layouts)
+        const isProductCard = content.indexOf('bg-[#181d1f]') !== -1 && 
+                              (content.indexOf('Kho:') !== -1 || content.indexOf('Đã bán:') !== -1);
+        if (isProductCard) {
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(content, 'text/html');
+                doc.querySelectorAll('script, iframe, object, embed, link, style, base').forEach(s => s.remove());
+                doc.querySelectorAll('*').forEach(el => {
+                    for (let i = el.attributes.length - 1; i >= 0; i--) {
+                        if (el.attributes[i].name.toLowerCase().startsWith('on')) {
+                            el.removeAttribute(el.attributes[i].name);
+                        }
+                    }
+                });
+                
+                const rootEl = doc.body.firstElementChild;
+                if (rootEl) {
+                    const tagName = rootEl.tagName.toLowerCase();
+                    const h5 = rootEl.querySelector('h5');
+                    const productName = h5 ? h5.innerText.trim() : '';
+                    
+                    if (tagName === 'div') {
+                        // Convert old div card to a clickable anchor tag
+                        const aTag = doc.createElement('a');
+                        for (let attr of rootEl.attributes) {
+                            aTag.setAttribute(attr.name, attr.value);
+                        }
+                        while (rootEl.firstChild) {
+                            aTag.appendChild(rootEl.firstChild);
+                        }
+                        aTag.setAttribute('href', '#');
+                        if (productName) {
+                            aTag.setAttribute('data-product-name', productName);
+                        }
+                        aTag.classList.add('cursor-pointer', 'whitespace-normal');
+                        doc.body.replaceChild(aTag, rootEl);
+                    } else if (tagName === 'a') {
+                        rootEl.classList.add('cursor-pointer', 'whitespace-normal');
+                        if (productName && !rootEl.getAttribute('data-product-name')) {
+                            rootEl.setAttribute('data-product-name', productName);
+                        }
+                    }
+                }
+                return doc.body.innerHTML;
+            } catch (e) {
+                return escapeHtml(content);
+            }
+        }
+        return escapeHtml(content);
+    }
+
+    // Render list of active chat sessions
+    function renderUsersList() {
+        const listContainer = document.getElementById('usersList');
+        const searchQuery = document.getElementById('searchUser').value.toLowerCase().trim();
+        
+        let filtered = usersData;
+        if (searchQuery) {
+            filtered = usersData.filter(u => 
+                u.name.toLowerCase().includes(searchQuery) || 
+                u.email.toLowerCase().includes(searchQuery)
+            );
+        }
+
+        if (filtered.length === 0) {
+            listContainer.innerHTML = `
+                <div class="p-8 text-center text-xs text-gray-500">
+                    ${searchQuery ? 'Không tìm thấy khách hàng nào khớp' : 'Không có hội thoại hoạt động nào'}
+                </div>`;
+            return;
+        }
+
+        let html = '';
+        filtered.forEach(user => {
+            const isActive = activeCustomerId === user.customerId;
+            const hasUnread = user.unreadCount > 0;
+            const safeName = escapeHtml(user.name);
+            const safeEmail = escapeHtml(user.email);
+            
+            let safeMessage = '';
+            if (user.lastMessage && user.lastMessage.indexOf('flex gap-3') !== -1 && user.lastMessage.indexOf('max-w-[280px]') !== -1) {
+                safeMessage = '[Yêu cầu tư vấn sản phẩm]';
+            } else {
+                safeMessage = escapeHtml(user.lastMessage || 'Chưa có tin nhắn');
+            }
+            
+            const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            
+            html += `
+                <div onclick="selectUser(${user.customerId}, '${user.name.replace(/'/g, "\\'")}', '${user.email.replace(/'/g, "\\'")}')" 
+                     class="p-4 flex items-start gap-3 hover:bg-white/5 cursor-pointer transition-all duration-200 border-l-2 ${isActive ? 'bg-white/5 border-yellow-500' : 'border-transparent'}">
+                    <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center font-serif text-xs font-bold ${isActive ? 'bg-yellow-500 text-on-tertiary' : 'bg-surface-container-high border border-outline-variant/30 text-yellow-500'}">
+                        ${initials}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline mb-0.5">
+                            <h4 class="font-serif text-xs uppercase text-on-surface truncate ${hasUnread ? 'font-bold' : ''}">${safeName}</h4>
+                            <span class="text-[9px] text-gray-500 flex-shrink-0 ml-1">${user.lastTime || ''}</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 truncate mb-1">${safeEmail}</p>
+                        <p class="text-xs ${hasUnread ? 'text-yellow-500 font-bold' : 'text-gray-500'} truncate">${safeMessage}</p>
+                    </div>
+                    ${hasUnread ? `
+                        <div class="bg-yellow-500 text-on-tertiary text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 self-center">
+                            ${user.unreadCount}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        });
+
+        listContainer.innerHTML = html;
+    }
+
+    // Filter local list on keystroke
+    function filterUsers() {
+        renderUsersList();
+    }
+
+    // Select customer to chat with
+    function selectUser(customerId, name, email) {
+        if (activeCustomerId === customerId) return;
+        
+        activeCustomerId = customerId;
+        document.getElementById('activeCustomerId').value = customerId;
+        document.getElementById('activeUserName').innerText = name;
+        document.getElementById('activeUserEmail').innerText = email;
+        document.getElementById('activeUserInitials').innerText = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+        // Switch panels visibility
+        document.getElementById('emptyChatState').classList.add('hidden');
+        document.getElementById('activeChat').classList.remove('hidden');
+
+        // Reset scroll lock state for new session
+        isUserScrolling = false;
+
+        // Reset message count tracking
+        activeChatMsgCount = 0;
+
+        // Render current sidebar active state instantly
+        renderUsersList();
+
+        // Fetch messages immediately
+        loadMessages(customerId, true);
+
+        // Reset and establish periodic message fetching
+        if (messagesPollInterval) clearInterval(messagesPollInterval);
+        messagesPollInterval = setInterval(() => {
+            if (activeCustomerId) loadMessages(activeCustomerId, false);
+        }, 3000);
+        
+        // Focus the text input
+        setTimeout(() => {
+            document.getElementById('chatInput').focus();
+        }, 100);
+    }
+
+    // Fetch and display messages for the active session
+    function loadMessages(customerId, forceScrollToBottom = false) {
+        fetch(`/admin/concierge/messages/${customerId}`)
+            .then(res => {
+                if (res.status === 401) {
+                    window.location.href = '/dangnhap';
+                    return null;
+                }
+                return res.json();
+            })
+            .then(messages => {
+                if (!messages) return;
+
+                if (messages.length > activeChatMsgCount) {
+                    if (activeChatMsgCount > 0) {
+                        const lastMsg = messages[messages.length - 1];
+                        if (lastMsg.sender === 'CUSTOMER') {
+                            playLuxuryChime();
+                        }
+                    }
+                    activeChatMsgCount = messages.length;
+                }
+
+                renderMessages(messages, forceScrollToBottom);
+            })
+            .catch(err => console.error("Error fetching messages:", err));
+    }
+
+    // Render chat history
+    function renderMessages(messages, forceScrollToBottom) {
+        const messagesContainer = document.getElementById('chatMessages');
+        let html = '';
+
+        if (messages.length === 0) {
+            messagesContainer.innerHTML = `
+                <div class="flex h-full items-center justify-center p-8 text-center text-xs text-gray-500 italic">
+                    Chưa có hội thoại nào. Nhập tin nhắn bên dưới để bắt đầu tư vấn.
+                </div>`;
+            return;
+        }
+
+        messages.forEach(msg => {
+            const isAdmin = msg.sender === 'ADMIN';
+            const safeContent = processMessageContent(msg.content);
+            
+            if (isAdmin) {
+                // Admin replies are aligned to the right (sender)
+                html += `
+                    <div class="flex justify-end">
+                        <div class="max-w-[70%] bg-tertiary text-on-tertiary px-4 py-2.5 rounded-lg rounded-tr-none shadow-md">
+                            <div class="text-xs leading-relaxed whitespace-pre-wrap font-sans">${safeContent}</div>
+                            <p class="text-[8px] opacity-75 text-right mt-1 font-serif">${msg.timestamp}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Customer messages are aligned to the left (recipient)
+                html += `
+                    <div class="flex justify-start items-end gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-yellow-600/10 border border-yellow-500/20 flex items-center justify-center font-serif text-[10px] text-yellow-500 font-bold">
+                            KH
+                        </div>
+                        <div class="max-w-[70%] bg-surface-container-high border border-outline-variant/30 text-on-surface px-4 py-2.5 rounded-lg rounded-tl-none shadow-md">
+                            <div class="text-xs leading-relaxed whitespace-pre-wrap font-sans">${safeContent}</div>
+                            <p class="text-[8px] text-gray-500 mt-1 font-serif">${msg.timestamp}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        messagesContainer.innerHTML = html;
+
+        // Auto-scroll logic
+        if (forceScrollToBottom || !isUserScrolling) {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+    }
+
+    // Send a message as admin
+    function sendAdminMessage(event) {
+        event.preventDefault();
+        const input = document.getElementById('chatInput');
+        const content = input.value.trim();
+        const customerId = document.getElementById('activeCustomerId').value;
+
+        if (!content || !customerId) return;
+
+        // Disable input during submission to avoid duplicate clicks
+        input.disabled = true;
+
+        const formData = new FormData();
+        formData.append("customerId", customerId);
+        formData.append("content", content);
+
+        fetch('/admin/concierge/send', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(newMsg => {
+            input.disabled = false;
+            input.value = '';
+            input.focus();
+            
+            // Reload messages immediately and scroll to bottom
+            loadMessages(customerId, true);
+            // Refresh sidebar list
+            loadUsersList();
+        })
+        .catch(err => {
+            console.error("Error sending admin message:", err);
+            input.disabled = false;
+        });
+    }
+</script>
+</body>
+</html>

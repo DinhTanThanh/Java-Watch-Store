@@ -1,0 +1,613 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Boutique - Horologé Luxury</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Serif:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-container": "#b0b8d2",
+                      "on-primary-fixed-variant": "#45474b",
+                      "on-secondary": "#283045",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "tertiary-container": "#171000",
+                      "surface-variant": "#333535",
+                      "surface-container-lowest": "#0c0f0f",
+                      "secondary-fixed-dim": "#bec6e1",
+                      "inverse-surface": "#e2e2e2",
+                      "primary-fixed-dim": "#c6c6cc",
+                      "surface-container-high": "#282a2b",
+                      "secondary-container": "#41495f",
+                      "primary-fixed": "#e2e2e8",
+                      "on-tertiary-fixed": "#241a00",
+                      "surface-dim": "#121414",
+                      "on-surface": "#e2e2e2",
+                      "on-primary-fixed": "#1a1c20",
+                      "error": "#ffb4ab",
+                      "surface-container": "#1e2020",
+                      "primary": "#c6c6cc",
+                      "on-primary-container": "#7b7c82",
+                      "error-container": "#93000a",
+                      "surface-container-highest": "#333535",
+                      "on-tertiary-container": "#987900",
+                      "background": "#121414",
+                      "outline-variant": "#45474b",
+                      "outline": "#909095",
+                      "inverse-primary": "#5d5e63",
+                      "surface-container-low": "#1a1c1c",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "tertiary": "#e9c349",
+                      "secondary-fixed": "#dae2fe",
+                      "primary-container": "#0f1115",
+                      "surface-bright": "#38393a",
+                      "surface": "#121414",
+                      "on-background": "#e2e2e2",
+                      "on-secondary-fixed": "#131b2f",
+                      "on-primary": "#2f3035",
+                      "on-error": "#690005",
+                      "surface-tint": "#c6c6cc",
+                      "inverse-on-surface": "#2f3131",
+                      "secondary": "#bec6e1",
+                      "on-tertiary": "#3c2f00",
+                      "on-surface-variant": "#c6c6cb",
+                      "tertiary-fixed": "#ffe088",
+                      "on-tertiary-fixed-variant": "#574500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": ["Noto Serif"],
+                      "display": ["Noto Serif"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-yellow-600 dark:text-yellow-500 border-b border-yellow-600 dark:border-yellow-500 pb-1 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<!-- Main Content -->
+<main class="pt-20">
+    <!-- Section 1: Hero -->
+    <section class="relative w-full h-[550px] min-h-[450px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img alt="Horologé Flagship Boutique Interior" class="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlr2IFUYvVUU29l53mvKy0HwT41la0ovxQCUpE7VMOtKGyYxEnXBOCt7zOqfXORkL2nIHbe6WKjpK8F7D9EFBpXvAJLFQp7hv4jJgVgIUk0C_s4RxgNY8rkYg6A23MlrUqJ66tjmPsBDVQQkmGP60nLmpRfyyzwcgiUm8HfOQYE96zzjnYbVX4rTCKF5QpB3ZfkxnEKOWp5H72nucBOZmAIB7qJHs9TjscoOyeCzIFc0RClgvX67ORz6MkwvhYwVlGdeBfP7X6_Ks"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center gap-6">
+            <h1 class="font-display text-4xl md:text-6xl lg:text-[72px] font-semibold tracking-[-0.02em] leading-[1.1] text-on-background">CỬA HÀNG ĐẶC QUYỀN</h1>
+            <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl font-light leading-[1.6]">Khám phá không gian chế tác thời gian nghệ thuật, nơi mỗi kiệt tác được trưng bày như một di sản vượt thời gian.</p>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-tertiary to-transparent mt-4 opacity-50"></div>
+        </div>
+    </section>
+    <!-- Section 2: Store Locator -->
+    <section class="pt-12 pb-24 px-8 md:px-16 max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row gap-16 items-start">
+            <!-- Locator List -->
+            <div class="w-full md:w-1/3 flex flex-col gap-12">
+                <div class="space-y-4">
+                    <h2 class="font-display text-3xl md:text-[32px] font-normal leading-[1.3] text-on-background">TÌM CỬA HÀNG</h2>
+                    <p class="font-body text-base text-on-surface-variant">Hệ thống boutique toàn cầu của chúng tôi luôn sẵn sàng đón tiếp quý khách.</p>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <!-- Location Item: HCMC -->
+                    <div id="store-card-hcmc" onclick="selectStore('hcmc')" class="p-6 bg-surface-container-lowest rounded-lg border border-outline-variant hover:border-tertiary/50 transition-all duration-300 cursor-pointer group">
+                        <h3 class="font-display text-xl text-on-background mb-2 transition-colors">Hồ Chí Minh</h3>
+                        <p class="font-body text-sm text-on-surface-variant mb-4">190D Trần Quang Khải, P.Tân Định, Quận 1, TP.HCM</p>
+                        <div class="flex items-center gap-2 text-xs font-label tracking-[0.15em] text-on-surface-variant uppercase">
+                            <span class="material-symbols-outlined text-[16px]">call</span>
+                            <span>+84 0797237061</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Box -->
+            <div class="w-full md:w-2/3 h-[600px] rounded-lg overflow-hidden border border-outline-variant relative">
+                <!-- Map Container -->
+                <div id="map" class="w-full h-full bg-[#121414]"></div>
+
+                <!-- Compact Route Chip (top-center, after route found) -->
+                <div id="route-chip" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 bg-[#1e2020]/95 backdrop-blur-md border border-tertiary/40 rounded-full px-4 py-2 flex items-center gap-3 shadow-lg whitespace-nowrap">
+                    <span class="material-symbols-outlined text-tertiary text-[16px]">directions_car</span>
+                    <span class="font-body text-xs font-semibold text-on-background" id="chip-distance"></span>
+                    <div class="w-[1px] h-3 bg-outline-variant"></div>
+                    <span class="material-symbols-outlined text-tertiary text-[16px]">schedule</span>
+                    <span class="font-body text-xs font-semibold text-on-background" id="chip-duration"></span>
+                    <button onclick="openPanel()" class="ml-1 text-[10px] font-label tracking-wider uppercase text-tertiary hover:text-tertiary-fixed transition-colors">Chi tiết</button>
+                </div>
+
+                <!-- Floating FAB to open panel -->
+                <button id="panel-fab" onclick="togglePanel()" title="Thông tin đường đi"
+                    class="absolute bottom-6 left-6 z-20 w-12 h-12 bg-[#1e2020] border border-outline-variant hover:border-yellow-500/60 rounded-full flex items-center justify-center shadow-xl transition-all duration-300">
+                    <span class="material-symbols-outlined text-tertiary text-[20px]" id="fab-icon">info</span>
+                </button>
+
+                <!-- Slide-in Side Panel -->
+                <div id="map-panel" style="transform: translateX(-100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);"
+                    class="absolute bottom-0 left-0 top-0 w-[300px] bg-[#1e2020] border-r border-outline-variant z-10 flex flex-col shadow-2xl">
+
+                    <!-- Panel Header -->
+                    <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-outline-variant/50">
+                        <div>
+                            <span class="text-[9px] font-label tracking-[0.2em] uppercase text-tertiary font-semibold" id="route-store-label">Cửa hàng TP.HCM</span>
+                            <h4 class="font-display text-base text-on-background mt-0.5 leading-tight" id="route-store-title">Hồ Chí Minh Boutique</h4>
+                        </div>
+                        <button onclick="closePanel()" class="text-on-surface-variant hover:text-on-background transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="px-5 py-3 border-b border-outline-variant/30">
+                        <p class="font-body text-xs text-on-surface-variant leading-relaxed" id="route-store-address">190D Trần Quang Khải, P.Tân Định, Quận 1, TP.HCM</p>
+                    </div>
+
+                    <!-- Route Info -->
+                    <div id="route-info" class="hidden px-5 py-4 border-b border-outline-variant/30">
+                        <div class="text-[9px] text-on-surface-variant uppercase tracking-wider mb-3">Lộ trình ước tính</div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-surface-container rounded-lg p-3">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="material-symbols-outlined text-tertiary text-[16px]">distance</span>
+                                    <div class="text-[9px] text-on-surface-variant uppercase tracking-wider">Khoảng cách</div>
+                                </div>
+                                <div class="font-body text-sm font-bold text-on-background" id="route-distance">...</div>
+                            </div>
+                            <div class="bg-surface-container rounded-lg p-3">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="material-symbols-outlined text-tertiary text-[16px]">schedule</span>
+                                    <div class="text-[9px] text-on-surface-variant uppercase tracking-wider">Thời gian</div>
+                                </div>
+                                <div class="font-body text-sm font-bold text-on-background" id="route-duration">...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div id="map-status" class="hidden px-5 py-3 text-xs text-amber-400 font-body border-b border-outline-variant/30 leading-relaxed"></div>
+
+                    <!-- Actions -->
+                    <div class="px-5 py-4 flex flex-col gap-2 mt-auto">
+                        <button onclick="getDirections()" id="btn-directions" class="w-full py-3 px-4 bg-tertiary hover:bg-tertiary-fixed text-on-tertiary font-label text-xs font-semibold tracking-[0.1em] uppercase rounded transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-[0_0_15px_rgba(233,195,73,0.3)] select-none">
+                            <span class="material-symbols-outlined text-[18px]">near_me</span>
+                            <span id="btn-directions-text">Chỉ đường từ vị trí của tôi</span>
+                        </button>
+                        <a id="btn-google-maps" href="#" target="_blank" class="w-full py-2.5 px-4 border border-outline hover:border-on-background text-on-background font-label text-[10px] tracking-[0.1em] uppercase rounded transition-all duration-300 flex items-center justify-center gap-2 select-none">
+                            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            <span>Mở trong Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Fallback -->
+                <div id="map-fallback" class="hidden absolute inset-0 bg-[#121414] flex flex-col items-center justify-center p-8 text-center z-20">
+                    <span class="material-symbols-outlined text-tertiary text-5xl mb-4">map</span>
+                    <h4 class="font-display text-xl text-on-background mb-2">Bản đồ đang tải...</h4>
+                    <p class="font-body text-sm text-on-surface-variant max-w-sm mb-6">Không thể tải bản đồ trực tiếp. Hãy mở trực tiếp trên Google Maps bằng nút bên dưới.</p>
+                    <a id="btn-fallback-maps" href="#" target="_blank" class="py-3 px-6 bg-tertiary hover:bg-tertiary-fixed text-on-tertiary font-label text-xs font-semibold tracking-[0.1em] uppercase rounded transition-all duration-300 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                        <span>Mở Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-32 px-16 mt-32 bg-[#0F1115] dark:bg-[#0F1115] border-t border-yellow-900/20 flex flex-col items-center gap-12 text-yellow-600 dark:text-yellow-500 font-serif text-[10px] tracking-[0.2em] uppercase">
+    <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] duration-500" href="#">CHỨNG NHẬN XÁC THỰC</a>
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] duration-500" href="#">VẬN CHUYỂN &amp; TRẢ HÀNG</a>
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] duration-500" href="#">CHÍNH SÁCH BẢO MẬT</a>
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] duration-500" href="#">DỊCH VỤ KHÁCH HÀNG</a>
+    </div>
+    <p class="text-center text-gray-600">© 2024 HOROLOGE LUXURY GUILD. BẢO LƯU TẤT CẢ QUYỀN.</p>
+</footer>
+<div th:replace="~{fragments/ConciergeWidget :: conciergeWidget}"></div>
+
+<script>
+    const STORES = {
+        hcmc: {
+            lat: 10.7912, lng: 106.6908,
+            name: 'Hồ Chí Minh Boutique',
+            label: 'Cửa hàng TP.HCM',
+            address: '190D Trần Quang Khải, P.Tân Định, Quận 1, TP.HCM'
+        }
+    };
+
+    const MAP_STYLE = [
+        { elementType: 'geometry', stylers: [{ color: '#121414' }] },
+        { elementType: 'labels.text.stroke', stylers: [{ color: '#121414' }] },
+        { elementType: 'labels.text.fill', stylers: [{ color: '#c6c6cb' }] },
+        { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#e9c349' }] },
+        { featureType: 'poi', elementType: 'labels.text.fill', stylers: [{ color: '#bec6e1' }] },
+        { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#171a1a' }] },
+        { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#282a2b' }] },
+        { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#333535' }] },
+        { featureType: 'road', elementType: 'labels.text.fill', stylers: [{ color: '#909095' }] },
+        { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3a3c3c' }] },
+        { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#e9c349' }, { weight: 0.5 }] },
+        { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#e2e2e8' }] },
+        { featureType: 'transit', elementType: 'geometry', stylers: [{ color: '#1e2020' }] },
+        { featureType: 'transit.station', elementType: 'labels.text.fill', stylers: [{ color: '#e9c349' }] },
+        { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0c0f0f' }] },
+        { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#45474b' }] }
+    ];
+
+    let map, directionsService, directionsRenderer;
+    let activeStoreId = 'hcmc', markers = {};
+    let userLocation = null, mapLoadedSuccessfully = false;
+    let fallbackPolylines = [], userMarker = null, panelOpen = false;
+
+    // ===== PANEL =====
+    function openPanel() {
+        panelOpen = true;
+        document.getElementById('map-panel').style.transform = 'translateX(0)';
+        document.getElementById('fab-icon').innerText = 'chevron_left';
+        document.getElementById('panel-fab').style.borderColor = 'rgba(233,195,73,0.6)';
+    }
+    function closePanel() {
+        panelOpen = false;
+        document.getElementById('map-panel').style.transform = 'translateX(-100%)';
+        document.getElementById('fab-icon').innerText = 'info';
+        document.getElementById('panel-fab').style.borderColor = '';
+    }
+    function togglePanel() { panelOpen ? closePanel() : openPanel(); }
+
+    // ===== MAP INIT =====
+    function initMap() {
+        mapLoadedSuccessfully = true;
+        document.getElementById('map-fallback').classList.add('hidden');
+
+        directionsService = new google.maps.DirectionsService();
+        directionsRenderer = new google.maps.DirectionsRenderer({
+            suppressMarkers: false,
+            polylineOptions: {
+                strokeColor: '#4285F4',
+                strokeOpacity: 0.9,
+                strokeWeight: 5
+            }
+        });
+
+        const store = STORES[activeStoreId];
+        map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 15,
+            center: { lat: store.lat, lng: store.lng },
+            styles: MAP_STYLE,
+            zoomControl: true,
+            mapTypeControl: false,
+            scaleControl: true,
+            streetViewControl: false,
+            rotateControl: false,
+            fullscreenControl: true
+        });
+
+        directionsRenderer.setMap(map);
+
+        for (const key in STORES) {
+            const s = STORES[key];
+            const marker = new google.maps.Marker({
+                position: { lat: s.lat, lng: s.lng },
+                map: map,
+                title: s.name,
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    fillColor: '#e9c349', fillOpacity: 1,
+                    strokeColor: '#121414', strokeWeight: 2, scale: 10
+                }
+            });
+            const iw = new google.maps.InfoWindow({
+                content: '<div style="background:#1e2020;color:#e2e2e2;padding:8px 12px;border-radius:6px;font-family:Inter,sans-serif;min-width:160px">'
+                    + '<h5 style="color:#e9c349;margin:0 0 4px;font-family:\'Noto Serif\',serif;font-size:13px;font-weight:600">' + s.name + '</h5>'
+                    + '<p style="margin:0;font-size:11px;line-height:1.5;color:#c6c6cb">' + s.address + '</p>'
+                    + '</div>'
+            });
+            marker.addListener('click', function() { selectStore(key); iw.open(map, marker); });
+            markers[key] = { marker: marker, iw: iw };
+        }
+        markers['hcmc'].iw.open(map, markers['hcmc'].marker);
+        updateGoogleMapsLink(activeStoreId);
+    }
+
+    // ===== STORE SELECT =====
+    function selectStore(storeId) {
+        if (storeId === activeStoreId) return;
+        clearRoute();
+
+        var prevCard = document.getElementById('store-card-' + activeStoreId);
+        var nextCard = document.getElementById('store-card-' + storeId);
+        if (prevCard) {
+            prevCard.classList.remove('border-tertiary', 'bg-surface-container-low', 'shadow-[0_0_15px_rgba(233,195,73,0.1)]');
+            prevCard.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+            var h = prevCard.querySelector('h3');
+            if (h) { h.classList.remove('text-tertiary'); h.classList.add('text-on-background'); }
+        }
+        if (nextCard) {
+            nextCard.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+            nextCard.classList.add('border-tertiary', 'bg-surface-container-low', 'shadow-[0_0_15px_rgba(233,195,73,0.1)]');
+            var h2 = nextCard.querySelector('h3');
+            if (h2) { h2.classList.remove('text-on-background'); h2.classList.add('text-tertiary'); }
+        }
+
+        activeStoreId = storeId;
+        var s = STORES[storeId];
+        document.getElementById('route-store-label').innerText = s.label;
+        document.getElementById('route-store-title').innerText = s.name;
+        document.getElementById('route-store-address').innerText = s.address;
+        document.getElementById('route-info').classList.add('hidden');
+        document.getElementById('route-chip').classList.add('hidden');
+        document.getElementById('map-status').classList.add('hidden');
+        updateGoogleMapsLink(storeId);
+
+        if (map) {
+            map.panTo({ lat: s.lat, lng: s.lng });
+            map.setZoom(15);
+            for (var k in markers) markers[k].iw.close();
+            markers[storeId].iw.open(map, markers[storeId].marker);
+        }
+        if (userLocation) calculateAndDisplayRoute();
+    }
+
+    // ===== CLEAR =====
+    function clearRoute() {
+        try { if (directionsRenderer) directionsRenderer.setDirections({ routes: [] }); } catch(e) {}
+        fallbackPolylines.forEach(function(p) { p.setMap(null); });
+        fallbackPolylines = [];
+        if (userMarker) { userMarker.setMap(null); userMarker = null; }
+    }
+
+    // ===== GEOLOCATION =====
+    function getDirections() {
+        var btnText = document.getElementById('btn-directions-text');
+        var btn = document.getElementById('btn-directions');
+        var icon = btn.querySelector('span.material-symbols-outlined');
+        var status = document.getElementById('map-status');
+
+        openPanel();
+        status.classList.add('hidden');
+        btnText.innerText = 'Đang lấy vị trí...';
+        icon.classList.add('animate-spin');
+        icon.innerText = 'progress_activity';
+
+        if (!navigator.geolocation) {
+            icon.classList.remove('animate-spin'); icon.innerText = 'near_me';
+            btnText.innerText = 'Chỉ đường từ vị trí của tôi';
+            status.innerText = 'Trình duyệt không hỗ trợ định vị GPS.';
+            status.classList.remove('hidden');
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(
+            function(pos) {
+                userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                btnText.innerText = 'Đang tìm tuyến đường...';
+                calculateAndDisplayRoute();
+            },
+            function(err) {
+                icon.classList.remove('animate-spin'); icon.innerText = 'near_me';
+                btnText.innerText = 'Chỉ đường từ vị trí của tôi';
+                var msgs = {
+                    1: 'Quyền định vị bị từ chối. Vui lòng cho phép trong cài đặt trình duyệt.',
+                    2: 'Không thể xác định vị trí thiết bị.',
+                    3: 'Hết thời gian định vị. Vui lòng thử lại.'
+                };
+                status.innerText = msgs[err.code] || 'Lỗi định vị không xác định.';
+                status.classList.remove('hidden');
+            },
+            { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        );
+    }
+
+    // ===== ROUTING =====
+    function calculateAndDisplayRoute() {
+        var btnText = document.getElementById('btn-directions-text');
+        var btn = document.getElementById('btn-directions');
+        var icon = btn.querySelector('span.material-symbols-outlined');
+        var status = document.getElementById('map-status');
+        var routeInfo = document.getElementById('route-info');
+        if (!userLocation || !map) return;
+
+        clearRoute();
+        var store = STORES[activeStoreId];
+
+        // Try Google Maps DirectionsService first
+        directionsService.route(
+            {
+                origin: userLocation,
+                destination: { lat: store.lat, lng: store.lng },
+                travelMode: google.maps.TravelMode.DRIVING
+            },
+            function(result, gmStatus) {
+                icon.classList.remove('animate-spin'); icon.innerText = 'near_me';
+
+                if (gmStatus === 'OK') {
+                    // Native Google Maps rendering
+                    directionsRenderer.setDirections(result);
+                    var leg = result.routes[0].legs[0];
+                    var dist = leg.distance.text;
+                    var dur = leg.duration.text;
+                    document.getElementById('route-distance').innerText = dist;
+                    document.getElementById('route-duration').innerText = dur;
+                    document.getElementById('chip-distance').innerText = dist;
+                    document.getElementById('chip-duration').innerText = dur;
+                    routeInfo.classList.remove('hidden');
+                    document.getElementById('route-chip').classList.remove('hidden');
+                    status.classList.add('hidden');
+                    btnText.innerText = 'Cập nhật đường đi';
+                    updateGoogleMapsLink(activeStoreId, true);
+                } else {
+                    // Fall back to OSRM (real road routing, no API key needed)
+                    console.warn('DirectionsService:', gmStatus, '-> using OSRM fallback');
+                    btnText.innerText = 'Cập nhật đường đi';
+                    routeWithOSRM(store, status, routeInfo, icon);
+                }
+            }
+        );
+    }
+
+    function routeWithOSRM(store, status, routeInfo, icon) {
+        userMarker = new google.maps.Marker({
+            position: userLocation, map: map,
+            title: 'Vị trí của bạn',
+            icon: {
+                path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
+                fillColor: '#bec6e1', fillOpacity: 1,
+                strokeColor: '#121414', strokeWeight: 2, scale: 6
+            }
+        });
+
+        var url = 'https://router.project-osrm.org/route/v1/driving/'
+            + userLocation.lng + ',' + userLocation.lat + ';'
+            + store.lng + ',' + store.lat
+            + '?overview=full&geometries=geojson';
+
+        fetch(url)
+            .then(function(res) {
+                if (!res.ok) throw new Error('fetch failed');
+                return res.json();
+            })
+            .then(function(data) {
+                if (data.code !== 'Ok' || !data.routes.length) throw new Error('no route');
+
+                var route = data.routes[0];
+                var path = route.geometry.coordinates.map(function(c) { return { lat: c[1], lng: c[0] }; });
+
+                // Shadow
+                fallbackPolylines.push(new google.maps.Polyline({
+                    path: path, geodesic: false,
+                    strokeColor: '#1a3a6b', strokeOpacity: 0.5, strokeWeight: 9,
+                    map: map, zIndex: 1
+                }));
+                // Main blue (same as Google Maps)
+                fallbackPolylines.push(new google.maps.Polyline({
+                    path: path, geodesic: false,
+                    strokeColor: '#4285F4', strokeOpacity: 0.95, strokeWeight: 5,
+                    map: map, zIndex: 2
+                }));
+
+                var hrs = Math.floor(route.duration / 3600);
+                var mins = Math.floor((route.duration % 3600) / 60);
+                var dist = route.distance < 1000 ? route.distance + ' m' : (route.distance / 1000).toFixed(1) + ' km';
+                var dur = hrs > 0 ? hrs + ' giờ ' + mins + ' phút' : mins + ' phút';
+
+                document.getElementById('route-distance').innerText = dist;
+                document.getElementById('route-duration').innerText = dur;
+                document.getElementById('chip-distance').innerText = dist;
+                document.getElementById('chip-duration').innerText = dur;
+                routeInfo.classList.remove('hidden');
+                document.getElementById('route-chip').classList.remove('hidden');
+                status.classList.add('hidden');
+
+                var bounds = new google.maps.LatLngBounds();
+                path.forEach(function(p) { bounds.extend(p); });
+                map.fitBounds(bounds, { top: 60, bottom: 20, left: 20, right: 20 });
+                updateGoogleMapsLink(activeStoreId, true);
+            })
+            .catch(function(e) {
+                console.warn('OSRM failed:', e.message);
+                // Haversine estimate
+                var R = 6371;
+                var dLat = (store.lat - userLocation.lat) * Math.PI / 180;
+                var dLng = (store.lng - userLocation.lng) * Math.PI / 180;
+                var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(userLocation.lat*Math.PI/180)*Math.cos(store.lat*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+                var dist = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+                var distText = '~ ' + dist.toFixed(1) + ' km';
+                var durText = '~ ' + Math.max(1, Math.round(dist/30*60)) + ' phút';
+
+                document.getElementById('route-distance').innerText = distText;
+                document.getElementById('route-duration').innerText = durText;
+                document.getElementById('chip-distance').innerText = distText;
+                document.getElementById('chip-duration').innerText = durText;
+                routeInfo.classList.remove('hidden');
+                document.getElementById('route-chip').classList.remove('hidden');
+
+                var bounds = new google.maps.LatLngBounds();
+                bounds.extend(userLocation);
+                bounds.extend({ lat: store.lat, lng: store.lng });
+                map.fitBounds(bounds);
+
+                status.innerHTML = 'Hãy nhấn <strong>Mở trong Google Maps</strong> để xem đường đi chi tiết chính xác.';
+                status.classList.remove('hidden');
+                updateGoogleMapsLink(activeStoreId, true);
+            });
+    }
+
+    // ===== EXTERNAL LINK =====
+    function updateGoogleMapsLink(storeId, withOrigin) {
+        var s = STORES[storeId];
+        var btn = document.getElementById('btn-google-maps');
+        var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address);
+        if (withOrigin && userLocation) {
+            url = 'https://www.google.com/maps/dir/?api=1&origin=' + userLocation.lat + ',' + userLocation.lng
+                + '&destination=' + s.lat + ',' + s.lng + '&travelmode=driving';
+        }
+        btn.href = url;
+    }
+
+    // ===== FALLBACK =====
+    function setupFallback() {
+        document.getElementById('map-fallback').classList.remove('hidden');
+        var s = STORES[activeStoreId];
+        document.getElementById('btn-fallback-maps').href =
+            'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address);
+    }
+    setTimeout(function() { if (!mapLoadedSuccessfully) setupFallback(); }, 8000);
+</script>
+
+<!-- Google Maps JS API -->
+<script async defer src="https://maps.googleapis.com/maps/api/js?callback=initMap"></script>
+</body></html>
+

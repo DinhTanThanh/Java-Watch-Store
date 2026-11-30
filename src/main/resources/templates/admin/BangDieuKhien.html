@@ -1,0 +1,518 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Horologe Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7b7c82",
+                        "surface-container-highest": "#333535",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary": "#2f3035",
+                        "background": "#121414",
+                        "secondary": "#bec6e1",
+                        "surface-container": "#1e2020",
+                        "on-background": "#e2e2e2",
+                        "tertiary-fixed": "#ffe088",
+                        "primary-fixed": "#e2e2e8",
+                        "on-secondary-fixed": "#131b2f",
+                        "on-tertiary-container": "#987900",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-bright": "#38393a",
+                        "tertiary-container": "#171000",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-secondary": "#283045",
+                        "surface": "#121414",
+                        "on-tertiary": "#3c2f00",
+                        "on-secondary-container": "#b0b8d2",
+                        "surface-container-high": "#282a2b",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error": "#690005",
+                        "outline-variant": "#45474b",
+                        "outline": "#909095",
+                        "surface-tint": "#c6c6cc",
+                        "on-surface": "#e2e2e2",
+                        "inverse-primary": "#5d5e63",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#45474b",
+                        "secondary-container": "#41495f",
+                        "surface-dim": "#121414",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-container-low": "#1a1c1c",
+                        "on-primary-fixed": "#1a1c20",
+                        "secondary-fixed": "#dae2fe",
+                        "error": "#ffb4ab",
+                        "primary-container": "#0f1115",
+                        "primary": "#c6c6cc",
+                        "tertiary": "#e9c349",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-edge": "64px",
+                        "gutter": "32px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Lora", "serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "display-xl": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom ambient shadow for depth */
+        .ambient-shadow {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(233, 195, 73, 0.1);
+        }
+    
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen flex overflow-hidden">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <!-- Mobile Menu Button (Hidden on Desktop) -->
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col h-full py-8 bg-primary-container dark:bg-primary-container h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <img alt="Admin User Profile" class="w-10 h-10 rounded-full border border-tertiary/30" data-alt="A professional portrait of a senior luxury watch boutique manager, middle-aged with refined features, wearing a tailored charcoal suit in a dimly lit, high-end showroom. The lighting is dramatic, highlighting the texture of the suit and the polished wood surfaces in the background. The atmosphere is quiet, exclusive, and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCgpac__lFuGDAVUsM9mym0q_ZU_TqKQXFt2s-DdRksjebYi7GIo0YWfNHcDSFHyfFjSQy309q0klgKatGxkZ0c0WOHCUFjR9H0TYJVyMxj6oEpznXJ1mP3LqVEWi8CTcS6m8Q-6pANXEfMjpmabvn1OsqVyPSjGymBeBiMLFTu008OnwmjNItiliE9oxbLg8dPa0FS5XcyLEKDPdE8-cEpzPlmsSdWpf2s1K5PwnEqvmddi4kD3d9O_FeiWzSo8eCOp4VCp2ETAM"/>
+        <div>
+            <p class="font-label text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="font-body text-xs text-on-surface-variant">Quản lý Excellence</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto pb-10 custom-scrollbar">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <!-- Active Tab -->
+            <li>
+                <a class="flex items-center gap-4 bg-blue-900/10 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+                    <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlythuonghieu"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">branding_watermark</span> THƯƠNG HIỆU</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhacungcap"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">local_shipping</span> NHÀ CUNG CẤP</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhaphang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span> NHẬP HÀNG</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 bg-surface overflow-y-auto pt-20">
+    <div class="max-w-[1440px] mx-auto px-16 py-12 flex flex-col gap-12">
+        <!-- Header Section -->
+        <header class="flex justify-between items-end border-b border-outline-variant/30 pb-6">
+            <div>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Tổng quan hiệu suất</h2>
+                <p class="font-label-caps text-label-caps text-on-surface-variant" th:text="${selectedMonthLabel + ' — REAL-TIME METRICS'}">NOVEMBER 24, 2024 — REAL-TIME METRICS</p>
+            </div>
+            <div class="flex gap-4 items-center h-[48px]">
+                <form id="monthFilterForm" method="get" action="/bangdieukhien" class="h-full flex items-center m-0">
+                    <div class="flex items-center bg-surface-container border border-outline-variant rounded-DEFAULT px-4 h-full group hover:border-tertiary transition-colors cursor-pointer" onclick="document.getElementById('monthInput').showPicker()">
+                        <span class="material-symbols-outlined text-lg mr-2 text-on-surface-variant group-hover:text-tertiary">calendar_month</span>
+                        <input type="month" name="month" id="monthInput" th:value="${currentMonthParam}" 
+                               onchange="document.getElementById('monthFilterForm').submit()"
+                               onclick="event.stopPropagation()"
+                               class="bg-transparent border-none text-on-surface font-label-caps text-[10px] focus:ring-0 cursor-pointer p-0 uppercase min-w-[120px] outline-none"/>
+                    </div>
+                </form>
+                <button type="button" 
+                        onclick="window.location.href='/admin/export-report?month=' + document.getElementById('monthInput').value"
+                        class="px-6 h-full bg-tertiary text-on-tertiary rounded-DEFAULT font-label-caps text-label-caps hover:bg-tertiary-fixed-dim transition-colors flex items-center justify-center m-0">
+                    EXPORT REPORT
+                </button>
+            </div>
+        </header>
+        <!-- Metrics Bento Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Revenue Card -->
+            <div class="bg-surface-container p-8 rounded-xl ambient-shadow relative overflow-hidden group">
+                <div class="flex justify-between items-start gap-4 mb-4">
+                    <p class="font-label-caps text-label-caps text-on-surface-variant flex-1" th:text="'DOANH THU (' + ${selectedMonthLabel} + ')'">TỔNG DOANH THU</p>
+                    <div class="text-tertiary opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                        <span class="material-symbols-outlined text-4xl">account_balance</span>
+                    </div>
+                </div>
+                <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2" th:text="${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">$1.42M</h3>
+                <div class="flex items-center gap-2" th:classappend="${growthRate >= 0 ? 'text-tertiary' : 'text-error'}">
+                    <span class="material-symbols-outlined text-sm" th:text="${growthRate >= 0 ? 'trending_up' : 'trending_down'}">trending_up</span>
+                    <span class="font-label-caps text-[10px]" th:text="${(growthRate >= 0 ? '+' : '') + growthRate + '% SO VỚI THÁNG TRƯỚC'}">+12.4% SO VỚI THÁNG TRƯỚC</span>
+                </div>
+            </div>
+            <!-- Orders Card -->
+            <a href="/quanlydonhang" class="bg-surface-container p-8 rounded-xl ambient-shadow relative overflow-hidden group hover:bg-surface-container-high transition-colors">
+                <div class="flex justify-between items-start gap-4 mb-4">
+                    <p class="font-label-caps text-label-caps text-on-surface-variant flex-1" th:text="'ĐƠN HÀNG (' + ${selectedMonthLabel} + ')'">TỔNG ĐƠN HÀNG</p>
+                    <div class="text-tertiary opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                        <span class="material-symbols-outlined text-4xl">shopping_cart</span>
+                    </div>
+                </div>
+                <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2" th:text="${totalOrders}">84</h3>
+                <div class="flex items-center gap-2 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-sm">info</span>
+                    <span class="font-label-caps text-[10px]">XEM TẤT CẢ ĐƠN HÀNG</span>
+                </div>
+            </a>
+            <!-- Customers Card -->
+            <div class="bg-surface-container p-8 rounded-xl ambient-shadow relative overflow-hidden group">
+                <div class="flex justify-between items-start gap-4 mb-4">
+                    <p class="font-label-caps text-label-caps text-on-surface-variant flex-1">KHÁCH HÀNG</p>
+                    <div class="text-tertiary opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                        <span class="material-symbols-outlined text-4xl">group</span>
+                    </div>
+                </div>
+                <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2" th:text="${totalCustomers}">120</h3>
+                <div class="flex items-center gap-2 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-sm">info</span>
+                    <span class="font-label-caps text-[10px]">TỔNG SỐ KHÁCH HÀNG ĐĂNG KÝ</span>
+                </div>
+            </div>
+            <!-- Processing Card -->
+            <a href="/quanlydonhang?status=Chờ xác nhận" class="bg-surface-container p-8 rounded-xl ambient-shadow relative overflow-hidden group border hover:bg-surface-container-high transition-colors"
+               th:classappend="${pendingOrders > 0 ? 'border-error/50' : 'border-success/20'}">
+                <div class="flex justify-between items-start gap-4 mb-4">
+                    <p class="font-label-caps text-label-caps flex-1" th:classappend="${pendingOrders > 0 ? 'text-error' : 'text-green-500'}">CHỜ XỬ LÝ</p>
+                    <div class="text-tertiary opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                        <span class="material-symbols-outlined text-4xl">hourglass_top</span>
+                    </div>
+                </div>
+                <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2" th:text="${pendingOrders}">12</h3>
+                <div class="flex items-center gap-2" th:classappend="${pendingOrders > 0 ? 'text-error' : 'text-green-500'}">
+                    <span class="material-symbols-outlined text-sm" th:text="${pendingOrders > 0 ? 'priority_high' : 'check_circle'}">priority_high</span>
+                    <span class="font-label-caps text-[10px]" th:text="${pendingOrders > 0 ? 'CẦN XÁC NHẬN NGAY' : 'TẤT CẢ ĐÃ ĐƯỢC XỬ LÝ'}">CẦN XÁC NHẬN NGAY</span>
+                </div>
+            </a>
+        </section>
+        <!-- Chart Section -->
+        <section class="bg-surface-container rounded-xl ambient-shadow p-8 flex flex-col gap-6 border border-outline-variant/30">
+            <div class="flex justify-between items-center">
+                <h3 class="font-body-lg text-body-lg text-on-surface">Biểu đồ doanh thu</h3>
+                <div class="flex gap-2">
+                    <button id="btnDay" onclick="updateChart('day')" class="px-3 py-1 rounded-full bg-surface text-on-surface-variant font-label-caps text-[10px] border border-outline-variant hover:text-on-surface transition-colors">DAY</button>
+                    <button id="btnMonth" onclick="updateChart('month')" class="px-3 py-1 rounded-full bg-surface text-tertiary font-label-caps text-[10px] border border-tertiary/50 transition-colors">MONTH</button>
+                </div>
+            </div>
+            <!-- Dynamic Chart Area -->
+            <div class="w-full h-80 relative">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </section>
+        <!-- Actionable Orders List -->
+        <section class="flex flex-col gap-6 mt-8">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface text-2xl">Đơn hàng gần đây</h3>
+                <a class="font-label-caps text-label-caps text-tertiary hover:opacity-80 transition-opacity flex items-center gap-1" href="/quanlydonhang">
+                    VIEW ALL <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="bg-surface-container rounded-xl ambient-shadow overflow-x-auto custom-scrollbar select-none border border-outline-variant/30" id="orders-drag-container">
+                <table class="w-full text-left border-collapse min-w-[800px] select-none">
+                    <thead>
+                    <tr class="border-b border-outline-variant/30 bg-surface-container-highest/20">
+                        <th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-normal">ORDER ID</th>
+                        <th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-normal">ITEM</th>
+                        <th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-normal">CLIENT</th>
+                        <th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-normal text-right">VALUE</th>
+                        <th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-normal text-center">STATUS</th>
+                        <th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-normal text-right">ACTION</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/20">
+                    <tr th:each="order : ${recentOrders}" class="hover:bg-surface-container-highest/10 transition-colors group cursor-pointer" th:onclick="'window.location.href=\'/quanlydonhang?orderId=' + ${order.orderId} + '\';'">
+                        <td class="py-4 px-6 font-body-md text-on-surface" th:text="'#ORD-' + ${order.orderId}">#ORD-9082</td>
+                        <td class="py-4 px-6 font-body-md text-on-surface" th:text="${order.orderDetails != null and order.orderDetails.size() > 0 ? order.orderDetails[0].product.name + (order.orderDetails.size() > 1 ? ' ...' : '') : 'N/A'}">Tourbillon Souverain</td>
+                        <td class="py-4 px-6 font-body-md text-on-surface-variant" th:text="${order.customer.name}">A. Rothschild</td>
+                        <td class="py-4 px-6 font-body-md text-on-surface text-right tracking-wider" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">$185,000</td>
+                        <td class="py-4 px-6 text-center">
+                            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border"
+                                  th:text="${order.status}"
+                                  th:classappend="${order.status == 'Đã nhận hàng' ? 'bg-green-500/10 text-green-400 border-green-500/30' : 
+                                                 (order.status == 'Đang giao hàng' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' :
+                                                 (order.status == 'Đã giao hàng' ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' :
+                                                 (order.status == 'Đã hủy' ? 'bg-red-500/10 text-red-400 border-red-500/30' : 
+                                                 'bg-tertiary/10 text-tertiary border-tertiary/30')))}">
+                                PENDING REVIEW
+                            </span>
+                        </td>
+                        <td class="py-4 px-6 text-right">
+                            <a th:href="@{/quanlydonhang(orderId=${order.orderId})}" class="p-2 text-on-surface-variant hover:text-tertiary transition-colors">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${recentOrders == null or recentOrders.empty}">
+                        <td colspan="6" class="py-12 text-center text-on-surface-variant font-body-md">
+                            <div class="flex flex-col items-center gap-2 opacity-50">
+                                <span class="material-symbols-outlined text-4xl">inbox</span>
+                                <span>Không có đơn hàng nào gần đây</span>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+<script th:inline="javascript">
+    const dailyLabels = /*[[${dailyRevenueLabels}]]*/ [];
+    const dailyValues = /*[[${dailyRevenueValues}]]*/ [];
+    const monthlyLabels = /*[[${monthlyRevenueLabels}]]*/ [];
+    const monthlyValues = /*[[${monthlyRevenueValues}]]*/ [];
+
+    let currentChart;
+
+    function initChart(labels, data) {
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        
+        if (currentChart) {
+            currentChart.destroy();
+        }
+
+        currentChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: data,
+                    borderColor: '#e9c349',
+                    backgroundColor: 'rgba(233, 195, 73, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#e9c349',
+                    pointBorderColor: '#121414',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#909095',
+                            font: { size: 10 },
+                            callback: function(value) {
+                                return value.toLocaleString() + ' đ';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#909095',
+                            font: { size: 10 }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function updateChart(type) {
+        const btnDay = document.getElementById('btnDay');
+        const btnMonth = document.getElementById('btnMonth');
+
+        if (type === 'day') {
+            initChart(dailyLabels, dailyValues);
+            btnDay.classList.add('text-tertiary', 'border-tertiary/50');
+            btnDay.classList.remove('text-on-surface-variant', 'border-outline-variant');
+            btnMonth.classList.remove('text-tertiary', 'border-tertiary/50');
+            btnMonth.classList.add('text-on-surface-variant', 'border-outline-variant');
+        } else {
+            initChart(monthlyLabels, monthlyValues);
+            btnMonth.classList.add('text-tertiary', 'border-tertiary/50');
+            btnMonth.classList.remove('text-on-surface-variant', 'border-outline-variant');
+            btnDay.classList.remove('text-tertiary', 'border-tertiary/50');
+            btnDay.classList.add('text-on-surface-variant', 'border-outline-variant');
+        }
+    }
+
+    // Initialize with Monthly view by default
+    document.addEventListener('DOMContentLoaded', () => {
+        updateChart('month');
+        
+        // Drag to scroll functionality for orders table
+        const ordersContainer = document.getElementById('orders-drag-container');
+        if (ordersContainer) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            ordersContainer.addEventListener('mousedown', (e) => {
+                isDown = true;
+                ordersContainer.classList.add('active');
+                ordersContainer.style.cursor = 'grabbing';
+                startX = e.pageX - ordersContainer.offsetLeft;
+                scrollLeft = ordersContainer.scrollLeft;
+            });
+            
+            ordersContainer.addEventListener('mouseleave', () => {
+                isDown = false;
+                ordersContainer.classList.remove('active');
+                ordersContainer.style.cursor = 'grab';
+            });
+            
+            ordersContainer.addEventListener('mouseup', () => {
+                isDown = false;
+                ordersContainer.classList.remove('active');
+                ordersContainer.style.cursor = 'grab';
+            });
+            
+            ordersContainer.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - ordersContainer.offsetLeft;
+                const walk = (x - startX) * 2; // Scroll-fast
+                ordersContainer.scrollLeft = scrollLeft - walk;
+            });
+            
+            ordersContainer.style.cursor = 'grab';
+            
+            // Allow clicking links and buttons inside the table
+            const clickableElements = ordersContainer.querySelectorAll('a, button');
+            clickableElements.forEach(el => {
+                el.style.pointerEvents = 'auto';
+            });
+        }
+    });
+</script>
+</body></html>

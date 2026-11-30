@@ -1,0 +1,913 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#0f1115",
+                        "surface-variant": "#333535",
+                        "surface-container-highest": "#333535",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e2e2e2",
+                        "outline-variant": "#45474b",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container": "#1e2020",
+                        "secondary-container": "#41495f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-high": "#282a2b",
+                        "on-tertiary": "#3c2f00",
+                        "tertiary-container": "#171000",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-error-container": "#ffdad6",
+                        "background": "#121414",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-surface": "#e2e2e2",
+                        "surface": "#121414",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-primary-container": "#7b7c82",
+                        "on-tertiary-container": "#987900",
+                        "surface-bright": "#38393a",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "secondary": "#bec6e1",
+                        "on-primary": "#2f3035",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#121414",
+                        "on-primary-fixed-variant": "#45474b",
+                        "surface-tint": "#c6c6cc",
+                        "primary": "#c6c6cc",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-background": "#e2e2e2",
+                        "primary-fixed": "#e2e2e8",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "on-surface-variant": "#c6c6cb",
+                        "inverse-on-surface": "#2f3131",
+                        "inverse-primary": "#5d5e63",
+                        "on-secondary": "#283045",
+                        "tertiary": "#e9c349",
+                        "on-secondary-container": "#b0b8d2",
+                        "secondary-fixed": "#dae2fe",
+                        "outline": "#909095",
+                        "on-secondary-fixed": "#131b2f",
+                        "on-tertiary-fixed": "#241a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "headline": ["Lora", "serif"],
+                        "display": ["Lora", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "headline-lg": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #121414;
+            color: #e2e2e2;
+        }
+    </style>
+</head>
+<body class="font-body">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <!-- Mobile Menu Button (Hidden on Desktop) -->
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<!-- SideNavBar Shell -->
+<aside class="flex flex-col h-full py-8 bg-primary-container dark:bg-primary-container h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <img alt="Admin User Profile" class="w-10 h-10 rounded-full border border-tertiary/30" data-alt="A professional portrait of a senior luxury watch boutique manager, middle-aged with refined features, wearing a tailored charcoal suit in a dimly lit, high-end showroom. The lighting is dramatic, highlighting the texture of the suit and the polished wood surfaces in the background. The atmosphere is quiet, exclusive, and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCgpac__lFuGDAVUsM9mym0q_ZU_TqKQXFt2s-DdRksjebYi7GIo0YWfNHcDSFHyfFjSQy309q0klgKatGxkZ0c0WOHCUFjR9H0TYJVyMxj6oEpznXJ1mP3LqVEWi8CTcS6m8Q-6pANXEfMjpmabvn1OsqVyPSjGymBeBiMLFTu008OnwmjNItiliE9oxbLg8dPa0FS5XcyLEKDPdE8-cEpzPlmsSdWpf2s1K5PwnEqvmddi4kD3d9O_FeiWzSo8eCOp4VCp2ETAM"/>
+        <div>
+            <p class="font-label text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="font-body text-xs text-on-surface-variant">Quản lý Excellence</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <!-- Active Tab -->
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 bg-blue-900/10 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 p-12 min-h-screen pt-24">
+    <div class="max-w-[1440px] mx-auto">
+        <header class="mb-12">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Quản Lý Đơn Hàng</h2>
+            <p class="text-on-surface-variant font-body text-lg">Giám sát và điều phối các giao dịch đồng hồ cao cấp.</p>
+        </header>
+        <div class="grid grid-cols-12 gap-8">
+            <!-- Order List Table -->
+            <div class="col-span-12 lg:col-span-9 space-y-8">
+                <section class="bg-surface-container-low border border-outline-variant/30 rounded-lg overflow-hidden shadow-2xl">
+                    <div class="px-8 py-6 border-b border-outline-variant/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface-container-low/50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-1 h-6 bg-tertiary rounded-full"></div>
+                            <h2 class="font-display text-xl text-on-surface">Danh Sách Đơn Hàng</h2>
+                        </div>
+                        
+                        <div class="flex flex-wrap items-center gap-3">
+                            <!-- Premium Status Filter -->
+                            <div class="relative group">
+                                <div class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-[13px] text-tertiary/70 group-hover:text-tertiary transition-colors">filter_alt</span>
+                                </div>
+                                <select id="statusFilter" onchange="filterOrders()" 
+                                        class="appearance-none pl-8 pr-8 py-1.5 bg-surface-container border border-outline-variant/30 rounded-lg text-[10px] font-bold uppercase tracking-widest text-on-surface-variant focus:outline-none focus:border-tertiary/50 focus:ring-1 focus:ring-tertiary/20 cursor-pointer transition-all hover:bg-surface-container-high">
+                                    <option value="All" th:selected="${currentStatus == 'All'}">Tất cả đơn hàng</option>
+                                    <option value="Chờ xác nhận" th:selected="${currentStatus == 'Chờ xác nhận'}">Chờ xác nhận</option>
+                                    <option value="Đang giao hàng" th:selected="${currentStatus == 'Đang giao hàng'}">Đang giao hàng</option>
+                                    <option value="Đã giao hàng" th:selected="${currentStatus == 'Đã giao hàng'}">Đã giao hàng</option>
+                                    <option value="Đã nhận hàng" th:selected="${currentStatus == 'Đã nhận hàng'}">Đã nhận hàng</option>
+                                    <option value="Đã hủy" th:selected="${currentStatus == 'Đã hủy'}">Đã hủy</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-xs text-on-surface-variant">expand_more</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Month Filter -->
+                            <div class="relative group">
+                                <div class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-[13px] text-tertiary/70 group-hover:text-tertiary transition-colors">calendar_month</span>
+                                </div>
+                                <select id="monthFilter" onchange="filterOrders()" 
+                                        class="appearance-none pl-8 pr-8 py-1.5 bg-surface-container border border-outline-variant/30 rounded-lg text-[10px] font-bold uppercase tracking-widest text-on-surface-variant focus:outline-none focus:border-tertiary/50 focus:ring-1 focus:ring-tertiary/20 cursor-pointer transition-all hover:bg-surface-container-high">
+                                    <option value="">Tất cả tháng</option>
+                                    <option th:each="m : ${#numbers.sequence(1, 12)}" th:value="${m}" th:text="'Tháng ' + ${m}" th:selected="${filterMonth == m}"></option>
+                                </select>
+                                <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-xs text-on-surface-variant">expand_more</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Year Filter -->
+                            <div class="relative group">
+                                <div class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-[13px] text-tertiary/70 group-hover:text-tertiary transition-colors">event</span>
+                                </div>
+                                <select id="yearFilter" onchange="filterOrders()" 
+                                        class="appearance-none pl-8 pr-8 py-1.5 bg-surface-container border border-outline-variant/30 rounded-lg text-[10px] font-bold uppercase tracking-widest text-on-surface-variant focus:outline-none focus:border-tertiary/50 focus:ring-1 focus:ring-tertiary/20 cursor-pointer transition-all hover:bg-surface-container-high">
+                                    <option value="">Tất cả năm</option>
+                                    <option th:each="y : ${#numbers.sequence(2023, 2030)}" th:value="${y}" th:text="'Năm ' + ${y}" th:selected="${filterYear == y}"></option>
+                                </select>
+                                <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-xs text-on-surface-variant">expand_more</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Clear Filters Button -->
+                            <a href="/quanlydonhang" class="flex items-center justify-center p-1.5 text-on-surface-variant hover:text-red-400 hover:bg-red-400/10 rounded transition-all" title="Xóa bộ lọc">
+                                <span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+                            </a>
+                            
+                            <!-- Premium Export Button -->
+                            <a th:href="@{/admin/orders/export-csv(status=${currentStatus}, filterMonth=${filterMonth}, filterYear=${filterYear})}"
+                               class="flex items-center gap-2 px-4 py-1.5 bg-tertiary text-on-tertiary rounded-lg text-[10px] font-bold uppercase tracking-widest hover:opacity-90 hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all active:scale-95 ml-2">
+                                <span class="material-symbols-outlined text-sm">download</span>
+                                <span>Xuất CSV</span>
+                            </a>
+
+                            <!-- Create Order Button -->
+                            <button onclick="openCreateOrderModal()" 
+                                    class="flex items-center gap-2 px-4 py-1.5 bg-surface-container-highest/50 text-tertiary border border-tertiary/30 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-tertiary/10 transition-all active:scale-95 shadow-lg">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                                <span>Tạo Đơn Hàng</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto custom-scrollbar select-none" id="orders-drag-container">
+                        <table class="w-full text-left border-collapse min-w-[1000px] select-none pointer-events-none">
+                            <thead class="bg-surface-container-highest/50 font-label text-[10px] tracking-widest uppercase text-on-surface-variant">
+                            <tr>
+                                <th class="px-8 py-4 border-b border-outline-variant/30">Khách Hàng</th>
+                                <th class="px-8 py-4 border-b border-outline-variant/30">Sản Phẩm</th>
+                                <th class="px-8 py-4 border-b border-outline-variant/30 text-right">Tổng Tiền</th>
+                                <th class="px-8 py-4 border-b border-outline-variant/30 text-center">Trạng Thái</th>
+                                <th class="px-8 py-4 border-b border-outline-variant/30 text-center">Thao Tác</th>
+                                <th class="px-8 py-4 border-b border-outline-variant/30 text-center">Chuyển Trạng Thái</th>
+                            </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/10 text-on-surface font-body text-sm">
+                            <th:block th:each="order : ${orders}">
+                                <tr th:classappend="${highlightOrderId != null and highlightOrderId == order.orderId ? 'bg-yellow-500/20 border-l-4 border-yellow-500' : 'hover:bg-surface-container-high/40 transition-colors'}">
+                                    <td class="px-8 py-6">
+                                        <div class="flex flex-col">
+                                            <span th:text="${order.customer.name}">Nguyễn Văn A</span>
+                                            <span class="text-xs text-on-surface-variant" th:text="${order.customer.email}">nguyen.a@email.com</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6" th:text="${order.orderDetails != null and order.orderDetails.size() > 0 ? order.orderDetails[0].product.name + (order.orderDetails.size() > 1 ? ' ...' : '') : 'N/A'}">Patek Philippe Nautilus 5711</td>
+                                    <td class="px-8 py-6 text-right font-display text-tertiary whitespace-nowrap" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">$124,500</td>
+                                    <td class="px-8 py-6 text-center whitespace-nowrap">
+                                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border inline-block"
+                                              th:text="${order.status}"
+                                              th:classappend="${order.status == 'Đã nhận hàng' ? 'bg-green-500/10 text-green-400 border-green-500/30' : 
+                                                             (order.status == 'Đang giao hàng' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' :
+                                                             (order.status == 'Đã giao hàng' ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' :
+                                                             (order.status == 'Đã hủy' ? 'bg-red-500/10 text-red-400 border-red-500/30' : 
+                                                             'bg-tertiary/10 text-tertiary border-tertiary/30')))}">
+                                            Chờ xác nhận
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-6 text-center whitespace-nowrap">
+                                        <div class="flex justify-center items-center gap-3">
+                                            <button type="button" th:onclick="'toggleDetails(' + ${order.orderId} + ')'" class="hover:text-tertiary transition-colors">
+                                                <span class="material-symbols-outlined" title="Xem chi tiết">visibility</span>
+                                            </button>
+                                            <a th:href="@{/admin/orders/export-invoice/{id}(id=${order.orderId})}" class="hover:text-tertiary transition-colors">
+                                                <span class="material-symbols-outlined" title="Xuất hóa đơn">receipt_long</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6 text-center whitespace-nowrap">
+                                        <div class="flex justify-center items-center gap-2">
+                                            <!-- Transitions for 'Chờ xác nhận' -->
+                                            <th:block th:if="${order.status == 'Chờ xác nhận'}">
+                                                <form th:action="@{/admin/orders/update-status}" method="post" class="inline" onsubmit="return submitOrderStatusAjax(event, this)">
+                                                    <input type="hidden" name="orderId" th:value="${order.orderId}"/>
+                                                    <input type="hidden" name="status" value="Đang giao hàng"/>
+                                                    <input type="hidden" name="page" th:value="${currentPage}"/>
+                                                    <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}"/>
+                                                    <input type="hidden" name="filterMonth" th:value="${filterMonth}"/>
+                                                    <input type="hidden" name="filterYear" th:value="${filterYear}"/>
+                                                    <button type="submit" class="whitespace-nowrap px-3 py-1.5 bg-tertiary text-on-tertiary rounded text-[10px] font-bold uppercase hover:opacity-90 transition-opacity">Xác nhận & Giao</button>
+                                                </form>
+                                                <form th:action="@{/admin/orders/update-status}" method="post" class="inline" onsubmit="if(!confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) return false; return submitOrderStatusAjax(event, this);">
+                                                    <input type="hidden" name="orderId" th:value="${order.orderId}"/>
+                                                    <input type="hidden" name="status" value="Đã hủy"/>
+                                                    <input type="hidden" name="page" th:value="${currentPage}"/>
+                                                    <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}"/>
+                                                    <input type="hidden" name="filterMonth" th:value="${filterMonth}"/>
+                                                    <input type="hidden" name="filterYear" th:value="${filterYear}"/>
+                                                    <button type="submit" class="whitespace-nowrap px-3 py-1.5 bg-red-500/10 text-red-400 border border-red-500/30 rounded text-[10px] font-bold uppercase hover:bg-red-500/20 transition-all">Hủy</button>
+                                                </form>
+                                            </th:block>
+
+                                            <!-- Transitions for 'Đang giao hàng' -->
+                                            <th:block th:if="${order.status == 'Đang giao hàng'}">
+                                                <form th:action="@{/admin/orders/update-status}" method="post" class="inline" onsubmit="return submitOrderStatusAjax(event, this)">
+                                                    <input type="hidden" name="orderId" th:value="${order.orderId}"/>
+                                                    <input type="hidden" name="status" value="Đã giao hàng"/>
+                                                    <input type="hidden" name="page" th:value="${currentPage}"/>
+                                                    <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}"/>
+                                                    <input type="hidden" name="filterMonth" th:value="${filterMonth}"/>
+                                                    <input type="hidden" name="filterYear" th:value="${filterYear}"/>
+                                                    <button type="submit" class="whitespace-nowrap px-4 py-1.5 bg-blue-500 text-white rounded text-[10px] font-bold uppercase hover:opacity-90 transition-opacity">Đã giao</button>
+                                                </form>
+                                            </th:block>
+
+                                            <!-- Transitions for 'Đã giao hàng' -->
+                                            <th:block th:if="${order.status == 'Đã giao hàng'}">
+                                                <form th:action="@{/admin/orders/update-status}" method="post" class="inline" onsubmit="return submitOrderStatusAjax(event, this)">
+                                                    <input type="hidden" name="orderId" th:value="${order.orderId}"/>
+                                                    <input type="hidden" name="status" value="Đã nhận hàng"/>
+                                                    <input type="hidden" name="page" th:value="${currentPage}"/>
+                                                    <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}"/>
+                                                    <input type="hidden" name="filterMonth" th:value="${filterMonth}"/>
+                                                    <input type="hidden" name="filterYear" th:value="${filterYear}"/>
+                                                    <button type="submit" class="whitespace-nowrap px-4 py-1.5 bg-green-500 text-white rounded text-[10px] font-bold uppercase hover:opacity-90 transition-opacity">Hoàn tất</button>
+                                                </form>
+                                            </th:block>
+
+                                            <!-- No transitions for terminal states -->
+                                            <span th:if="${order.status == 'Đã nhận hàng' or order.status == 'Đã hủy'}" class="whitespace-nowrap text-[10px] text-on-surface-variant italic">Không có thao tác thêm</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Detail Row -->
+                                <tr th:id="'details-' + ${order.orderId}" class="hidden bg-surface-container-lowest/50">
+                                    <td colspan="6" class="px-12 py-6">
+                                        <div class="grid grid-cols-2 gap-8">
+                                            <div>
+                                                <h4 class="font-display text-tertiary text-xs uppercase tracking-widest mb-4">Thông tin chi tiết đơn hàng</h4>
+                                                <ul class="space-y-2 text-xs text-on-surface-variant">
+                                                    <li><span class="text-on-surface">Địa chỉ giao hàng:</span> <span th:text="${order.shippingAddress != null ? order.shippingAddress.address : 'N/A'}"></span></li>
+                                                    <li><span class="text-on-surface">Người nhận:</span> <span th:text="${order.shippingAddress != null ? order.shippingAddress.receiverName : 'N/A'}"></span></li>
+                                                    <li><span class="text-on-surface">Số điện thoại:</span> <span th:text="${order.shippingAddress != null ? order.shippingAddress.phoneNumber : 'N/A'}"></span></li>
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-display text-tertiary text-xs uppercase tracking-widest mb-4">Danh sách sản phẩm</h4>
+                                                <table class="w-full text-[10px]">
+                                                    <tr th:each="detail : ${order.orderDetails}" class="border-b border-outline-variant/10">
+                                                        <td class="py-2" th:text="${detail.product.name}">Product Name</td>
+                                                        <td class="py-2 text-center" th:text="'x' + ${detail.quantity}">x1</td>
+                                                        <td class="py-2 text-right" th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">10,000 đ</td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </th:block>
+                            <tr th:if="${orders == null or orders.empty}">
+                                <td colspan="6" class="px-8 py-12 text-center text-on-surface-variant italic">
+                                    Không có dữ liệu đơn hàng
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-8 py-4 bg-surface-container border-t border-outline-variant/30 flex justify-between items-center text-on-surface-variant text-xs">
+                        <span th:text="'Hiển thị ' + ${orders.size()} + ' trong số ' + ${totalItems} + ' đơn hàng'">Hiển thị 6 trong số 128 đơn hàng</span>
+                        <div class="flex gap-2" th:if="${totalPages > 1}">
+                            <!-- Previous Page -->
+                            <a th:href="@{/quanlydonhang(page=${currentPage - 1}, status=${currentStatus}, filterMonth=${filterMonth}, filterYear=${filterYear})}" 
+                               th:if="${currentPage > 0}"
+                               class="px-3 py-1 border border-outline-variant/30 rounded-md hover:bg-surface-container-high transition-colors">Trước</a>
+                            
+                            <!-- Page Numbers -->
+                            <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                                <a th:href="@{/quanlydonhang(page=${i}, status=${currentStatus}, filterMonth=${filterMonth}, filterYear=${filterYear})}" 
+                                   th:text="${i + 1}"
+                                   th:classappend="${i == currentPage ? 'bg-tertiary text-on-tertiary font-bold' : 'border border-outline-variant/30 hover:bg-surface-container-high'}"
+                                   class="px-3 py-1 rounded-md transition-colors">1</a>
+                            </th:block>
+
+                            <!-- Next Page -->
+                            <a th:href="@{/quanlydonhang(page=${currentPage + 1}, status=${currentStatus}, filterMonth=${filterMonth}, filterYear=${filterYear})}" 
+                               th:if="${currentPage < totalPages - 1}"
+                               class="px-3 py-1 border border-outline-variant/30 rounded-md hover:bg-surface-container-high transition-colors">Sau</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Sidebars -->
+            <div class="col-span-12 lg:col-span-3 space-y-8">
+                <!-- Inventory Health Section -->
+                <section class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-6 shadow-xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-tertiary" data-icon="inventory_2">inventory_2</span>
+                        <h2 class="font-display text-lg text-on-surface">Sức Khỏe Kho</h2>
+                    </div>
+                    <div class="space-y-4 max-h-[420px] overflow-y-auto pr-2 custom-scrollbar">
+                        <th:block th:each="product : ${lowStockProducts}">
+                            <div class="p-4 bg-surface-container-high border-l-2 border-tertiary/50 rounded-r-lg">
+                                <p class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-1">Sắp hết hàng</p>
+                                <h3 class="font-body text-sm font-semibold mb-2" th:text="${product.name}">Cartier Santos Large</h3>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-error" th:text="'Còn ' + ${product.stockQuantity} + ' chiếc'">Còn 02 chiếc</span>
+                                    <button th:data-id="${product.id}" 
+                                            th:data-name="${product.name}"
+                                            onclick="restockProduct(this)"
+                                            class="text-[10px] font-bold text-tertiary uppercase border-b border-tertiary/30 hover:border-tertiary transition-all">Nhập hàng</button>
+                                </div>
+                            </div>
+                        </th:block>
+                        <div th:if="${lowStockProducts == null or lowStockProducts.empty}" class="p-4 text-center text-xs text-on-surface-variant italic">
+                            Kho hàng hiện tại ổn định.
+                        </div>
+                    </div>
+
+                    <!-- Restock Modal -->
+                    <div id="restockModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+                        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                            <div class="fixed inset-0 bg-black/80 transition-opacity" aria-hidden="true" onclick="closeRestockModal()"></div>
+                            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                            
+                            <div class="inline-block align-bottom bg-surface-container-low border border-outline-variant/30 rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                                <div class="p-8">
+                                    <div class="flex items-center gap-4 mb-6">
+                                        <div class="w-12 h-12 bg-tertiary/10 rounded-full flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-tertiary">inventory_2</span>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-display text-on-surface" id="modalProductName">Tên sản phẩm</h3>
+                                            <p class="text-xs text-on-surface-variant uppercase tracking-widest font-label">Cập nhật tồn kho sản phẩm</p>
+                                        </div>
+                                    </div>
+
+                                    <form id="restockForm" th:action="@{/admin/products/restock}" method="post">
+                                        <input type="hidden" name="productId" id="restockProductId">
+                                        <input type="hidden" name="page" th:value="${currentPage}">
+                                        <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}">
+                                        
+                                        <div class="space-y-6">
+                                            <div class="grid grid-cols-2 gap-4">
+                                                <div class="p-4 bg-surface-container rounded-lg border border-outline-variant/20">
+                                                    <p class="text-[10px] text-on-surface-variant uppercase mb-1">Hiện tại</p>
+                                                    <p class="text-2xl font-display text-on-surface" id="modalCurrentStock">0</p>
+                                                </div>
+                                                <div class="p-4 bg-tertiary/5 rounded-lg border border-tertiary/20">
+                                                    <p class="text-[10px] text-tertiary uppercase mb-1">Dự kiến sau nhập</p>
+                                                    <p class="text-2xl font-display text-tertiary" id="modalExpectedStock">0</p>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label for="restockQuantityInput" class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Số lượng nhập thêm</label>
+                                                <input type="number" id="restockQuantityInput" name="quantity" 
+                                                       class="w-full bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-tertiary transition-colors"
+                                                       placeholder="Ví dụ: 10" required min="1" oninput="updateExpectedStock()">
+                                                <p id="restockError" class="mt-2 text-[10px] text-error hidden italic">Số lượng nhập thêm phải lớn hơn 0.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-8 flex gap-3">
+                                            <button type="button" onclick="closeRestockModal()"
+                                                    class="flex-1 px-6 py-3 border border-outline-variant/30 text-on-surface rounded-lg text-sm font-bold uppercase hover:bg-surface-container-high transition-colors">Hủy</button>
+                                            <button type="submit"
+                                                    class="flex-1 px-6 py-3 bg-tertiary text-on-tertiary rounded-lg text-sm font-bold uppercase hover:opacity-90 transition-opacity">Xác nhận nhập kho</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <script th:inline="javascript">
+                        let currentStockForModal = 0;
+
+                        function restockProduct(button) {
+                            const productId = button.getAttribute('data-id');
+                            const productName = button.getAttribute('data-name');
+                            // Extract current stock from the sibling span text "Còn X chiếc"
+                            const stockText = button.previousElementSibling.innerText;
+                            currentStockForModal = parseInt(stockText.match(/\d+/)[0]);
+
+                            document.getElementById('modalProductName').innerText = productName;
+                            document.getElementById('restockProductId').value = productId;
+                            document.getElementById('modalCurrentStock').innerText = currentStockForModal;
+                            document.getElementById('restockQuantityInput').value = 10;
+                            updateExpectedStock();
+
+                            document.getElementById('restockModal').classList.remove('hidden');
+                            document.body.style.overflow = 'hidden';
+                        }
+
+                        function closeRestockModal() {
+                            document.getElementById('restockModal').classList.add('hidden');
+                            document.body.style.overflow = 'auto';
+                        }
+
+                        function updateExpectedStock() {
+                            const addQty = parseInt(document.getElementById('restockQuantityInput').value) || 0;
+                            const expected = currentStockForModal + addQty;
+                            document.getElementById('modalExpectedStock').innerText = expected;
+                            
+                            const errorEl = document.getElementById('restockError');
+                            if (addQty <= 0) {
+                                errorEl.classList.remove('hidden');
+                            } else {
+                                errorEl.classList.add('hidden');
+                            }
+                        }
+                    </script>
+                    
+                    <style>
+                        .custom-scrollbar::-webkit-scrollbar {
+                            width: 4px;
+                        }
+                        .custom-scrollbar::-webkit-scrollbar-track {
+                            background: rgba(255, 255, 255, 0.05);
+                            border-radius: 10px;
+                        }
+                        .custom-scrollbar::-webkit-scrollbar-thumb {
+                            background: rgba(212, 175, 55, 0.3);
+                            border-radius: 10px;
+                        }
+                        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                            background: rgba(212, 175, 55, 0.5);
+                        }
+                    </style>
+                </section>
+                <!-- Customer Insights -->
+                <section id="topCustomersSection" class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-6 shadow-xl relative overflow-hidden">
+                    <div th:fragment="topCustomersFragment" id="topCustomersFragment">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-tertiary" data-icon="groups">groups</span>
+                                <h2 class="font-display text-lg text-on-surface">Khách Tiêu Biểu</h2>
+                            </div>
+                            <!-- Month Switcher (AJAX) -->
+                            <div class="flex items-center gap-2 bg-surface-container rounded-lg p-1 border border-outline-variant/20">
+                                <button th:onclick="'changeInsightMonth(-1, ' + ${insightMonth} + ', ' + ${insightYear} + ')'"
+                                        class="p-1 hover:text-tertiary transition-colors flex items-center">
+                                    <span class="material-symbols-outlined text-sm leading-none">chevron_left</span>
+                                </button>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant min-w-[60px] text-center" 
+                                      th:text="${insightMonth} + '/' + ${insightYear}">05/2026</span>
+                                <button th:onclick="'changeInsightMonth(1, ' + ${insightMonth} + ', ' + ${insightYear} + ')'"
+                                        class="p-1 hover:text-tertiary transition-colors flex items-center">
+                                    <span class="material-symbols-outlined text-sm leading-none">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3 max-h-[220px] overflow-y-auto pr-2 custom-scrollbar">
+                            <th:block th:each="data, iter : ${topCustomers}">
+                                <div class="flex items-center gap-4 p-3 bg-surface-container-high/50 rounded-lg border border-outline-variant/10 hover:border-tertiary/30 transition-all group">
+                                    <div class="relative">
+                                        <div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary font-display font-bold group-hover:bg-tertiary group-hover:text-on-tertiary transition-all"
+                                             th:text="${#strings.substring(data[0].name, 0, 1)}">A</div>
+                                        <span class="absolute -top-1 -right-1 bg-surface-container border border-outline-variant/30 text-[8px] font-bold px-1.5 rounded-full"
+                                              th:text="${iter.count}">1</span>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-xs font-semibold text-on-surface truncate" th:text="${data[0].name}">Nguyễn Văn A</p>
+                                        <p class="text-[9px] text-on-surface-variant truncate" th:text="${data[0].email}">nguyen.a@email.com</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[11px] font-bold text-tertiary font-display" th:text="${#numbers.formatDecimal(data[1], 0, 'COMMA', 0, 'POINT')} + ' đ'">15.000.000 đ</p>
+                                        <p class="text-[8px] text-on-surface-variant uppercase tracking-tighter">Tổng chi tiêu</p>
+                                    </div>
+                                </div>
+                            </th:block>
+                            <div th:if="${topCustomers == null or topCustomers.empty}" class="p-8 text-center text-xs text-on-surface-variant italic">
+                                Không có dữ liệu trong tháng này.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <script th:inline="javascript">
+                    async function changeInsightMonth(offset, currentMonth, currentYear) {
+                        let month = currentMonth + offset;
+                        let year = currentYear;
+                        
+                        if (month < 1) { month = 12; year--; }
+                        else if (month > 12) { month = 1; year++; }
+                        
+                        try {
+                            const response = await fetch(`/admin/top-customers-fragment?insightMonth=${month}&insightYear=${year}`);
+                            if (response.ok) {
+                                const html = await response.text();
+                                document.getElementById('topCustomersFragment').innerHTML = html;
+                            }
+                        } catch (error) {
+                            console.error('Error fetching top customers:', error);
+                        }
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    function toggleDetails(orderId) {
+        const detailRow = document.getElementById('details-' + orderId);
+        if (detailRow.classList.contains('hidden')) {
+            detailRow.classList.remove('hidden');
+        } else {
+            detailRow.classList.add('hidden');
+        }
+    }
+
+    function filterOrders() {
+        const status = document.getElementById('statusFilter').value;
+        const month = document.getElementById('monthFilter').value;
+        const year = document.getElementById('yearFilter').value;
+        
+        let url = `/quanlydonhang?status=${status}`;
+        if (month) url += `&filterMonth=${month}`;
+        if (year) url += `&filterYear=${year}`;
+        
+        window.location.href = url;
+    }
+
+    // Ajax Order Status Update
+    async function submitOrderStatusAjax(event, form) {
+        event.preventDefault();
+        
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Đang xử lý...';
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+
+        try {
+            const formData = new FormData(form);
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                redirect: 'follow'
+            });
+            
+            if (response.ok) {
+                // Tự động tải lại phần bảng để cập nhật dữ liệu mới nhất 
+                // nhưng vẫn giữ nguyên toàn bộ filter trên thanh địa chỉ (URL) hiện tại
+                window.location.reload();
+            } else {
+                alert('Có lỗi xảy ra khi cập nhật trạng thái.');
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Có lỗi xảy ra khi kết nối đến máy chủ.');
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+        }
+        return false;
+    }
+</script>
+<!-- Create Order Modal -->
+<div id="createOrderModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCreateOrderModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl bg-surface-container-low border border-outline-variant/30 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+        <form action="/admin/orders/create" method="post">
+            <div class="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">add_shopping_cart</span>
+                    <h3 class="font-display text-2xl text-on-surface">Tạo Đơn Hàng Mới</h3>
+                </div>
+                <button type="button" onclick="closeCreateOrderModal()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div class="p-8 max-h-[70vh] overflow-y-auto space-y-8">
+                <!-- Customer & Info Section -->
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <label class="block font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Khách Hàng</label>
+                        <select name="customerId" required class="w-full bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-tertiary transition-colors">
+                            <option value="">Chọn khách hàng...</option>
+                            <option th:each="customer : ${allCustomers}" th:value="${customer.customerId}" th:text="${customer.name + ' (' + customer.email + ')'}"></option>
+                        </select>
+                    </div>
+                    <div class="space-y-4">
+                        <label class="block font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Số Điện Thoại</label>
+                        <input type="text" name="phoneNumber" required class="w-full bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-tertiary transition-colors" placeholder="0901234567"/>
+                    </div>
+                    <div class="col-span-2 space-y-4">
+                        <label class="block font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Địa Chỉ Giao Hàng</label>
+                        <textarea name="address" required rows="2" class="w-full bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-tertiary transition-colors" placeholder="Nhập địa chỉ giao hàng cụ thể..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Products Selection -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <label class="block font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Sản Phẩm</label>
+                        <button type="button" onclick="addProductRow()" class="text-tertiary hover:text-tertiary-fixed transition-colors flex items-center gap-1 font-label text-[10px] tracking-widest uppercase">
+                            <span class="material-symbols-outlined text-sm">add_circle</span> Thêm Sản Phẩm
+                        </button>
+                    </div>
+                    
+                    <div id="productRowsContainer" class="space-y-3">
+                        <!-- Product Row Template -->
+                        <div class="product-row flex gap-4 items-end bg-surface/30 p-4 rounded-lg border border-outline-variant/10">
+                            <div class="flex-1 space-y-2">
+                                <label class="block text-[10px] text-on-surface-variant opacity-70">Chọn Đồng Hồ</label>
+                                <select name="productIds" onchange="updateProductPrice(this)" required class="w-full bg-surface border border-outline-variant/30 rounded px-3 py-2 text-xs focus:outline-none focus:border-tertiary">
+                                    <option value="" data-price="0">-- Chọn sản phẩm --</option>
+                                    <option th:each="p : ${allProducts}" 
+                                            th:value="${p.id}" 
+                                            th:data-price="${p.price}"
+                                            th:data-stock="${p.stockQuantity}"
+                                            th:text="${p.name + ' (Tồn: ' + p.stockQuantity + ')'}"></option>
+                                </select>
+                            </div>
+                            <div class="w-24 space-y-2">
+                                <label class="block text-[10px] text-on-surface-variant opacity-70">Số Lượng</label>
+                                <input type="text" inputmode="numeric" name="quantities" value="1" oninput="handleAdminQuantityInput(this)" class="w-full bg-surface border border-outline-variant/30 rounded px-3 py-2 text-xs focus:outline-none focus:border-tertiary"/>
+                            </div>
+                            <div class="w-40 space-y-2">
+                                <label class="block text-[10px] text-on-surface-variant opacity-70">Thành Tiền</label>
+                                <div class="row-total text-tertiary font-display text-sm py-2">0 đ</div>
+                            </div>
+                            <button type="button" onclick="removeProductRow(this)" class="p-2 text-error/60 hover:text-error transition-colors mb-0.5">
+                                <span class="material-symbols-outlined">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="flex justify-end pt-6 border-t border-outline-variant/20">
+                    <div class="text-right">
+                        <p class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-1">Tổng Giá Trị Đơn Hàng</p>
+                        <h4 id="adminOrderTotal" class="font-display text-3xl text-tertiary">0 đ</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-8 py-6 bg-surface-container-highest/10 border-t border-outline-variant/20 flex justify-end gap-4">
+                <button type="button" onclick="closeCreateOrderModal()" class="px-8 py-3 text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-variant transition-colors rounded">HỦY BỎ</button>
+                <button type="submit" class="px-8 py-3 bg-tertiary text-on-tertiary font-label-caps text-label-caps hover:opacity-90 transition-opacity rounded shadow-xl">XÁC NHẬN TẠO ĐƠN</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    function openCreateOrderModal() {
+        document.getElementById('createOrderModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCreateOrderModal() {
+        document.getElementById('createOrderModal').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function addProductRow() {
+        const container = document.getElementById('productRowsContainer');
+        const firstRow = container.querySelector('.product-row');
+        const newRow = firstRow.cloneNode(true);
+        
+        // Reset values
+        newRow.querySelector('select').value = '';
+        newRow.querySelector('input').value = '1';
+        newRow.querySelector('.row-total').innerText = '0 đ';
+        
+        container.appendChild(newRow);
+    }
+
+    function removeProductRow(btn) {
+        const rows = document.querySelectorAll('.product-row');
+        if (rows.length > 1) {
+            btn.closest('.product-row').remove();
+            calculateAdminOrderTotal();
+        } else {
+            alert('Đơn hàng phải có ít nhất một sản phẩm.');
+        }
+    }
+
+    function updateProductPrice(select) {
+        const row = select.closest('.product-row');
+        row.querySelector('input[name="quantities"]').value = 1;
+        calculateAdminOrderTotal();
+    }
+
+    function handleAdminQuantityInput(input) {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        if (input.value !== '') {
+            let val = parseInt(input.value);
+            
+            const row = input.closest('.product-row');
+            const select = row.querySelector('select[name="productIds"]');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (selectedOption && selectedOption.value !== "") {
+                let stock = parseInt(selectedOption.dataset.stock);
+                if (val > stock) {
+                    alert("Sản phẩm không đủ số lượng trong kho. Chỉ còn " + stock + " sản phẩm.");
+                    input.value = stock;
+                }
+            }
+        }
+        calculateAdminOrderTotal();
+    }
+
+    function calculateAdminOrderTotal() {
+        let grandTotal = 0;
+        document.querySelectorAll('.product-row').forEach(row => {
+            const select = row.querySelector('select');
+            const qty = parseInt(row.querySelector('input').value) || 0;
+            const price = parseFloat(select.options[select.selectedIndex]?.dataset.price) || 0;
+            const total = price * qty;
+            
+            grandTotal += total;
+            row.querySelector('.row-total').innerText = total.toLocaleString('vi-VN') + ' đ';
+        });
+        
+        document.getElementById('adminOrderTotal').innerText = grandTotal.toLocaleString('vi-VN') + ' đ';
+    }
+
+    // Drag to scroll functionality for orders table
+    document.addEventListener("DOMContentLoaded", function() {
+        const ordersContainer = document.getElementById('orders-drag-container');
+        if (ordersContainer) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            ordersContainer.addEventListener('mousedown', (e) => {
+                isDown = true;
+                ordersContainer.classList.add('active');
+                ordersContainer.style.cursor = 'grabbing';
+                startX = e.pageX - ordersContainer.offsetLeft;
+                scrollLeft = ordersContainer.scrollLeft;
+            });
+            
+            ordersContainer.addEventListener('mouseleave', () => {
+                isDown = false;
+                ordersContainer.classList.remove('active');
+                ordersContainer.style.cursor = 'grab';
+            });
+            
+            ordersContainer.addEventListener('mouseup', () => {
+                isDown = false;
+                ordersContainer.classList.remove('active');
+                ordersContainer.style.cursor = 'grab';
+            });
+            
+            ordersContainer.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - ordersContainer.offsetLeft;
+                const walk = (x - startX) * 2; // Scroll-fast
+                ordersContainer.scrollLeft = scrollLeft - walk;
+            });
+            
+            ordersContainer.style.cursor = 'grab';
+            
+            // Allow clicking links and buttons inside the table
+            const clickableElements = ordersContainer.querySelectorAll('a, button, select');
+            clickableElements.forEach(el => {
+                el.style.pointerEvents = 'auto';
+            });
+        }
+    });
+</script>
+</body></html>

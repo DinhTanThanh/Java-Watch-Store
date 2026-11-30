@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HOROLOGE - Collections</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#7b7c82",
+                      "surface-container-highest": "#333535",
+                      "secondary-fixed-dim": "#bec6e1",
+                      "surface-container-lowest": "#0c0f0f",
+                      "surface-variant": "#333535",
+                      "inverse-on-surface": "#2f3131",
+                      "on-primary": "#2f3035",
+                      "background": "#121414",
+                      "secondary": "#bec6e1",
+                      "surface-container": "#1e2020",
+                      "on-background": "#e2e2e2",
+                      "tertiary-fixed": "#ffe088",
+                      "primary-fixed": "#e2e2e8",
+                      "on-secondary-fixed": "#131b2f",
+                      "on-tertiary-container": "#987900",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "surface-bright": "#38393a",
+                      "tertiary-container": "#171000",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-surface-variant": "#c6c6cb",
+                      "on-secondary": "#283045",
+                      "surface": "#121414",
+                      "on-tertiary": "#3c2f00",
+                      "on-secondary-container": "#b0b8d2",
+                      "surface-container-high": "#282a2b",
+                      "inverse-surface": "#e2e2e2",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "on-error": "#690005",
+                      "outline-variant": "#45474b",
+                      "outline": "#909095",
+                      "surface-tint": "#c6c6cc",
+                      "on-surface": "#e2e2e2",
+                      "inverse-primary": "#5d5e63",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#45474b",
+                      "secondary-container": "#41495f",
+                      "surface-dim": "#121414",
+                      "primary-fixed-dim": "#c6c6cc",
+                      "surface-container-low": "#1a1c1c",
+                      "on-primary-fixed": "#1a1c20",
+                      "secondary-fixed": "#dae2fe",
+                      "error": "#ffb4ab",
+                      "primary-container": "#0f1115",
+                      "primary": "#c6c6cc",
+                      "tertiary": "#e9c349",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap": "128px",
+                      "margin-edge": "64px",
+                      "gutter": "32px",
+                      "container-max": "1440px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display-xl": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.15em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-xl": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+          },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen antialiased selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <!-- Mobile Menu Button (Hidden on Desktop) -->
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-yellow-600 dark:text-yellow-500 border-b border-yellow-600 dark:border-yellow-500 pb-1 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+
+                    <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" id="navCartIcon" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Custom Toast Notification -->
+<div id="toastNotification" class="fixed top-24 right-8 z-[100] transform transition-all duration-500 translate-x-[150%] flex items-center gap-3 bg-[#0F1115]/95 backdrop-blur-md border rounded px-6 py-4 shadow-2xl max-w-sm pointer-events-auto">
+    <span class="material-symbols-outlined">error</span>
+    <span id="toastMessage" class="font-body-md text-body-md text-on-surface font-semibold">Thông báo</span>
+    <button onclick="hideToast()" class="ml-4 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+    </button>
+</div>
+
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto px-margin-edge pt-32 pb-16">
+    <!-- Header -->
+    <div class="mb-16 flex flex-col items-center text-center"><h1 class="font-headline-lg text-6xl md:text-7xl font-bold text-on-surface mb-6 tracking-tight">Bộ Sưu Tập Tuyệt Tác</h1><p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Khám phá sự lựa chọn tinh tuyển của những kỳ quan chế tác đồng hồ, được hoàn thiện tỉ mỉ vì độ chính xác và vẻ đẹp vĩnh cửu.</p></div>
+    <!-- Live Search Bar -->
+    <div class="mb-10 flex items-center justify-center">
+        <div id="search-wrapper" class="relative w-full max-w-2xl group">
+            <!-- Glow line -->
+            <div class="absolute -bottom-px left-0 h-[2px] w-0 bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-600 transition-all duration-500 group-focus-within:w-full rounded-full"></div>
+            <!-- Search bar container -->
+            <div class="flex items-center bg-[#13161a] border border-yellow-800/30 rounded-xl px-5 py-3.5 gap-4 shadow-[0_4px_30px_rgba(0,0,0,0.4)] focus-within:border-yellow-600/60 focus-within:shadow-[0_0_20px_rgba(212,175,55,0.12)] transition-all duration-300">
+                <!-- Search icon -->
+                <span id="search-icon" class="material-symbols-outlined text-yellow-700/60 group-focus-within:text-yellow-500 transition-colors duration-300 text-xl flex-shrink-0">search</span>
+                <!-- Input -->
+                <input
+                    id="live-search-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Tìm kiếm đồng hồ, thương hiệu..."
+                    th:value="${selectedKeyword != null ? selectedKeyword : ''}"
+                    class="flex-1 bg-transparent border-none outline-none text-[#e2e2e2] placeholder:text-gray-600 font-body text-sm tracking-wide focus:ring-0 transition-all"
+                />
+                <!-- Loading spinner (hidden by default) -->
+                <span id="search-spinner" class="hidden material-symbols-outlined text-yellow-600 text-xl animate-spin flex-shrink-0">progress_activity</span>
+                <!-- Clear button -->
+                <button id="clear-search-btn" type="button" onclick="clearLiveSearch()" class="hidden text-gray-600 hover:text-yellow-500 transition-colors flex-shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <!-- Search hint -->
+            <p class="text-[10px] text-gray-600 mt-2 tracking-widest uppercase text-center font-body hidden" id="search-hint">Kết hợp bộ lọc bên trái để tìm kiếm chính xác hơn</p>
+        </div>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-gutter">
+        <!-- Sidebar Filters -->
+        <aside class="w-full lg:w-64 shrink-0 flex flex-col gap-8">
+            <form action="/bosuatap" method="get" class="flex flex-col gap-8 w-full" id="filterForm" onsubmit="return validatePriceRange();">
+                <input type="hidden" id="sortInput" name="sort" th:value="${selectedSort}" />
+                <input type="hidden" id="pageInput" name="page" th:value="${currentPage}" />
+                <input type="hidden" id="keywordFormInput" name="keyword" th:value="${selectedKeyword != null ? selectedKeyword : ''}" />
+                <div class="flex items-center justify-between border-b border-surface-container-highest pb-4">
+                    <span class="font-label-caps text-label-caps text-on-surface">BỘ LỌC</span>
+                    <button type="submit" class="text-on-surface-variant hover:text-tertiary transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></button>
+                </div>
+                <!-- Brand Filter -->
+                <div class="flex flex-col gap-4">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">THƯƠNG HIỆU</span>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="form-radio bg-surface border-surface-container-highest text-tertiary rounded-DEFAULT focus:ring-tertiary focus:ring-opacity-50 w-5 h-5 transition-all" type="radio" name="brandId" value="" th:checked="${selectedBrandId == null}"/>
+                            <span class="font-body-md text-body-md text-on-surface group-hover:text-tertiary transition-colors">Tất cả</span>
+                        </label>
+                        <label th:each="brand : ${brands}" class="flex items-center gap-3 cursor-pointer group">
+                            <input class="form-radio bg-surface border-surface-container-highest text-tertiary rounded-DEFAULT focus:ring-tertiary focus:ring-opacity-50 w-5 h-5 transition-all" type="radio" name="brandId" th:value="${brand.brandId}" th:checked="${selectedBrandId == brand.brandId}"/>
+                            <span class="font-body-md text-body-md text-on-surface group-hover:text-tertiary transition-colors" th:text="${brand.brandName}">Casio</span>
+                        </label>
+                    </div>
+                </div>
+                <!-- Price Range Filter -->
+                <div class="flex flex-col gap-4">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">KHOẢNG GIÁ</span>
+                    <div class="flex flex-col gap-4">
+                        <div class="relative w-full border-b border-tertiary/50 pb-1 flex items-center">
+                            <style>
+                                #displayMinPrice:-webkit-autofill,
+                                #displayMinPrice:-webkit-autofill:hover, 
+                                #displayMinPrice:-webkit-autofill:focus, 
+                                #displayMinPrice:-webkit-autofill:active,
+                                #displayMaxPrice:-webkit-autofill,
+                                #displayMaxPrice:-webkit-autofill:hover, 
+                                #displayMaxPrice:-webkit-autofill:focus, 
+                                #displayMaxPrice:-webkit-autofill:active {
+                                    transition: background-color 5000s ease-in-out 0s;
+                                    -webkit-text-fill-color: #e2e2e2 !important;
+                                }
+                            </style>
+                            <input id="displayMinPrice" autocomplete="off" th:value="${minPrice != null ? #numbers.formatDecimal(minPrice, 0, 'COMMA', 0, 'POINT') : ''}" class="w-full bg-transparent border-none p-0 text-on-surface focus:ring-0 font-body-md text-body-md" placeholder="Tối thiểu" type="text" oninput="formatCurrency(this, 'minPrice')"/>
+                            <span class="text-on-surface-variant text-sm ml-2">VND</span>
+                            <input type="hidden" id="minPrice" name="minPrice" th:value="${minPrice != null ? #numbers.formatDecimal(minPrice, 0, 'NONE', 0, 'NONE') : ''}" />
+                        </div>
+                        <span class="text-on-surface-variant text-center">-</span>
+                        <div class="relative w-full border-b border-tertiary/50 pb-1 flex items-center">
+                            <input id="displayMaxPrice" autocomplete="off" th:value="${maxPrice != null ? #numbers.formatDecimal(maxPrice, 0, 'COMMA', 0, 'POINT') : ''}" class="w-full bg-transparent border-none p-0 text-on-surface focus:ring-0 font-body-md text-body-md" placeholder="Tối đa" type="text" oninput="formatCurrency(this, 'maxPrice')"/>
+                            <span class="text-on-surface-variant text-sm ml-2">VND</span>
+                            <input type="hidden" id="maxPrice" name="maxPrice" th:value="${maxPrice != null ? #numbers.formatDecimal(maxPrice, 0, 'NONE', 0, 'NONE') : ''}" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Strap Material Filter -->
+                <div class="flex flex-col gap-4">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">CHẤT LIỆU DÂY</span>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="form-radio bg-surface border-surface-container-highest text-tertiary rounded-DEFAULT focus:ring-tertiary focus:ring-opacity-50 w-5 h-5 transition-all" type="radio" name="material" value="" th:checked="${selectedMaterial == null or selectedMaterial == ''}"/>
+                            <span class="font-body-md text-body-md text-on-surface group-hover:text-tertiary transition-colors">Tất cả</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="form-radio bg-surface border-surface-container-highest text-tertiary rounded-DEFAULT focus:ring-tertiary focus:ring-opacity-50 w-5 h-5 transition-all" type="radio" name="material" value="Dây da" th:checked="${selectedMaterial == 'Dây da'}"/>
+                            <span class="font-body-md text-body-md text-on-surface group-hover:text-tertiary transition-colors">Dây da</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="form-radio bg-surface border-surface-container-highest text-tertiary rounded-DEFAULT focus:ring-tertiary focus:ring-opacity-50 w-5 h-5 transition-all" type="radio" name="material" value="Thép" th:checked="${selectedMaterial == 'Thép'}"/>
+                            <span class="font-body-md text-body-md text-on-surface group-hover:text-tertiary transition-colors">Thép</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="form-radio bg-surface border-surface-container-highest text-tertiary rounded-DEFAULT focus:ring-tertiary focus:ring-opacity-50 w-5 h-5 transition-all" type="radio" name="material" value="Cao su" th:checked="${selectedMaterial == 'Cao su'}"/>
+                            <span class="font-body-md text-body-md text-on-surface group-hover:text-tertiary transition-colors">Cao su</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <button type="submit" class="w-full bg-tertiary text-on-tertiary font-label-caps text-label-caps py-3 rounded hover:bg-tertiary-fixed transition-colors shadow-md">
+                        ÁP DỤNG LỌC
+                    </button>
+                    <a href="/bosuatap" class="w-full bg-surface text-on-surface font-label-caps text-label-caps py-3 rounded hover:bg-surface-container-highest transition-colors text-center border border-outline-variant/30">
+                        XÓA BỘ LỌC
+                    </a>
+                </div>
+            </form>
+            <script>
+                let toastTimer = null;
+                function showToast(message, type = 'error') {
+                    const toast = document.getElementById('toastNotification');
+                    const toastMessage = document.getElementById('toastMessage');
+                    const toastIcon = toast.querySelector('.material-symbols-outlined');
+                    
+                    toastMessage.innerText = message;
+                    
+                    // Reset previous dynamic styling classes
+                    toast.classList.remove(
+                        'border-error/50', 'shadow-error/10',
+                        'border-emerald-500/30', 'shadow-[0_0_20px_rgba(16,185,129,0.15)]',
+                        'border-yellow-600/30', 'shadow-[0_0_20px_rgba(217,119,6,0.15)]'
+                    );
+                    toastIcon.classList.remove(
+                        'text-error', 'drop-shadow-[0_0_8px_rgba(255,180,171,0.5)]',
+                        'text-emerald-400', 'drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]',
+                        'text-yellow-500', 'drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]'
+                    );
+                    
+                    // Apply style according to type
+                    if (type === 'success') {
+                        toast.classList.add('border-emerald-500/30', 'shadow-[0_0_20px_rgba(16,185,129,0.15)]');
+                        toastIcon.innerText = 'check_circle';
+                        toastIcon.classList.add('text-emerald-400', 'drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]');
+                    } else if (type === 'warning' || type === 'info') {
+                        toast.classList.add('border-yellow-600/30', 'shadow-[0_0_20px_rgba(217,119,6,0.15)]');
+                        toastIcon.innerText = 'info';
+                        toastIcon.classList.add('text-yellow-500', 'drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]');
+                    } else { // error
+                        toast.classList.add('border-error/50', 'shadow-error/10');
+                        toastIcon.innerText = 'error';
+                        toastIcon.classList.add('text-error', 'drop-shadow-[0_0_8px_rgba(255,180,171,0.5)]');
+                    }
+                    
+                    toast.classList.remove('translate-x-[150%]');
+                    if (toastTimer) clearTimeout(toastTimer);
+                    toastTimer = setTimeout(hideToast, 2000);
+                }
+                
+                function hideToast() {
+                    const toast = document.getElementById('toastNotification');
+                    toast.classList.add('translate-x-[150%]');
+                }
+
+                function formatCurrency(input, hiddenFieldId) {
+                    let value = input.value.replace(/\D/g, "");
+                    if (value === "") {
+                        input.value = "";
+                        document.getElementById(hiddenFieldId).value = "";
+                        return;
+                    }
+                    document.getElementById(hiddenFieldId).value = value;
+                    input.value = new Intl.NumberFormat('vi-VN').format(value);
+                }
+                
+                function validatePriceRange() {
+                    let minInput = document.getElementById('minPrice');
+                    let maxInput = document.getElementById('maxPrice');
+                    let displayMinInput = document.getElementById('displayMinPrice');
+                    let displayMaxInput = document.getElementById('displayMaxPrice');
+                    
+                    let minStr = minInput.value;
+                    let maxStr = maxInput.value;
+                    
+                    // Reset styling
+                    displayMinInput.parentElement.classList.remove('border-error');
+                    displayMaxInput.parentElement.classList.remove('border-error');
+                    displayMinInput.parentElement.classList.add('border-tertiary/50');
+                    displayMaxInput.parentElement.classList.add('border-tertiary/50');
+                    
+                    if (minStr !== "" && maxStr !== "") {
+                        let min = parseInt(minStr, 10);
+                        let max = parseInt(maxStr, 10);
+                        if (max < min) {
+                            // Show error
+                            displayMinInput.parentElement.classList.remove('border-tertiary/50');
+                            displayMaxInput.parentElement.classList.remove('border-tertiary/50');
+                            displayMinInput.parentElement.classList.add('border-error');
+                            displayMaxInput.parentElement.classList.add('border-error');
+                            showToast("Khoảng giá tối đa không được nhỏ hơn tối thiểu!", "error");
+                            return false;
+                        }
+                    }
+                    // Reset trang về 0 khi thực hiện lọc mới
+                    document.getElementById('pageInput').value = 0;
+                    return true;
+                }
+            </script>
+        </aside>
+        <!-- Product Grid Area -->
+        <div class="flex-1 flex flex-col gap-8">
+            <!-- Results & Sort Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-surface-container-highest pb-4">
+                <span class="font-body-md text-body-md text-on-surface-variant" id="result-count">Có tổng cộng <strong class="text-on-surface font-semibold" th:text="${productPage != null ? productPage.totalElements : 0}">24</strong> tuyệt tác thời gian</span>
+            <div class="flex items-center gap-4">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">SẮP XẾP THEO</span>
+                    <div class="relative">
+                        <select onchange="document.getElementById('sortInput').value = this.value; document.getElementById('pageInput').value = 0; document.getElementById('filterForm').submit();" class="appearance-none bg-transparent border-b border-tertiary/50 text-on-surface font-body-md text-body-md py-1 pr-8 pl-2 focus:ring-0 focus:border-tertiary cursor-pointer">
+                            <option value="newest" th:selected="${selectedSort == null or selectedSort == 'newest'}" class="bg-surface text-on-surface">Mới nhất</option>
+                            <option value="oldest" th:selected="${selectedSort == 'oldest'}" class="bg-surface text-on-surface">Cũ nhất</option>
+                            <option value="priceDesc" th:selected="${selectedSort == 'priceDesc'}" class="bg-surface text-on-surface">Giá: Cao đến Thấp</option>
+                            <option value="priceAsc" th:selected="${selectedSort == 'priceAsc'}" class="bg-surface text-on-surface">Giá: Thấp đến Cao</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Grid -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Product Card -->
+                <article th:each="product : ${products}" th:onclick="|window.location.href='@{/chitietsanpham(id=${product.id})}'|" class="cursor-pointer group relative flex flex-col bg-[#0F1115] border border-tertiary/30 rounded-DEFAULT overflow-hidden shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)] transition-all duration-500 hover:border-tertiary hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)]">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-black/50">
+                        <img alt="Luxury Watch" class="object-cover w-full h-full object-center transition-transform duration-700 group-hover:scale-105" 
+                             th:src="@{${product.images != null and product.images.size() > 0 and product.images[0].imageUrl != null and !product.images[0].imageUrl.isEmpty() ? product.images[0].imageUrl : 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJyRVkjmIekzmAoIkOmnueamTm1FZASUsD5XyEtP_H0v1wJ-6wA_ESUBSj8ifTiIaAAMx31VwgPGQOH4Q7KSTmvbrSdJNQ3dajAPAA88QmToOlj5Xqcf_ysYabuSNZd9zcA2XYSbB10Ia5p_e_ejPa9ZUkC6Dagc8_hKZPqKBTFLTV32JW54Dg4cE_DskjUB08rdnq8Rakd6I-XsV7X9OFnDS43JXAdwJ2IOR6PjurOqkeRu7kf1wAnBOvh33eXZFrzOdFSV_JqL4'}}"/>
+                        
+                        <!-- Discount Badge -->
+                        <div th:if="${product.hasActivePromotion() and (product.status == null or (product.status != 'Hết hàng' and product.status != 'Ngưng bán' and product.stockQuantity > 0))}" class="absolute top-4 left-4 z-30 bg-tertiary text-on-tertiary font-label-caps text-[10px] font-bold px-2 py-1 rounded-sm shadow-md">
+                            <span th:text="'-' + ${product.getActivePromotion().getDiscountPercent()} + '%'">-20%</span>
+                        </div>
+
+                        <!-- Status Badge -->
+                        <div th:if="${product.status != null and (product.status == 'Hết hàng' or product.status == 'Ngưng bán' or product.stockQuantity == 0)}" 
+                             class="absolute top-4 left-4 z-30 px-3 py-1.5 rounded-sm font-label-caps text-[10px] tracking-widest uppercase shadow-xl backdrop-blur-md"
+                             th:classappend="${product.status == 'Ngưng bán' ? 'bg-red-950/80 text-red-500 border border-red-500/50' : 'bg-surface/60 text-tertiary border border-tertiary/30'}">
+                            <span th:text="${product.status == 'Ngưng bán' ? 'Ngưng bán' : 'Hết hàng'}">Hết hàng</span>
+                        </div>
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115] via-transparent to-transparent opacity-80"></div>
+                        <button th:onclick="|event.stopPropagation(); toggleWishlist(${product.id}, this)|"
+                                class="absolute top-4 right-4 transition-all duration-300 z-20"
+                                th:classappend="${wishlistedProductIds != null and wishlistedProductIds.contains(product.id)} ? 'text-yellow-500' : 'text-on-surface-variant hover:text-yellow-500'">
+                            <span class="material-symbols-outlined transition-all duration-300"
+                                  th:classappend="${wishlistedProductIds != null and wishlistedProductIds.contains(product.id)} ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.8)]' : ''"
+                                  th:text="${wishlistedProductIds != null and wishlistedProductIds.contains(product.id)} ? 'favorite' : 'favorite_border'">favorite_border</span>
+                        </button>
+                        
+                        <!-- Add to Cart Form (Conditional) -->
+                        <form th:if="${product.status != 'Ngưng bán' and product.status != 'Hết hàng' and product.stockQuantity > 0}"
+                              action="/giohang/them" method="post" onsubmit="event.stopPropagation(); addToCartWithAnimation(event, this)">
+                            <input type="hidden" name="productId" th:value="${product.id}" />
+                            <button type="submit" onclick="event.stopPropagation();" class="absolute top-16 right-4 text-on-surface-variant hover:text-tertiary transition-colors z-20" title="Thêm vào giỏ hàng">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                            </button>
+                        </form>
+                        
+                        <!-- Quick View Hover Button -->
+                        <button th:onclick="|openQuickView(event, ${product.id})|" class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-30 bg-tertiary hover:bg-[#FFE088] text-on-tertiary font-label-caps text-[10px] tracking-widest py-3 px-6 shadow-2xl rounded-sm uppercase font-semibold">
+                            Xem nhanh
+                        </button>
+                    </div>
+                    <div class="p-6 flex flex-col gap-2 relative z-10 -mt-12 bg-gradient-to-t from-[#0F1115] via-[#0F1115] to-transparent pt-12">
+                        <span class="font-label-caps text-label-caps text-tertiary" th:text="${product.brand != null ? product.brand.brandName : 'Unknown'}">BRAND</span>
+                        <h3 class="font-headline-md text-[24px] text-on-surface leading-tight" th:text="${product.name}">Product Name</h3>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="px-2 py-1 bg-surface-container rounded-sm border border-surface-container-highest text-xs font-label-caps text-on-surface-variant" th:text="${product.category != null ? product.category.name : 'Danh mục'}">TỰ ĐỘNG</span>
+                        </div>
+                        <div class="flex flex-col gap-1 mt-4">
+                            <!-- Khi có giảm giá -->
+                            <div th:if="${product.hasActivePromotion()}" class="flex items-baseline gap-2">
+                                <span class="font-body-lg text-body-lg text-tertiary font-semibold" th:text="${#numbers.formatDecimal(product.getDiscountedPrice(), 0, 'COMMA', 0, 'POINT')} + ' VND'">$960.00</span>
+                                <span class="font-body-md text-xs line-through text-on-surface-variant font-medium" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">$1,200.00</span>
+                            </div>
+                            <!-- Khi không có giảm giá -->
+                            <div th:unless="${product.hasActivePromotion()}">
+                                <span class="font-body-lg text-body-lg text-on-surface" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">$1,200.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <!-- Pagination -->
+            <div id="pagination-container" class="flex justify-center mt-12 gap-2" th:if="${totalPages > 1}">
+                <!-- Nút Prev -->
+                <button th:onclick="|goToPage(${currentPage - 1})|" th:disabled="${currentPage == 0}" class="w-10 h-10 flex items-center justify-center border border-surface-container-highest text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-colors rounded-sm disabled:opacity-30 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                
+                <!-- Các số trang -->
+                <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                    <button th:onclick="|goToPage(${i})|" th:text="${i + 1}"
+                            th:class="${currentPage == i} ? 'w-10 h-10 flex items-center justify-center border border-tertiary bg-tertiary/10 text-tertiary font-body-md rounded-sm' : 'w-10 h-10 flex items-center justify-center border border-surface-container-highest text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-colors font-body-md rounded-sm'">
+                    </button>
+                </th:block>
+
+                <!-- Nút Next -->
+                <button th:onclick="|goToPage(${currentPage + 1})|" th:disabled="${currentPage >= totalPages - 1}" class="w-10 h-10 flex items-center justify-center border border-surface-container-highest text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-colors rounded-sm disabled:opacity-30 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+            
+            <script>
+                function goToPage(page) {
+                    document.getElementById('pageInput').value = page;
+                    document.getElementById('filterForm').submit();
+                }
+            </script>
+        </div>
+    </div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0F1115] dark:bg-[#0F1115] text-yellow-600 dark:text-yellow-500 font-serif text-[10px] tracking-[0.2em] uppercase w-full py-32 px-16 mt-32 border-t border-yellow-900/20 flat flex flex-col items-center gap-12">
+    <div class="flex gap-8 text-gray-600 hover:text-yellow-500 transition-colors"><a class="hover:tracking-[0.3em] transition-all duration-500" href="#">GIẤY CHỨNG NHẬN CHÍNH HÃNG</a><a class="hover:tracking-[0.3em] transition-all duration-500" href="#">GIAO HÀNG &amp; TRẢ HÀNG</a><a class="hover:tracking-[0.3em] transition-all duration-500" href="#">CHÍNH SÁCH BẢO MẬT</a><a class="hover:tracking-[0.3em] transition-all duration-500" href="#">DỊCH VỤ KHÁCH HÀNG CAO CẤP</a></div>
+    <p class="text-white">© 2024 HOROLOGE LUXURY GUILD. BẢO LƯU MỌI QUYỀN.</p>
+</footer>
+<div th:replace="~{fragments/ConciergeWidget :: conciergeWidget}"></div>
+
+<script>
+    function addToCartWithAnimation(event, form) {
+        event.preventDefault();
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form)
+        }).then(response => {
+            if (response.redirected) {
+                if (response.url.includes('/dangnhap')) {
+                    window.location.href = response.url;
+                    return;
+                }
+            }
+            
+            // Play animation
+            const article = form.closest('article');
+            const productImg = article.querySelector('img');
+            const cartIcon = document.getElementById('navCartIcon');
+            
+            if (!productImg || !cartIcon) return;
+            
+            const flyingImg = productImg.cloneNode(true);
+            flyingImg.id = '';
+            flyingImg.className = 'fixed z-[1000] transition-all duration-[800ms] ease-in-out rounded-full object-cover shadow-2xl ring-2 ring-tertiary';
+            
+            const startRect = productImg.getBoundingClientRect();
+            flyingImg.style.width = startRect.width + 'px';
+            flyingImg.style.height = startRect.height + 'px';
+            flyingImg.style.top = startRect.top + 'px';
+            flyingImg.style.left = startRect.left + 'px';
+            flyingImg.style.margin = '0';
+            
+            document.body.appendChild(flyingImg);
+            
+            const targetRect = cartIcon.getBoundingClientRect();
+            
+            // Force reflow
+            void flyingImg.offsetWidth;
+            
+            flyingImg.style.top = (targetRect.top + targetRect.height/2 - 20) + 'px';
+            flyingImg.style.left = (targetRect.left + targetRect.width/2 - 20) + 'px';
+            flyingImg.style.width = '40px';
+            flyingImg.style.height = '40px';
+            flyingImg.style.opacity = '0.3';
+            flyingImg.style.transform = 'scale(0.5) rotate(360deg)';
+            
+            setTimeout(() => {
+                flyingImg.remove();
+                cartIcon.classList.add('scale-150', 'text-yellow-500', 'drop-shadow-[0_0_10px_rgba(233,195,73,1)]');
+                setTimeout(() => {
+                    cartIcon.classList.remove('scale-150', 'text-yellow-500', 'drop-shadow-[0_0_10px_rgba(233,195,73,1)]');
+                }, 300);
+                showToast("Đã thêm vào giỏ hàng!", "success");
+            }, 800);
+            
+        }).catch(err => {
+            console.error(err);
+            showToast("Không thể thêm vào giỏ hàng!", "error");
+        });
+    }
+
+    function toggleWishlist(productId, btnElement) {
+        const iconSpan = btnElement.querySelector('.material-symbols-outlined');
+        const formData = new FormData();
+        formData.append('productId', productId);
+        
+        fetch('/api/yeuthich/toggle', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.status === 401 || response.redirected) {
+                window.location.href = '/dangnhap';
+                return;
+            }
+            if (!response.ok) throw new Error("Network error");
+            return response.json();
+        })
+        .then(data => {
+            if (data && data.success) {
+                if (data.isAdded) {
+                    btnElement.classList.remove('text-on-surface-variant', 'hover:text-yellow-500');
+                    btnElement.classList.add('text-yellow-500');
+                    iconSpan.innerText = 'favorite';
+                    iconSpan.classList.add('drop-shadow-[0_0_8px_rgba(234,179,8,0.8)]', 'scale-125');
+                    setTimeout(() => {
+                        iconSpan.classList.remove('scale-125');
+                    }, 300);
+                    showToast("Đã thêm vào danh sách yêu thích!", "success");
+                } else {
+                    btnElement.classList.remove('text-yellow-500');
+                    btnElement.classList.add('text-on-surface-variant', 'hover:text-yellow-500');
+                    iconSpan.innerText = 'favorite_border';
+                    iconSpan.classList.remove('drop-shadow-[0_0_8px_rgba(234,179,8,0.8)]', 'scale-125');
+                    showToast("Đã xóa khỏi danh sách yêu thích!", "warning");
+                }
+            }
+        })
+        .catch(err => console.error('Error toggling wishlist:', err));
+    }
+</script>
+
+<script>
+    // =========================================================
+    // LIVE SEARCH - Auto-fetch without page reload
+    // =========================================================
+    (function() {
+        const FALLBACK_IMG = 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJyRVkjmIekzmAoIkOmnueamTm1FZASUsD5XyEtP_H0v1wJ-6wA_ESUBSj8ifTiIaAAMx31VwgPGQOH4Q7KSTmvbrSdJNQ3dajAPAA88QmToOlj5Xqcf_ysYabuSNZd9zcA2XYSbB10Ia5p_e_ejPa9ZUkC6Dagc8_hKZPqKBTFLTV32JW54Dg4cE_DskjUB08rdnq8Rakd6I-XsV7X9OFnDS43JXAdwJ2IOR6PjurOqkeRu7kf1wAnBOvh33eXZFrzOdFSV_JqL4';
+
+        const searchInput    = document.getElementById('live-search-input');
+        const clearBtn       = document.getElementById('clear-search-btn');
+        const spinner        = document.getElementById('search-spinner');
+        const searchHint     = document.getElementById('search-hint');
+        const productGrid    = document.getElementById('product-grid');
+        const paginationCont = document.getElementById('pagination-container');
+        const resultCount    = document.getElementById('result-count');
+        const keywordFormInp = document.getElementById('keywordFormInput');
+        const filterForm     = document.getElementById('filterForm');
+
+        let debounceTimer = null;
+        let currentAjaxPage = 0;
+
+        // Collect all current filter values from the sidebar form
+        function getFilters(page) {
+            const params = new URLSearchParams();
+            const kw = searchInput ? searchInput.value.trim() : '';
+            if (kw) params.set('keyword', kw);
+
+            // Brand
+            const brandEl = filterForm.querySelector('input[name="brandId"]:checked');
+            if (brandEl && brandEl.value) params.set('brandId', brandEl.value);
+
+            // Price
+            const minPriceEl = document.getElementById('minPrice');
+            const maxPriceEl = document.getElementById('maxPrice');
+            if (minPriceEl && minPriceEl.value) params.set('minPrice', minPriceEl.value);
+            if (maxPriceEl && maxPriceEl.value) params.set('maxPrice', maxPriceEl.value);
+
+            // Material
+            const materialEl = filterForm.querySelector('input[name="material"]:checked');
+            if (materialEl && materialEl.value) params.set('material', materialEl.value);
+
+            // Sort
+            const sortEl = document.getElementById('sortInput');
+            if (sortEl && sortEl.value) params.set('sort', sortEl.value);
+
+            params.set('page', page != null ? page : currentAjaxPage);
+            return params;
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('vi-VN').format(price) + ' VND';
+        }
+
+        function buildBadge(product) {
+            const outOfStock = product.stockQuantity === 0;
+            const discontinued = product.status === 'Ngưng bán';
+            const soldOut = product.status === 'Hết hàng';
+            if (!outOfStock && !discontinued && !soldOut) return '';
+            const badgeClass = discontinued
+                ? 'bg-red-950/80 text-red-500 border border-red-500/50'
+                : 'bg-[#121414]/60 text-[#e9c349] border border-[#e9c349]/30';
+            const label = discontinued ? 'Ngưng bán' : 'Hết hàng';
+            return `<div class="absolute top-4 left-4 z-30 px-3 py-1.5 rounded-sm text-[10px] tracking-widest uppercase shadow-xl backdrop-blur-md ${badgeClass}"><span>${label}</span></div>`;
+        }
+
+        function buildCartForm(product) {
+            const canBuy = product.status !== 'Ngưng bán' && product.status !== 'Hết hàng' && product.stockQuantity > 0;
+            if (!canBuy) return '';
+            return `<form action="/giohang/them" method="post" onsubmit="event.stopPropagation(); addToCartWithAnimation(event, this)">
+                        <input type="hidden" name="productId" value="${product.id}" />
+                        <button type="submit" onclick="event.stopPropagation();" class="absolute top-16 right-4 text-on-surface-variant hover:text-tertiary transition-colors z-20" title="Thêm vào giỏ hàng">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                        </button>
+                    </form>`;
+        }
+
+        function buildDiscountBadge(product) {
+            const hasPromo = product.hasActivePromotion === true;
+            const isAvailable = product.stockQuantity > 0 && product.status !== 'Hết hàng' && product.status !== 'Ngưng bán';
+            if (!hasPromo || !isAvailable) return '';
+            
+            const discountPercent = Math.round((product.price - product.discountedPrice) / product.price * 100);
+            return `<div class="absolute top-4 left-4 z-30 bg-tertiary text-on-tertiary font-label-caps text-[10px] font-bold px-2 py-1 rounded-sm shadow-md"><span>-${discountPercent}%</span></div>`;
+        }
+
+        function buildCard(product) {
+            const imgUrl = product.imageUrl || FALLBACK_IMG;
+            const isWishlisted = product.isWishlisted === true;
+            const heartIcon = isWishlisted ? 'favorite' : 'favorite_border';
+            const btnColorClass = isWishlisted ? 'text-yellow-500' : 'text-on-surface-variant hover:text-yellow-500';
+            const spanShadowClass = isWishlisted ? 'drop-shadow-[0_0_8px_rgba(234,179,8,0.8)]' : '';
+            
+            let priceHtml = '';
+            if (product.hasActivePromotion === true) {
+                priceHtml = `
+                    <div class="flex flex-col gap-1 mt-4">
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-body-lg text-body-lg text-tertiary font-semibold">${formatPrice(product.discountedPrice)}</span>
+                            <span class="font-body-md text-xs line-through text-on-surface-variant font-medium">${formatPrice(product.price)}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                priceHtml = `<span class="font-body-lg text-body-lg text-on-surface mt-4">${formatPrice(product.price)}</span>`;
+            }
+
+            return `
+            <article onclick="window.location.href='/chitietsanpham?id=${product.id}'" class="cursor-pointer group relative flex flex-col bg-[#0F1115] border border-tertiary/30 rounded-DEFAULT overflow-hidden shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)] transition-all duration-500 hover:border-tertiary hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)]">
+                <div class="relative aspect-[4/5] overflow-hidden bg-black/50">
+                    <img alt="Luxury Watch" class="object-cover w-full h-full object-center transition-transform duration-700 group-hover:scale-105" src="${imgUrl}" />
+                    ${buildDiscountBadge(product)}
+                    ${buildBadge(product)}
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115] via-transparent to-transparent opacity-80"></div>
+                    <button class="absolute top-4 right-4 transition-all duration-300 z-20 ${btnColorClass}" onclick="event.stopPropagation(); toggleWishlist(${product.id}, this)">
+                        <span class="material-symbols-outlined transition-all duration-300 ${spanShadowClass}">${heartIcon}</span>
+                    </button>
+                    ${buildCartForm(product)}
+                    
+                    <!-- Quick View Hover Button -->
+                    <button onclick="openQuickView(event, ${product.id})" class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-30 bg-tertiary hover:bg-[#FFE088] text-on-tertiary font-label-caps text-[10px] tracking-widest py-3 px-6 shadow-2xl rounded-sm uppercase font-semibold">
+                        Xem nhanh
+                    </button>
+                </div>
+                <div class="p-6 flex flex-col gap-2 relative z-10 -mt-12 bg-gradient-to-t from-[#0F1115] via-[#0F1115] to-transparent pt-12">
+                    <span class="font-label-caps text-label-caps text-tertiary">${product.brandName || 'BRAND'}</span>
+                    <h3 class="font-headline-md text-[24px] text-on-surface leading-tight">${product.name || ''}</h3>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="px-2 py-1 bg-surface-container rounded-sm border border-surface-container-highest text-xs font-label-caps text-on-surface-variant">${product.categoryName || ''}</span>
+                    </div>
+                    ${priceHtml}
+                </div>
+            </article>`;
+        }
+
+        function buildEmptyState() {
+            return `<div class="col-span-3 flex flex-col items-center justify-center py-32 text-center gap-6">
+                <span class="material-symbols-outlined text-6xl text-yellow-700/30">search_off</span>
+                <p class="font-serif text-xl text-gray-500 tracking-widest uppercase">Kh\u00f4ng t\u00ecm th\u1ea5y k\u1ebft qu\u1ea3 ph\u00f9 h\u1ee3p</p>
+                <p class="text-sm text-gray-600">Th\u1eed thay \u0111\u1ed5i t\u1eeb kh\u00f3a ho\u1eb7c \u0111i\u1ec1u ch\u1ec9nh b\u1ed9 l\u1ecdc</p>
+            </div>`;
+        }
+
+        function buildPagination(data) {
+            if (!data || data.totalPages <= 1) return '';
+            let html = '';
+            // Prev
+            html += `<button onclick="liveSearchGoToPage(${data.currentPage - 1})" ${data.currentPage === 0 ? 'disabled' : ''} class="w-10 h-10 flex items-center justify-center border border-surface-container-highest text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-colors rounded-sm disabled:opacity-30 disabled:cursor-not-allowed">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                     </button>`;
+            for (let i = 0; i < data.totalPages; i++) {
+                const activeClass = i === data.currentPage
+                    ? 'border border-tertiary bg-tertiary/10 text-tertiary'
+                    : 'border border-surface-container-highest text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-colors';
+                html += `<button onclick="liveSearchGoToPage(${i})" class="w-10 h-10 flex items-center justify-center ${activeClass} font-body-md rounded-sm">${i + 1}</button>`;
+            }
+            // Next
+            html += `<button onclick="liveSearchGoToPage(${data.currentPage + 1})" ${data.currentPage >= data.totalPages - 1 ? 'disabled' : ''} class="w-10 h-10 flex items-center justify-center border border-surface-container-highest text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-colors rounded-sm disabled:opacity-30 disabled:cursor-not-allowed">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                     </button>`;
+            return html;
+        }
+
+        function doSearch(page) {
+            if (typeof validatePriceRange === 'function' && !validatePriceRange()) {
+                return;
+            }
+            currentAjaxPage = page != null ? page : 0;
+            const params = getFilters(currentAjaxPage);
+
+            // Show spinner, update clear btn
+            if (spinner) spinner.classList.remove('hidden');
+            const kw = searchInput ? searchInput.value.trim() : '';
+            if (clearBtn) clearBtn.classList.toggle('hidden', kw.length === 0);
+            if (searchHint) searchHint.classList.toggle('hidden', kw.length === 0);
+
+            // Sync keyword to hidden form input (for regular filter form submits)
+            if (keywordFormInp) keywordFormInp.value = kw;
+
+            fetch('/bosuatap/search?' + params.toString())
+                .then(r => r.json())
+                .then(data => {
+                    // Render products
+                    if (productGrid) {
+                        if (!data.products || data.products.length === 0) {
+                            productGrid.innerHTML = buildEmptyState();
+                        } else {
+                            productGrid.innerHTML = data.products.map(buildCard).join('');
+                        }
+                    }
+                    // Update count
+                    if (resultCount) {
+                        resultCount.innerHTML = `C\u00f3 t\u1ed5ng c\u1ed9ng <strong class="text-on-surface font-semibold">${data.totalElements}</strong> tuy\u1ec7t t\u00e1c th\u1eddi gian`;
+                    }
+                    // Update pagination
+                    if (paginationCont) {
+                        paginationCont.innerHTML = buildPagination(data);
+                        paginationCont.style.display = data.totalPages > 1 ? 'flex' : 'none';
+                    }
+                })
+                .catch(err => console.error('Live search error:', err))
+                .finally(() => {
+                    if (spinner) spinner.classList.add('hidden');
+                });
+        }
+
+        // Exposed globally for pagination buttons rendered in JS
+        window.liveSearchGoToPage = function(page) {
+            doSearch(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Keystroke listener with 300ms debounce
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => doSearch(0), 300);
+            });
+            // If there's an initial value (from server render), sync clear button
+            if (searchInput.value.trim().length > 0) {
+                if (clearBtn) clearBtn.classList.remove('hidden');
+                if (searchHint) searchHint.classList.remove('hidden');
+            }
+        }
+
+        // Clear button
+        window.clearLiveSearch = function() {
+            if (searchInput) searchInput.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (searchHint) searchHint.classList.add('hidden');
+            if (keywordFormInp) keywordFormInp.value = '';
+            doSearch(0);
+            searchInput && searchInput.focus();
+        };
+
+        // Trigger search when sidebar filter inputs change
+        filterForm && filterForm.querySelectorAll('input[type="radio"]').forEach(el => {
+            el.addEventListener('change', () => doSearch(0));
+        });
+
+        // Price inputs: trigger search on blur
+        ['displayMinPrice', 'displayMaxPrice'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('change', () => doSearch(0));
+        });
+
+        // Sort dropdown: trigger search on change
+        const sortSelect = document.querySelector('select[onchange]');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', function() {
+                document.getElementById('sortInput').value = this.value;
+                setTimeout(() => doSearch(0), 50);
+            }, { capture: true });
+        }
+    })();
+</script>
+</body></html>

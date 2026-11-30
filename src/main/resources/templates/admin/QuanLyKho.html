@@ -1,0 +1,918 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Horologe - Inventory Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7b7c82",
+                        "surface-container-highest": "#333535",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary": "#2f3035",
+                        "background": "#121414",
+                        "secondary": "#bec6e1",
+                        "surface-container": "#1e2020",
+                        "on-background": "#e2e2e2",
+                        "tertiary-fixed": "#ffe088",
+                        "primary-fixed": "#e2e2e8",
+                        "on-secondary-fixed": "#131b2f",
+                        "on-tertiary-container": "#987900",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-bright": "#38393a",
+                        "tertiary-container": "#171000",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-secondary": "#283045",
+                        "surface": "#121414",
+                        "on-tertiary": "#3c2f00",
+                        "on-secondary-container": "#b0b8d2",
+                        "surface-container-high": "#282a2b",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error": "#690005",
+                        "outline-variant": "#45474b",
+                        "outline": "#909095",
+                        "surface-tint": "#c6c6cc",
+                        "on-surface": "#e2e2e2",
+                        "inverse-primary": "#5d5e63",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#45474b",
+                        "secondary-container": "#41495f",
+                        "surface-dim": "#121414",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-container-low": "#1a1c1c",
+                        "on-primary-fixed": "#1a1c20",
+                        "secondary-fixed": "#dae2fe",
+                        "error": "#ffb4ab",
+                        "primary-container": "#0f1115",
+                        "primary": "#c6c6cc",
+                        "tertiary": "#e9c349",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-edge": "64px",
+                        "gutter": "32px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Lora", "serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "display-xl": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for dark luxury theme */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #45474b; }
+        
+        /* Remove browser autofill white background */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #1a1c1c inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+            -webkit-text-fill-color: #e2e2e2 !important;
+        }
+
+        /* Customize search cancel button */
+        input[type="search"]::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c6c6cb"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>') no-repeat center center;
+            background-size: contain;
+            cursor: pointer;
+        }
+    
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased selection:bg-tertiary selection:text-tertiary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <!-- Mobile Menu Button (Hidden on Desktop) -->
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<!-- JSON Component: SideNavBar -->
+<aside class="flex flex-col h-full py-8 bg-primary-container dark:bg-primary-container h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <img alt="Admin User Profile" class="w-10 h-10 rounded-full border border-tertiary/30" data-alt="A professional portrait of a senior luxury watch boutique manager, middle-aged with refined features, wearing a tailored charcoal suit in a dimly lit, high-end showroom. The lighting is dramatic, highlighting the texture of the suit and the polished wood surfaces in the background. The atmosphere is quiet, exclusive, and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCgpac__lFuGDAVUsM9mym0q_ZU_TqKQXFt2s-DdRksjebYi7GIo0YWfNHcDSFHyfFjSQy309q0klgKatGxkZ0c0WOHCUFjR9H0TYJVyMxj6oEpznXJ1mP3LqVEWi8CTcS6m8Q-6pANXEfMjpmabvn1OsqVyPSjGymBeBiMLFTu008OnwmjNItiliE9oxbLg8dPa0FS5XcyLEKDPdE8-cEpzPlmsSdWpf2s1K5PwnEqvmddi4kD3d9O_FeiWzSo8eCOp4VCp2ETAM"/>
+        <div>
+            <p class="font-label text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="font-body text-xs text-on-surface-variant">Quản lý Excellence</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto pb-10 custom-scrollbar">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <!-- Active Tab -->
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 bg-blue-900/10 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+                    <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlythuonghieu"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">branding_watermark</span> THƯƠNG HIỆU</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhacungcap"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">local_shipping</span> NHÀ CUNG CẤP</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhaphang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span> NHẬP HÀNG</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-margin-edge min-h-screen flex flex-col gap-gutter max-w-container-max relative pt-24">
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8 border-b border-outline-variant/30 pb-8">
+        <div class="flex flex-col gap-2">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Sổ đăng ký kho hàng</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Giám sát tồn kho bộ sưu tập, theo dõi phân bổ và quản lý các sản phẩm tại cửa hàng.</p>
+        </div>
+        <!-- Action Buttons -->
+        <div class="flex gap-4">
+            <!-- Manage Promotions Button -->
+            <button onclick="openManagePromotionsModal()" class="bg-surface-container-highest border border-outline-variant/30 text-on-surface px-8 py-4 flex items-center gap-3 hover:bg-surface-container-high transition-all duration-300 rounded-DEFAULT shadow-sm">
+                <span class="material-symbols-outlined text-tertiary">local_offer</span>
+                <span class="font-label-caps text-label-caps">QUẢN LÝ KHUYẾN MÃI</span>
+            </button>
+            <!-- Add New Product Button -->
+            <button onclick="openCreateProductModal()" class="bg-tertiary text-on-tertiary px-8 py-4 flex items-center gap-3 hover:opacity-80 transition-opacity duration-300 shadow-[0_4px_20px_rgba(233,195,73,0.15)] group rounded-DEFAULT">
+                <span class="material-symbols-outlined group-hover:rotate-90 transition-transform duration-300">add</span>
+                <span class="font-label-caps text-label-caps">ĐỒNG HỒ MỚI</span>
+            </button>
+        </div>
+    </header>
+    <!-- Filters -->
+    <section class="w-full">
+        <form id="filterForm" action="/quanlykho" method="get" class="flex flex-wrap items-center gap-4 w-full bg-surface-container-low p-4 border border-outline-variant/20 rounded-DEFAULT">
+            <div class="relative flex-1 min-w-[250px]">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none select-none">search</span>
+                <input name="keyword" th:value="${currentKeyword}" 
+                       class="w-full bg-surface border-b border-outline-variant/50 focus:border-tertiary text-on-surface font-body-md text-body-md pl-12 pr-4 py-3 focus:outline-none focus:ring-0 transition-colors placeholder:text-on-surface-variant/50 bg-transparent rounded-none" 
+                       placeholder="Tìm theo tên sản phẩm hoặc thương hiệu..." type="search"
+                       oninput="if(this.value === '') this.form.submit()"
+                       onkeypress="if(event.key === 'Enter') this.form.submit()"/>
+            </div>
+            <!-- Filter: Brand -->
+            <div class="relative min-w-[220px]">
+                <select name="brandId" onchange="this.form.submit()" 
+                        class="w-full appearance-none bg-surface border border-outline-variant/50 text-on-surface font-label-caps text-[10px] tracking-widest uppercase px-6 py-3 rounded-full focus:outline-none focus:border-tertiary cursor-pointer">
+                    <option value="" th:selected="${currentBrandId == null}">TẤT CẢ THƯƠNG HIỆU</option>
+                    <option th:each="br : ${brands}" 
+                            th:value="${br.brandId}" 
+                            th:text="${#strings.toUpperCase(br.brandName)}" 
+                            th:selected="${currentBrandId == br.brandId}">THƯƠNG HIỆU</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-sm">expand_more</span>
+            </div>
+            <!-- Filter: Status -->
+            <div class="relative min-w-[220px]">
+                <select name="status" onchange="this.form.submit()" 
+                        class="w-full appearance-none bg-surface border border-outline-variant/50 text-on-surface font-label-caps text-[10px] tracking-widest uppercase px-6 py-3 rounded-full focus:outline-none focus:border-tertiary cursor-pointer">
+                    <option value="" th:selected="${currentStatus == ''}">TẤT CẢ TRẠNG THÁI</option>
+                    <option value="Đang bán" th:selected="${currentStatus == 'Đang bán'}">ĐANG BÁN</option>
+                    <option value="Hết hàng" th:selected="${currentStatus == 'Hết hàng'}">HẾT HÀNG</option>
+                    <option value="Ngưng bán" th:selected="${currentStatus == 'Ngưng bán'}">NGƯNG BÁN</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-sm">expand_more</span>
+            </div>
+        </form>
+    </section>
+    <!-- Inventory List -->
+    <section class="flex flex-col gap-2 w-full mt-4">
+        <!-- Table Header -->
+        <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-outline-variant/30 text-on-surface-variant font-label-caps text-[10px] tracking-[0.2em] uppercase">
+            <div class="col-span-3">ĐỒNG HỒ</div>
+            <div class="col-span-2">THƯƠNG HIỆU</div>
+            <div class="col-span-2 text-right">TỒN KHO</div>
+            <div class="col-span-2 text-right">GIÁ BÁN</div>
+            <div class="col-span-2 text-right">TRẠNG THÁI</div>
+            <div class="col-span-1 text-right">THAO TÁC</div>
+        </div>
+        <!-- List Items -->
+        <div class="flex flex-col gap-2">
+            <th:block th:each="product : ${products}">
+                <div class="grid grid-cols-12 gap-4 items-center px-6 py-4 bg-surface-container hover:bg-surface-container-high border-l-2 transition-all duration-300 rounded-DEFAULT group"
+                     th:classappend="${product.stockQuantity == 0 ? 'border-l-error opacity-60' : (product.stockQuantity < 10 ? 'border-l-error' : 'border-l-transparent')}">
+                    <div class="col-span-3 flex items-center gap-4">
+                        <img th:if="${product.images != null and !product.images.empty}" th:src="${product.images[0].imageUrl}" class="w-12 h-12 object-cover rounded-md border border-outline-variant/20 shadow-lg">
+                        <div class="w-12 h-12 bg-surface-container-highest rounded-md flex items-center justify-center border border-outline-variant/20 shadow-lg" th:unless="${product.images != null and !product.images.empty}">
+                            <span class="material-symbols-outlined text-on-surface-variant">watch</span>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-semibold text-on-surface truncate" th:text="${product.name}">Rolex Submariner</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="w-1.5 h-1.5 rounded-full" 
+                                      th:classappend="${product.status == 'Ngưng bán' ? 'bg-red-500' : (product.stockQuantity == 0 ? 'bg-error' : 'bg-green-500')}"></span>
+                                <p class="text-[9px] text-on-surface-variant font-bold uppercase tracking-widest" th:text="${product.status != null ? product.status : 'Đang bán'}">Đang bán</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-2 text-on-surface-variant font-body-md text-xs" th:text="${product.brand != null ? product.brand.brandName : 'Unknown'}">Brand</div>
+                    <div class="col-span-2 flex justify-end items-center gap-3">
+                        <div class="flex flex-col items-end">
+                            <span class="font-bold text-sm" th:classappend="${product.stockQuantity < 10 ? 'text-error' : 'text-on-surface'}" th:text="${product.stockQuantity}">10</span>
+                            <span th:if="${product.stockQuantity < 10}" class="text-[8px] text-error font-bold uppercase tracking-tighter">Sắp hết</span>
+                        </div>
+                        <button th:onclick="'openRestockModal(' + ${product.id} + ')'" 
+                                class="w-8 h-8 flex items-center justify-center rounded-full bg-tertiary/10 text-tertiary hover:bg-tertiary hover:text-on-tertiary transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-lg">add</span>
+                        </button>
+                    </div>
+                    <div class="col-span-2 flex justify-end items-center font-serif text-sm text-on-surface" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">150,000,000 đ</div>
+                    <div class="col-span-2 flex justify-end items-center">
+                        <!-- Status Change -->
+                        <form th:action="@{/admin/products/update-inventory-status}" method="post" class="inline">
+                            <input type="hidden" name="productId" th:value="${product.id}">
+                            <input type="hidden" name="page" th:value="${currentPage}">
+                            <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}">
+                            <input type="hidden" name="currentKeyword" th:value="${currentKeyword}">
+                            <input type="hidden" name="currentBrandId" th:value="${currentBrandId}">
+                            <select name="status" onchange="this.form.submit()" 
+                                    class="bg-surface-container border rounded-lg px-3 py-2 text-[9px] font-bold uppercase tracking-widest focus:outline-none cursor-pointer transition-all shadow-sm"
+                                    th:classappend="${product.status == 'Đang bán' or product.status == null ? 'text-green-400 border-green-500/30 hover:bg-green-500/10' : 
+                                                    (product.status == 'Hết hàng' ? 'text-tertiary border-tertiary/30 hover:bg-tertiary/10' : 'text-red-400 border-red-500/30 hover:bg-red-500/10')}">
+                                <option value="Đang bán" th:selected="${product.status == 'Đang bán' or product.status == null}" class="bg-surface text-green-400">Đang bán</option>
+                                <option value="Hết hàng" th:selected="${product.status == 'Hết hàng'}" class="bg-surface text-tertiary">Hết hàng</option>
+                                <option value="Ngưng bán" th:selected="${product.status == 'Ngưng bán'}" class="bg-surface text-red-400">Ngưng bán</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="col-span-1 flex justify-end items-center gap-2">
+                        <!-- Sửa -->
+                        <button th:onclick="'openEditProductModal(' + ${product.id} + ')'"
+                                type="button"
+                                class="w-7 h-7 rounded bg-tertiary/10 text-tertiary hover:bg-tertiary hover:text-on-tertiary flex items-center justify-center transition-colors shadow-sm"
+                                title="Sửa sản phẩm">
+                            <span class="material-symbols-outlined text-[16px]">edit</span>
+                        </button>
+                        <!-- Xóa mềm -->
+                        <form th:action="@{/admin/products/delete}" method="post" class="inline m-0 p-0" 
+                              th:onsubmit="'return confirm(\'Bạn có chắc chắn muốn xóa sản phẩm này không? (Hệ thống sẽ thực hiện xóa mềm để lưu lịch sử đơn hàng)\');'">
+                            <input type="hidden" name="productId" th:value="${product.id}">
+                            <input type="hidden" name="page" th:value="${currentPage}">
+                            <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}">
+                            <input type="hidden" name="currentKeyword" th:value="${currentKeyword}">
+                            <input type="hidden" name="currentBrandId" th:value="${currentBrandId}">
+                            <button type="submit"
+                                    class="w-7 h-7 rounded bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors shadow-sm"
+                                    title="Xóa sản phẩm">
+                                <span class="material-symbols-outlined text-[16px]">delete</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </th:block>
+            <div th:if="${products == null or products.empty}" class="py-20 text-center bg-surface-container rounded-lg border border-dashed border-outline-variant/30">
+                <span class="material-symbols-outlined text-4xl text-on-surface-variant/30 mb-2">inventory_2</span>
+                <p class="text-on-surface-variant italic text-sm">Không tìm thấy sản phẩm nào trong kho.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Pagination -->
+    <div class="flex justify-between items-center mt-12 pt-8 border-t border-outline-variant/20">
+        <span class="font-label-caps text-[10px] tracking-widest text-on-surface-variant uppercase" 
+              th:text="'HIỂN THỊ ' + ${products.size()} + ' TRÊN TỔNG SỐ ' + ${totalItems} + ' ĐỒNG HỒ'">HIỂN THỊ 1-10 TRÊN TỔNG SỐ 142 ĐỒNG HỒ</span>
+        <div class="flex gap-2" th:if="${totalPages > 1}">
+            <a th:href="@{/quanlykho(page=${currentPage - 1}, status=${currentStatus}, keyword=${currentKeyword}, brandId=${currentBrandId})}" 
+               th:if="${currentPage > 0}"
+               class="w-10 h-10 flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-all rounded-DEFAULT">
+                <span class="material-symbols-outlined text-sm">chevron_left</span>
+            </a>
+            <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                <a th:href="@{/quanlykho(page=${i}, status=${currentStatus}, keyword=${currentKeyword}, brandId=${currentBrandId})}" 
+                   th:text="${i + 1 < 10 ? '0' + (i + 1) : i + 1}"
+                   th:classappend="${i == currentPage ? 'border-tertiary bg-tertiary/10 text-tertiary font-bold' : 'border-outline-variant/30 text-on-surface-variant hover:border-tertiary hover:text-tertiary'}"
+                   class="w-10 h-10 flex items-center justify-center border font-label-caps text-[10px] rounded-DEFAULT transition-all">01</a>
+            </th:block>
+            <a th:href="@{/quanlykho(page=${currentPage + 1}, status=${currentStatus}, keyword=${currentKeyword}, brandId=${currentBrandId})}" 
+               th:if="${currentPage < totalPages - 1}"
+               class="w-10 h-10 flex items-center justify-center border border-outline-variant/30 text-on-surface-variant hover:border-tertiary hover:text-tertiary transition-all rounded-DEFAULT">
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<!-- Restock Modal -->
+<div id="restockModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeRestockModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-surface-container border border-outline-variant/30 rounded-lg shadow-2xl overflow-hidden">
+        <div class="p-8">
+            <h3 class="font-headline-md text-2xl text-tertiary mb-2">Nhập Kho Bổ Sung</h3>
+            <p class="text-on-surface-variant text-sm mb-8">Tăng số lượng tồn kho cho sản phẩm đã chọn.</p>
+            
+            <form th:action="@{/admin/inventory/restock-kho}" method="post">
+                <input type="hidden" name="productId" id="modalProductId">
+                <input type="hidden" name="page" th:value="${currentPage}">
+                <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}">
+                <input type="hidden" name="currentKeyword" th:value="${currentKeyword}">
+                <input type="hidden" name="currentBrandId" th:value="${currentBrandId}">
+                
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Số lượng nhập thêm</label>
+                        <input type="number" name="quantity" min="1" value="1" required 
+                               class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-4 text-on-surface font-bold text-lg focus:border-tertiary focus:outline-none transition-all">
+                    </div>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <button type="button" onclick="closeRestockModal()" 
+                                class="flex-1 px-6 py-4 border border-outline-variant/30 text-on-surface font-label-caps text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all rounded-DEFAULT">Hủy</button>
+                        <button type="submit" 
+                                class="flex-1 px-6 py-4 bg-tertiary text-on-tertiary font-label-caps text-[10px] tracking-widest uppercase hover:opacity-90 transition-all rounded-DEFAULT shadow-lg shadow-tertiary/10">Xác nhận</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Create Product Modal -->
+<div id="createProductModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeCreateProductModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl bg-surface-container border border-outline-variant/30 rounded-xl shadow-2xl overflow-hidden">
+        <form action="/admin/products/create" method="post" enctype="multipart/form-data" class="flex flex-col h-full">
+            <div class="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">watch</span>
+                    <h3 class="font-headline-md text-2xl text-on-surface">Thêm Đồng Hồ Mới</h3>
+                </div>
+                <button type="button" onclick="closeCreateProductModal()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div class="p-8 grid grid-cols-2 gap-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <!-- Basic Info -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tên Sản Phẩm</label>
+                        <input type="text" name="name" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all" placeholder="Ví dụ: Rolex Submariner Date">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Giá Bán (VNĐ)</label>
+                            <input type="text" name="price" id="createProductPrice" required class="price-format w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all" placeholder="0">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Số Lượng Ban Đầu</label>
+                            <input type="number" name="stockQuantity" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all" value="0">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Chất Liệu Dây</label>
+                        <select name="material" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all appearance-none">
+                            <option value="Dây da">Dây da</option>
+                            <option value="Thép không gỉ">Thép không gỉ</option>
+                            <option value="Cao su">Cao su</option>
+                            <option value="Vàng">Vàng</option>
+                            <option value="Titanium">Titanium</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2 mt-4">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tải Ảnh Lên (Từ máy tính)</label>
+                        <input type="file" name="imageFiles" multiple accept="image/*" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-2 text-on-surface focus:border-tertiary file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-tertiary file:text-on-tertiary hover:file:bg-tertiary/80 transition-all cursor-pointer">
+                    </div>
+                    
+                    <div class="space-y-2 mt-4">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">HOẶC: URL Hình Ảnh</label>
+                        <textarea name="imageUrls" rows="3" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Nhập mỗi URL một dòng. Dòng đầu tiên sẽ là ảnh chính."></textarea>
+                    </div>
+                </div>
+
+                <!-- Classification -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Thương Hiệu</label>
+                        <select name="brandId" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all appearance-none">
+                            <option th:each="brand : ${brands}" th:value="${brand.brandId}" th:text="${brand.brandName}"></option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Danh Mục</label>
+                        <select name="categoryId" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all appearance-none">
+                            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Khuyến Mãi Áp Dụng</label>
+                        <div class="grid grid-cols-2 gap-3 max-h-32 overflow-y-auto custom-scrollbar pr-2">
+                            <label th:each="promo : ${promotions}" class="relative block cursor-pointer group">
+                                <input type="checkbox" name="promotionIds" th:value="${promo.promotionId}" class="peer sr-only">
+                                <div class="flex items-center p-3 rounded-lg border border-outline-variant/30 hover:bg-surface-container-high transition-all peer-checked:bg-tertiary/10 peer-checked:border-tertiary h-full">
+                                    <div class="flex flex-col gap-1 w-full">
+                                        <span class="font-bold text-on-surface text-sm truncate" th:text="${promo.name}">Promo Name</span>
+                                        <span class="text-tertiary font-label-caps text-[10px]" th:text="${'-' + promo.discountPercent + '%'}">-10%</span>
+                                    </div>
+                                    <span class="material-symbols-outlined text-tertiary opacity-0 peer-checked:opacity-100 transition-opacity absolute right-3" style="font-size: 18px;">check_circle</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Mô Tả Sản Phẩm</label>
+                        <textarea name="description" rows="5" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Nhập chi tiết về đồng hồ..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Thông Số Kỹ Thuật (Mỗi dòng dạng: Tên: Giá trị)</label>
+                        <textarea name="specifications" rows="5" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Đường kính: 41 mm&#10;Chống nước: 50 m / 5 ATM&#10;Chất liệu kính: Sapphire&#10;Chất liệu dây: Dây da cá sấu"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-8 py-6 bg-surface-container-highest/20 border-t border-outline-variant/20 flex justify-end gap-4">
+                <button type="button" onclick="closeCreateProductModal()" class="px-8 py-3 border border-outline-variant/30 text-on-surface font-label-caps text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all rounded-DEFAULT">Hủy</button>
+                <button type="submit" class="px-8 py-3 bg-tertiary text-on-tertiary font-label-caps text-[10px] tracking-widest uppercase hover:opacity-90 transition-all rounded-DEFAULT shadow-lg shadow-tertiary/10">Lưu Sản Phẩm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Product Modal -->
+<div id="editProductModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeEditProductModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl bg-surface-container border border-outline-variant/30 rounded-xl shadow-2xl overflow-hidden">
+        <form action="/admin/products/update" method="post" enctype="multipart/form-data" class="flex flex-col h-full">
+            <input type="hidden" name="id" id="editProductId">
+            <input type="hidden" name="page" th:value="${currentPage}">
+            <input type="hidden" name="currentFilterStatus" th:value="${currentStatus}">
+            <input type="hidden" name="currentKeyword" th:value="${currentKeyword}">
+            <input type="hidden" name="currentBrandId" th:value="${currentBrandId}">
+            
+            <div class="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">edit_note</span>
+                    <h3 class="font-headline-md text-2xl text-on-surface">Cập Nhật Thông Tin Đồng Hồ</h3>
+                </div>
+                <button type="button" onclick="closeEditProductModal()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div class="p-8 grid grid-cols-2 gap-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <!-- Basic Info -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tên Sản Phẩm</label>
+                        <input type="text" name="name" id="editProductName" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all" placeholder="Ví dụ: Rolex Submariner Date">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Giá Bán (VNĐ)</label>
+                            <input type="text" name="price" id="editProductPrice" required class="price-format w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all" placeholder="0">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Số Lượng Tồn Kho</label>
+                            <input type="number" name="stockQuantity" id="editProductStock" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all" value="0">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Chất Liệu Dây</label>
+                        <select name="material" id="editProductMaterial" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all appearance-none">
+                            <option value="Dây da">Dây da</option>
+                            <option value="Thép không gỉ">Thép không gỉ</option>
+                            <option value="Cao su">Cao su</option>
+                            <option value="Vàng">Vàng</option>
+                            <option value="Titanium">Titanium</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2 mt-4">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tải Ảnh Lên (Từ máy tính)</label>
+                        <input type="file" name="imageFiles" multiple accept="image/*" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-2 text-on-surface focus:border-tertiary file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-tertiary file:text-on-tertiary hover:file:bg-tertiary/80 transition-all cursor-pointer">
+                    </div>
+                    
+                    <div class="space-y-2 mt-4">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">HOẶC: URL Hình Ảnh</label>
+                        <textarea name="imageUrls" id="editProductImageUrls" rows="3" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Nhập mỗi URL một dòng. Dòng đầu tiên sẽ là ảnh chính."></textarea>
+                    </div>
+                </div>
+
+                <!-- Classification -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Thương Hiệu</label>
+                        <select name="brandId" id="editProductBrand" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all appearance-none">
+                            <option th:each="brand : ${brands}" th:value="${brand.brandId}" th:text="${brand.brandName}"></option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Danh Mục</label>
+                        <select name="categoryId" id="editProductCategory" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all appearance-none">
+                            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Khuyến Mãi Áp Dụng</label>
+                        <div class="grid grid-cols-2 gap-3 max-h-32 overflow-y-auto custom-scrollbar pr-2">
+                            <label th:each="promo : ${promotions}" class="relative block cursor-pointer group">
+                                <input type="checkbox" name="promotionIds" th:value="${promo.promotionId}" class="edit-promo-checkbox peer sr-only">
+                                <div class="flex items-center p-3 rounded-lg border border-outline-variant/30 hover:bg-surface-container-high transition-all peer-checked:bg-tertiary/10 peer-checked:border-tertiary h-full">
+                                    <div class="flex flex-col gap-1 w-full">
+                                        <span class="font-bold text-on-surface text-sm truncate" th:text="${promo.name}">Promo Name</span>
+                                        <span class="text-tertiary font-label-caps text-[10px]" th:text="${'-' + promo.discountPercent + '%'}">-10%</span>
+                                    </div>
+                                    <span class="material-symbols-outlined text-tertiary opacity-0 peer-checked:opacity-100 transition-opacity absolute right-3" style="font-size: 18px;">check_circle</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Mô Tả Sản Phẩm</label>
+                        <textarea name="description" id="editProductDescription" rows="5" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Nhập chi tiết về đồng hồ..."></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Thông Số Kỹ Thuật (Mỗi dòng dạng: Tên: Giá trị)</label>
+                        <textarea name="specifications" id="editProductSpecs" rows="5" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Đường kính: 41 mm&#10;Chống nước: 50 m / 5 ATM&#10;Chất liệu kính: Sapphire&#10;Chất liệu dây: Dây da cá sấu"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-8 py-6 bg-surface-container-highest/20 border-t border-outline-variant/20 flex justify-end gap-4">
+                <button type="button" onclick="closeEditProductModal()" class="px-8 py-3 border border-outline-variant/30 text-on-surface font-label-caps text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all rounded-DEFAULT">Hủy</button>
+                <button type="submit" class="px-8 py-3 bg-tertiary text-on-tertiary font-label-caps text-[10px] tracking-widest uppercase hover:opacity-90 transition-all rounded-DEFAULT shadow-lg shadow-tertiary/10">Cập Nhật</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Manage Promotions Modal -->
+<div id="managePromotionsModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeManagePromotionsModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl bg-surface-container border border-outline-variant/30 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-tertiary">local_offer</span>
+                <h3 class="font-headline-md text-2xl text-on-surface">Quản lý Khuyến Mãi</h3>
+            </div>
+            <button type="button" onclick="closeManagePromotionsModal()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-8 flex flex-col gap-8 custom-scrollbar">
+            <!-- Add New Promotion Form -->
+            <div class="bg-surface-container-highest/30 p-6 rounded-lg border border-outline-variant/30">
+                <h4 class="font-label-caps text-xs tracking-widest text-tertiary mb-4">THÊM KHUYẾN MÃI MỚI</h4>
+                <form th:action="@{/admin/promotions/create}" method="post" class="grid grid-cols-12 gap-4 items-end">
+                    <div class="col-span-4 space-y-2">
+                        <label class="block text-[10px] font-bold uppercase text-on-surface-variant">Tên chương trình</label>
+                        <input type="text" name="name" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm">
+                    </div>
+                    <div class="col-span-2 space-y-2">
+                        <label class="block text-[10px] font-bold uppercase text-on-surface-variant">% Giảm</label>
+                        <input type="number" name="discountPercent" required min="1" max="100" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm" placeholder="10">
+                    </div>
+                    <div class="col-span-2 space-y-2">
+                        <label class="block text-[10px] font-bold uppercase text-on-surface-variant">Từ ngày</label>
+                        <input type="date" name="startDate" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm text-on-surface-variant">
+                    </div>
+                    <div class="col-span-2 space-y-2">
+                        <label class="block text-[10px] font-bold uppercase text-on-surface-variant">Đến ngày</label>
+                        <input type="date" name="endDate" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm text-on-surface-variant">
+                    </div>
+                    <div class="col-span-2">
+                        <button type="submit" class="w-full bg-tertiary text-on-tertiary py-2 rounded-lg font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity">THÊM</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Promotion List -->
+            <div>
+                <div class="grid grid-cols-12 gap-4 px-4 py-2 border-b border-outline-variant/30 text-on-surface-variant font-label-caps text-[10px] tracking-[0.2em] uppercase">
+                    <div class="col-span-4">TÊN CHƯƠNG TRÌNH</div>
+                    <div class="col-span-2 text-center">% GIẢM</div>
+                    <div class="col-span-2 text-center">BẮT ĐẦU</div>
+                    <div class="col-span-2 text-center">KẾT THÚC</div>
+                    <div class="col-span-2 text-right">THAO TÁC</div>
+                </div>
+                <div class="flex flex-col gap-2 mt-2">
+                    <th:block th:each="promo : ${promotions}">
+                        <div class="grid grid-cols-12 gap-4 items-center px-4 py-3 bg-surface-container hover:bg-surface-container-high transition-colors rounded-lg border border-transparent hover:border-outline-variant/30 group">
+                            <div class="col-span-4 font-semibold text-sm text-on-surface truncate" th:text="${promo.name}">Promo</div>
+                            <div class="col-span-2 text-center text-tertiary font-bold text-sm" th:text="${promo.discountPercent + '%'}">10%</div>
+                            <div class="col-span-2 text-center text-on-surface-variant text-xs" th:text="${promo.startDate != null ? promo.startDate : '-'}">-</div>
+                            <div class="col-span-2 text-center text-on-surface-variant text-xs" th:text="${promo.endDate != null ? promo.endDate : '-'}">-</div>
+                            <div class="col-span-2 flex justify-end gap-2">
+                                <button th:data-id="${promo.promotionId}"
+                                        th:data-name="${promo.name}"
+                                        th:data-discount="${promo.discountPercent}"
+                                        th:data-start="${promo.startDate}"
+                                        th:data-end="${promo.endDate}"
+                                        onclick="openEditPromotionModal(this)"
+                                        class="w-7 h-7 rounded bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                                </button>
+                                <form th:action="@{/admin/promotions/delete}" method="post" class="inline m-0 p-0" onsubmit="return confirm('Bạn có chắc chắn muốn xóa khuyến mãi này? Sản phẩm đang dùng sẽ bị gỡ bỏ.');">
+                                    <input type="hidden" name="id" th:value="${promo.promotionId}">
+                                    <button type="submit" class="w-7 h-7 rounded bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </th:block>
+                    <div th:if="${promotions == null or promotions.empty}" class="py-8 text-center text-on-surface-variant italic text-sm border border-dashed border-outline-variant/30 rounded-lg">
+                        Chưa có chương trình khuyến mãi nào.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Promotion Modal -->
+<div id="editPromotionModal" class="fixed inset-0 z-[110] hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeEditPromotionModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-surface-container border border-outline-variant/30 rounded-xl shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+            <h3 class="font-headline-md text-xl text-tertiary">Sửa Khuyến Mãi</h3>
+            <button type="button" onclick="closeEditPromotionModal()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="p-6">
+            <form th:action="@{/admin/promotions/update}" method="post" class="flex flex-col gap-4">
+                <input type="hidden" name="id" id="editPromoId">
+                <div class="space-y-1">
+                    <label class="block text-[10px] font-bold uppercase text-on-surface-variant">Tên chương trình</label>
+                    <input type="text" name="name" id="editPromoName" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-[10px] font-bold uppercase text-on-surface-variant">% Giảm</label>
+                    <input type="number" name="discountPercent" id="editPromoDiscount" required min="1" max="100" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold uppercase text-on-surface-variant">Từ ngày</label>
+                        <input type="date" name="startDate" id="editPromoStart" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm text-on-surface-variant">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-bold uppercase text-on-surface-variant">Đến ngày</label>
+                        <input type="date" name="endDate" id="editPromoEnd" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-on-surface focus:border-tertiary focus:outline-none text-sm text-on-surface-variant">
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-4">
+                    <button type="button" onclick="closeEditPromotionModal()" class="flex-1 py-3 border border-outline-variant/30 text-on-surface rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-surface-container-high transition-colors">HỦY</button>
+                    <button type="submit" class="flex-1 py-3 bg-tertiary text-on-tertiary rounded-lg font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity">CẬP NHẬT</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openRestockModal(productId) {
+        document.getElementById('modalProductId').value = productId;
+        document.getElementById('restockModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeRestockModal() {
+        document.getElementById('restockModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function openCreateProductModal() {
+        document.getElementById('createProductModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCreateProductModal() {
+        document.getElementById('createProductModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function openManagePromotionsModal() {
+        document.getElementById('managePromotionsModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeManagePromotionsModal() {
+        document.getElementById('managePromotionsModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function openEditPromotionModal(btn) {
+        document.getElementById('editPromoId').value = btn.getAttribute('data-id');
+        document.getElementById('editPromoName').value = btn.getAttribute('data-name');
+        document.getElementById('editPromoDiscount').value = btn.getAttribute('data-discount');
+        document.getElementById('editPromoStart').value = btn.getAttribute('data-start') && btn.getAttribute('data-start') !== 'null' ? btn.getAttribute('data-start') : '';
+        document.getElementById('editPromoEnd').value = btn.getAttribute('data-end') && btn.getAttribute('data-end') !== 'null' ? btn.getAttribute('data-end') : '';
+        
+        document.getElementById('editPromotionModal').classList.remove('hidden');
+    }
+
+    function closeEditPromotionModal() {
+        document.getElementById('editPromotionModal').classList.add('hidden');
+    }
+
+    function openEditProductModal(productId) {
+        fetch('/admin/products/detail/' + productId)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Không thể tải thông tin chi tiết sản phẩm.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('editProductId').value = data.id;
+                document.getElementById('editProductName').value = data.name;
+                document.getElementById('editProductPrice').value = formatPriceString(data.price.toString());
+                document.getElementById('editProductStock').value = data.stockQuantity;
+                document.getElementById('editProductMaterial').value = data.material;
+                document.getElementById('editProductDescription').value = data.description;
+                document.getElementById('editProductSpecs').value = data.specifications || '';
+                document.getElementById('editProductBrand').value = data.brandId;
+                document.getElementById('editProductCategory').value = data.categoryId;
+
+                // Bind image URLs
+                if (data.imageUrls && data.imageUrls.length > 0) {
+                    document.getElementById('editProductImageUrls').value = data.imageUrls.join('\n');
+                } else {
+                    document.getElementById('editProductImageUrls').value = '';
+                }
+
+                // Bind promotions checkboxes
+                const checkboxes = document.querySelectorAll('.edit-promo-checkbox');
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                });
+                if (data.promotionIds && data.promotionIds.length > 0) {
+                    data.promotionIds.forEach(pId => {
+                        const cb = Array.from(checkboxes).find(c => c.value == pId);
+                        if (cb) {
+                            cb.checked = true;
+                        }
+                    });
+                }
+
+                // Show modal
+                document.getElementById('editProductModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            })
+            .catch(error => {
+                alert('Lỗi: ' + error.message);
+            });
+    }
+
+    function closeEditProductModal() {
+        document.getElementById('editProductModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Helper to format price with dots as thousand separators
+    function formatPriceString(value) {
+        if (!value) return "";
+        let digits = value.toString().replace(/\D/g, "");
+        if (!digits) return "";
+        return new Intl.NumberFormat('de-DE').format(parseInt(digits, 10));
+    }
+
+    // Bind event to format price inputs while typing
+    document.querySelectorAll('.price-format').forEach(input => {
+        input.addEventListener('input', (e) => {
+            let cursorPosition = e.target.selectionStart;
+            let originalLength = e.target.value.length;
+            
+            let formatted = formatPriceString(e.target.value);
+            e.target.value = formatted;
+            
+            let newLength = formatted.length;
+            cursorPosition = cursorPosition + (newLength - originalLength);
+            e.target.setSelectionRange(cursorPosition, cursorPosition);
+        });
+    });
+
+    // Intercept form submissions to strip dots right before submit so backend can parse it as a number
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', (e) => {
+            const priceInput = form.querySelector('.price-format');
+            if (priceInput) {
+                priceInput.value = priceInput.value.replace(/\D/g, "");
+            }
+        });
+    });
+</script>
+</body></html>

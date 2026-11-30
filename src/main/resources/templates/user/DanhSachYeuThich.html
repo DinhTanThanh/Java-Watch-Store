@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Danh Sách Yêu Thích | HOROLOGE LUXURY GUILD</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Serif:wght@400;600&amp;family=Playfair+Display:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c6c6cb",
+                      "inverse-on-surface": "#2f3131",
+                      "surface-bright": "#38393a",
+                      "on-secondary": "#283045",
+                      "on-secondary-container": "#b0b8d2",
+                      "primary-fixed": "#e2e2e8",
+                      "on-error": "#690005",
+                      "secondary": "#bec6e1",
+                      "on-primary-fixed": "#1a1c20",
+                      "on-primary-container": "#7b7c82",
+                      "on-secondary-fixed": "#131b2f",
+                      "on-tertiary-container": "#987900",
+                      "inverse-primary": "#5d5e63",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-container": "#171000",
+                      "surface-container-high": "#282a2b",
+                      "surface-variant": "#333535",
+                      "error": "#ffb4ab",
+                      "tertiary": "#e9c349",
+                      "inverse-surface": "#e2e2e2",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-tertiary-fixed": "#241a00",
+                      "surface-container-low": "#1a1c1c",
+                      "secondary-container": "#41495f",
+                      "background": "#121414",
+                      "surface-container-highest": "#333535",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "tertiary-fixed": "#ffe088",
+                      "secondary-fixed-dim": "#bec6e1",
+                      "on-background": "#e2e2e2",
+                      "primary-container": "#0f1115",
+                      "surface-container": "#1e2020",
+                      "on-primary-fixed-variant": "#45474b",
+                      "on-primary": "#2f3035",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "outline": "#909095",
+                      "surface-dim": "#121414",
+                      "on-surface": "#e2e2e2",
+                      "error-container": "#93000a",
+                      "outline-variant": "#45474b",
+                      "surface": "#121414",
+                      "primary-fixed-dim": "#c6c6cc",
+                      "primary": "#c6c6cc",
+                      "on-tertiary": "#3c2f00",
+                      "surface-tint": "#c6c6cc",
+                      "secondary-fixed": "#dae2fe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Noto Serif"],
+                      "display": ["Noto Serif"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer-hover:hover {
+            background: linear-gradient(90deg, #D4AF37 0%, #F4F4F4 50%, #D4AF37 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        body {
+            background-color: #0F1115;
+            color: #e2e2e2;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <!-- Mobile Menu Button (Hidden on Desktop) -->
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+                    <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" id="navCartIcon" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="text-yellow-600 dark:text-yellow-500 border-b border-yellow-600 dark:border-yellow-500 pb-1 transition-transform scale-110">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<main class="pt-32 pb-24 px-8 md:px-16 max-w-[1440px] mx-auto min-h-screen">
+    <!-- Wishlist Header -->
+    <header class="mb-24 flex flex-col items-center text-center">
+        <span class="font-label text-[10px] tracking-[0.3em] uppercase text-tertiary mb-6">BỘ SƯU TẬP CÁ NHÂN</span>
+        <h1 class="font-display text-4xl md:text-6xl text-on-surface mb-4 tracking-tight">Danh Sách Yêu Thích</h1>
+        <div class="h-[1px] w-24 bg-tertiary/40"></div>
+    </header>
+    <!-- Wishlist Grid -->
+    <div th:if="${wishlistItems != null and !wishlistItems.isEmpty()}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+        <div th:each="item : ${wishlistItems}" class="group relative flex flex-col bg-surface-container-lowest border border-tertiary/10 hover:border-tertiary/30 transition-all duration-500 p-6 rounded-lg">
+            <div class="absolute top-4 right-4 z-10">
+                <form th:action="@{/yeuthich/xoa}" method="post">
+                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                    <button type="submit" class="text-on-surface-variant hover:text-error transition-colors p-2 bg-surface/50 backdrop-blur rounded-full">
+                        <span class="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                </form>
+            </div>
+            <div th:onclick="|window.location.href='@{/chitietsanpham(id=${item.product.id})}'|" class="cursor-pointer aspect-[4/5] overflow-hidden bg-black mb-8 relative block">
+                <img class="w-full h-full object-cover transition-all duration-700 scale-100 group-hover:scale-110" th:src="${!item.product.images.isEmpty() ? item.product.images[0].imageUrl : '/images/default-watch.jpg'}" th:alt="${item.product.name}" />
+                
+                <!-- Discount Badge -->
+                <div th:if="${item.product.hasActivePromotion()}" class="absolute top-4 left-4 z-10 bg-tertiary text-on-tertiary font-label text-[10px] font-bold px-2 py-1 rounded-sm shadow-md">
+                    <span th:text="'-' + ${item.product.getActivePromotion().getDiscountPercent()} + '%'">-20%</span>
+                </div>
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <!-- Quick View Hover Button -->
+                <button th:onclick="|openQuickView(event, ${item.product.id})|" class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20 bg-tertiary hover:bg-[#FFE088] text-on-tertiary font-label text-[10px] tracking-widest py-3 px-6 shadow-2xl rounded-sm uppercase font-semibold">
+                    Xem nhanh
+                </button>
+            </div>
+            <div class="flex flex-col flex-grow">
+                <span class="text-[10px] font-label tracking-widest text-tertiary uppercase mb-2" th:text="${item.product.category != null ? item.product.category.name : 'Watch'}">Heritage Series</span>
+                <a th:href="@{/chitietsanpham(id=${item.product.id})}">
+                    <h3 class="font-display text-xl text-on-surface mb-2 hover:text-tertiary transition-colors" th:text="${item.product.name}">Grand Chronograph III</h3>
+                </a>
+                <p class="text-sm text-on-surface-variant mb-6 flex-grow leading-relaxed" th:text="${item.product.description != null ? (#strings.length(item.product.description) > 100 ? #strings.substring(item.product.description, 0, 100) + '...' : item.product.description) : ''}">Bộ máy tự động Calibre 89...</p>
+                <div class="flex items-center justify-between mt-auto">
+                    <div class="flex flex-col">
+                        <!-- Khi có giảm giá -->
+                        <div th:if="${item.product.hasActivePromotion()}" class="flex flex-col">
+                            <span class="font-display text-lg text-tertiary" th:text="${#numbers.formatDecimal(item.product.getDiscountedPrice(), 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">€ 34.000</span>
+                            <span class="font-body text-xs line-through text-on-surface-variant font-medium" th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">€ 42.500</span>
+                        </div>
+                        <!-- Khi không có giảm giá -->
+                        <div th:unless="${item.product.hasActivePromotion()}">
+                            <span class="font-display text-lg text-tertiary" th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">€ 42.500</span>
+                        </div>
+                    </div>
+                    <form th:action="@{/giohang/them}" method="post" onsubmit="addToCartWithAnimation(event, this)">
+                        <input type="hidden" name="productId" th:value="${item.product.id}"/>
+                        <button type="submit" class="shimmer-hover bg-tertiary text-on-tertiary px-6 py-3 rounded-sm text-[10px] font-label tracking-[0.15em] uppercase transition-all active:scale-95">
+                            THÊM VÀO GIỎ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Empty State -->
+    <div th:if="${wishlistItems == null or wishlistItems.isEmpty()}" class="flex flex-col items-center justify-center py-32 border border-dashed border-tertiary/20 rounded-xl">
+        <span class="material-symbols-outlined text-6xl text-tertiary/30 mb-8">favorite</span>
+        <p class="font-display text-2xl text-on-surface-variant mb-8">Danh sách của bạn đang trống</p>
+        <a href="/bosuatap" class="border border-tertiary text-tertiary px-12 py-4 rounded-sm text-[12px] font-label tracking-[0.2em] uppercase hover:bg-tertiary hover:text-on-tertiary transition-all">
+            KHÁM PHÁ BỘ SƯU TẬP
+        </a>
+    </div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-32 px-16 mt-32 bg-[#0F1115] dark:bg-[#0F1115] border-t border-yellow-900/20 flex flex-col items-center gap-12">
+    <div class="flex flex-wrap justify-center gap-12 font-serif text-[10px] tracking-[0.2em] uppercase">
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">CERTIFICATE OF AUTHENTICITY</a>
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">SHIPPING &amp; RETURNS</a>
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">PRIVACY POLICY</a>
+        <a class="text-gray-600 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">CONCIERGE</a>
+    </div>
+    <p class="text-gray-600 font-serif text-[10px] tracking-[0.2em] uppercase">© 2024 HOROLOGE LUXURY GUILD. ALL RIGHTS RESERVED.</p>
+</footer>
+<div th:replace="~{fragments/ConciergeWidget :: conciergeWidget}"></div>
+
+<!-- Custom Toast Notification -->
+<div id="toastNotification" class="fixed top-24 right-8 z-[100] transform transition-all duration-500 translate-x-[150%] flex items-center gap-3 bg-[#0F1115]/95 backdrop-blur-md border rounded px-6 py-4 shadow-2xl max-w-sm pointer-events-auto">
+    <span class="material-symbols-outlined">error</span>
+    <span id="toastMessage" class="font-body-md text-body-md text-on-surface font-semibold">Thông báo</span>
+    <button onclick="hideToast()" class="ml-4 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+    </button>
+</div>
+
+<script>
+    let toastTimer = null;
+    function showToast(message, type = 'error') {
+        const toast = document.getElementById('toastNotification');
+        const toastMessage = document.getElementById('toastMessage');
+        const toastIcon = toast.querySelector('.material-symbols-outlined');
+        
+        toastMessage.innerText = message;
+        
+        // Reset previous dynamic styling classes
+        toast.classList.remove(
+            'border-error/50', 'shadow-error/10',
+            'border-emerald-500/30', 'shadow-[0_0_20px_rgba(16,185,129,0.15)]',
+            'border-yellow-600/30', 'shadow-[0_0_20px_rgba(217,119,6,0.15)]'
+        );
+        toastIcon.classList.remove(
+            'text-error', 'drop-shadow-[0_0_8px_rgba(255,180,171,0.5)]',
+            'text-emerald-400', 'drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]',
+            'text-yellow-500', 'drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]'
+        );
+        
+        // Apply style according to type
+        if (type === 'success') {
+            toast.classList.add('border-emerald-500/30', 'shadow-[0_0_20px_rgba(16,185,129,0.15)]');
+            toastIcon.innerText = 'check_circle';
+            toastIcon.classList.add('text-emerald-400', 'drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]');
+        } else if (type === 'warning' || type === 'info') {
+            toast.classList.add('border-yellow-600/30', 'shadow-[0_0_20px_rgba(217,119,6,0.15)]');
+            toastIcon.innerText = 'info';
+            toastIcon.classList.add('text-yellow-500', 'drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]');
+        } else { // error
+            toast.classList.add('border-error/50', 'shadow-error/10');
+            toastIcon.innerText = 'error';
+            toastIcon.classList.add('text-error', 'drop-shadow-[0_0_8px_rgba(255,180,171,0.5)]');
+        }
+        
+        toast.classList.remove('translate-x-[150%]');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 2000);
+    }
+    
+    function hideToast() {
+        const toast = document.getElementById('toastNotification');
+        toast.classList.add('translate-x-[150%]');
+    }
+
+    function addToCartWithAnimation(event, form) {
+        event.preventDefault();
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form)
+        }).then(response => {
+            if (response.redirected) {
+                if (response.url.includes('/dangnhap')) {
+                    window.location.href = response.url;
+                    return;
+                }
+            }
+            
+            // Play animation
+            const card = form.closest('.group') || form.closest('article');
+            const productImg = card.querySelector('img');
+            const cartIcon = document.getElementById('navCartIcon');
+            
+            if (!productImg || !cartIcon) {
+                showToast("Đã thêm vào giỏ hàng!", "success");
+                return;
+            }
+            
+            const flyingImg = productImg.cloneNode(true);
+            flyingImg.id = '';
+            flyingImg.className = 'fixed z-[1000] transition-all duration-[800ms] ease-in-out rounded-full object-cover shadow-2xl ring-2 ring-tertiary';
+            
+            const startRect = productImg.getBoundingClientRect();
+            flyingImg.style.width = startRect.width + 'px';
+            flyingImg.style.height = startRect.height + 'px';
+            flyingImg.style.top = startRect.top + 'px';
+            flyingImg.style.left = startRect.left + 'px';
+            flyingImg.style.margin = '0';
+            
+            document.body.appendChild(flyingImg);
+            
+            const targetRect = cartIcon.getBoundingClientRect();
+            
+            // Force reflow
+            void flyingImg.offsetWidth;
+            
+            flyingImg.style.top = (targetRect.top + targetRect.height/2 - 20) + 'px';
+            flyingImg.style.left = (targetRect.left + targetRect.width/2 - 20) + 'px';
+            flyingImg.style.width = '40px';
+            flyingImg.style.height = '40px';
+            flyingImg.style.opacity = '0.3';
+            flyingImg.style.transform = 'scale(0.5) rotate(360deg)';
+            
+            setTimeout(() => {
+                flyingImg.remove();
+                cartIcon.classList.add('scale-150', 'text-yellow-500', 'drop-shadow-[0_0_10px_rgba(233,195,73,1)]');
+                setTimeout(() => {
+                    cartIcon.classList.remove('scale-150', 'text-yellow-500', 'drop-shadow-[0_0_10px_rgba(233,195,73,1)]');
+                }, 300);
+                showToast("Đã thêm vào giỏ hàng!", "success");
+            }, 800);
+            
+        }).catch(err => {
+            console.error(err);
+            showToast("Không thể thêm vào giỏ hàng!", "error");
+        });
+    }
+</script>
+</body></html>

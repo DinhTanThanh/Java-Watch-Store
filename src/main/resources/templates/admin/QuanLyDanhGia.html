@@ -1,0 +1,284 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Horologe - Review Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#333535",
+                        "surface-variant": "#333535",
+                        "background": "#121414",
+                        "surface-container": "#1e2020",
+                        "on-background": "#e2e2e2",
+                        "on-surface-variant": "#c6c6cb",
+                        "surface": "#121414",
+                        "surface-container-high": "#282a2b",
+                        "outline-variant": "#45474b",
+                        "on-surface": "#e2e2e2",
+                        "primary-container": "#0f1115",
+                        "tertiary": "#e9c349",
+                        "error": "#ffb4ab"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Lora", "serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "display-xl": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #45474b; }
+    
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased selection:bg-tertiary selection:text-black">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-500 flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/home">Trang chủ</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/disan">DI SẢN</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">shopping_bag</span></a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">person</span></a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">logout</span></a>
+        </div>
+    </div>
+</nav>
+
+<!-- Sidebar -->
+<aside class="flex flex-col h-screen w-64 fixed left-0 top-0 bg-primary-container border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24 py-8">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-full border border-tertiary/30 bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-tertiary">admin_panel_settings</span>
+        </div>
+        <div>
+            <p class="font-bold text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="text-xs text-on-surface-variant">Hệ thống Horologe</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto pb-10 custom-scrollbar">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 bg-blue-900/10 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider transition-all" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+                    <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlythuonghieu"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">branding_watermark</span> THƯƠNG HIỆU</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhacungcap"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">local_shipping</span> NHÀ CUNG CẤP</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhaphang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span> NHẬP HÀNG</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-8 min-h-screen flex flex-col gap-8 max-w-[1440px] relative pt-24">
+    <!-- Messages -->
+    <div th:if="${success}" class="bg-green-500/10 border border-green-500/30 text-green-400 px-6 py-4 rounded mb-4">
+        <span class="material-symbols-outlined align-middle mr-2 text-sm">check_circle</span>
+        <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="bg-red-500/10 border border-red-500/30 text-red-400 px-6 py-4 rounded mb-4">
+        <span class="material-symbols-outlined align-middle mr-2 text-sm">error</span>
+        <span th:text="${error}"></span>
+    </div>
+
+    <header class="flex flex-col xl:flex-row justify-between items-start xl:items-end gap-6 border-b border-outline-variant/30 pb-8">
+        <div class="flex flex-col gap-2">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Quản lý Đánh giá</h2>
+            <p class="text-on-surface-variant">Giám sát, kiểm duyệt và loại bỏ các bình luận, đánh giá không phù hợp từ khách hàng.</p>
+        </div>
+        
+        <!-- Filter Form -->
+        <form method="get" action="/quanlydanhgia" class="flex flex-wrap items-center gap-4 w-full xl:w-auto m-0 bg-surface-container/50 p-4 rounded-xl border border-outline-variant/10">
+            <!-- Lọc theo sản phẩm -->
+            <div class="flex flex-col gap-1.5 w-full sm:w-72">
+                <label class="text-[9px] tracking-[0.15em] uppercase font-bold text-on-surface-variant">Sản phẩm</label>
+                <select name="productId" onchange="this.form.submit()" 
+                        class="w-full py-2 px-3 rounded bg-surface-container border border-outline-variant/30 text-xs text-on-surface focus:border-tertiary focus:ring-tertiary transition-all">
+                    <option value="">Tất cả sản phẩm</option>
+                    <option th:each="p : ${products}" 
+                            th:value="${p.id}" 
+                            th:text="${p.name}" 
+                            th:selected="${p.id == selectedProductId}"></option>
+                </select>
+            </div>
+            
+            <!-- Lọc theo số sao -->
+            <div class="flex flex-col gap-1.5 w-full sm:w-44">
+                <label class="text-[9px] tracking-[0.15em] uppercase font-bold text-on-surface-variant">Đánh giá sao</label>
+                <select name="rating" onchange="this.form.submit()" 
+                        class="w-full py-2 px-3 rounded bg-surface-container border border-outline-variant/30 text-xs text-on-surface focus:border-tertiary focus:ring-tertiary transition-all">
+                    <option value="">Tất cả số sao</option>
+                    <option value="5" th:selected="${selectedRating == 5}">5 sao (⭐⭐⭐⭐⭐)</option>
+                    <option value="4" th:selected="${selectedRating == 4}">4 sao (⭐⭐⭐⭐)</option>
+                    <option value="3" th:selected="${selectedRating == 3}">3 sao (⭐⭐⭐)</option>
+                    <option value="2" th:selected="${selectedRating == 2}">2 sao (⭐⭐)</option>
+                    <option value="1" th:selected="${selectedRating == 1}">1 sao (⭐)</option>
+                </select>
+            </div>
+            
+            <!-- Nút xóa bộ lọc -->
+            <div class="flex flex-col gap-1.5 self-end w-full sm:w-auto">
+                <a href="/quanlydanhgia" th:if="${selectedProductId != null or selectedRating != null}" 
+                   class="px-4 py-2 bg-red-500/10 hover:bg-red-500 hover:text-white border border-red-500/20 rounded text-xs text-red-400 flex items-center justify-center transition-colors duration-300 gap-1 h-[38px] font-bold uppercase tracking-wider" title="Xóa bộ lọc">
+                    <span class="material-symbols-outlined text-sm">close</span> Xóa lọc
+                </a>
+            </div>
+        </form>
+    </header>
+
+
+    <!-- Review List -->
+    <section class="flex flex-col gap-2 w-full mt-4">
+        <!-- Table Header -->
+        <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-outline-variant/30 text-on-surface-variant font-bold text-[10px] tracking-[0.2em] uppercase">
+            <div class="col-span-1">ID</div>
+            <div class="col-span-3">KHÁCH HÀNG</div>
+            <div class="col-span-3">SẢN PHẨM</div>
+            <div class="col-span-1.5 text-center" style="grid-column: span 2 / span 2;">ĐÁNH GIÁ</div>
+            <div class="col-span-3">NỘI DUNG BÌNH LUẬN</div>
+            <div class="col-span-2 text-right">THAO TÁC</div>
+        </div>
+        
+        <!-- List Items -->
+        <div class="flex flex-col gap-2">
+            <div th:if="${reviews == null or reviews.isEmpty()}" class="text-center py-20 border border-outline-variant/10">
+                <p class="text-on-surface-variant font-serif tracking-widest uppercase">Chưa có đánh giá nào từ khách hàng</p>
+            </div>
+            
+            <th:block th:each="review : ${reviews}">
+                <div class="grid grid-cols-12 gap-4 items-center px-6 py-4 bg-surface-container hover:bg-surface-container-high transition-all duration-300 rounded-lg group">
+                    <!-- ID -->
+                    <div class="col-span-1 text-on-surface-variant text-sm font-mono" th:text="${'#' + review.id}">#1</div>
+                    
+                    <!-- Customer Info -->
+                    <div class="col-span-3 font-semibold text-on-surface truncate flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-tertiary/20 text-tertiary flex items-center justify-center font-bold text-xs shrink-0" th:text="${#strings.substring(review.customer.name, 0, 1)}">A</div>
+                        <div class="truncate">
+                            <p class="text-sm text-on-surface font-semibold truncate" th:text="${review.customer.name}">Nguyễn Văn A</p>
+                            <p class="text-xs text-on-surface-variant truncate" th:text="${review.customer.email}">email@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Info -->
+                    <div class="col-span-3 flex items-center gap-3 truncate">
+                        <div class="w-10 h-12 bg-surface-container-low shrink-0 border border-outline-variant/10 rounded overflow-hidden">
+                            <img th:src="@{${review.product.images != null and review.product.images.size() > 0 ? review.product.images[0].imageUrl : 'https://via.placeholder.com/400x500?text=No+Image'}}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="truncate">
+                            <p class="text-xs text-tertiary font-serif uppercase tracking-wider truncate" th:text="${review.product.name}">Tên chiếc đồng hồ</p>
+                            <p class="text-[10px] text-on-surface-variant font-mono" th:text="${#numbers.formatDecimal(review.product.price, 0, 'COMMA', 0, 'POINT') + ' ₫'}">100,000,000 ₫</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Rating Stars -->
+                    <div class="col-span-2 flex flex-col gap-1 items-start" style="grid-column: span 2 / span 2;">
+                        <div class="flex gap-0.5 text-tertiary">
+                            <span th:each="star : ${#numbers.sequence(1, 5)}" 
+                                  class="material-symbols-outlined text-xs"
+                                  th:classappend="${star <= review.rating ? 'filled' : ''}">star</span>
+                        </div>
+                        <p class="text-[10px] text-on-surface-variant" th:text="${#temporals.format(review.reviewDate, 'dd/MM/yyyy HH:mm')}">01/01/2024 12:00</p>
+                    </div>
+                    
+                    <!-- Comment Content -->
+                    <div class="col-span-3 text-xs text-on-surface-variant line-clamp-2 pr-4 italic" th:text="${review.comment}">
+                        Nội dung bình luận mẫu của khách hàng...
+                    </div>
+                    
+                    <!-- Delete Action -->
+                    <div class="col-span-2 flex justify-end">
+                        <form th:action="@{/admin/danhgia/xoa}" method="post" class="m-0">
+                            <input type="hidden" name="id" th:value="${review.id}">
+                            <input type="hidden" name="productId" th:value="${selectedProductId}">
+                            <input type="hidden" name="rating" th:value="${selectedRating}">
+                            <button type="submit" 
+                                    class="px-4 py-2 rounded bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-xs font-bold tracking-wider uppercase flex items-center gap-1"
+                                    onclick="return confirm('Bạn có chắc chắn muốn xóa đánh giá này? Hành động này không thể hoàn tác và sẽ loại bỏ bình luận khỏi website.');">
+                                <span class="material-symbols-outlined text-[14px]">delete</span> Xóa
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+    </section>
+</main>
+</body></html>

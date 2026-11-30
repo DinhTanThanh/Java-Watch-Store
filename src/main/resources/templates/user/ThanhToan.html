@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HOROLOGE - Thanh toán</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#e9c349",
+                        "outline-variant": "#45474b",
+                        "on-tertiary-container": "#987900",
+                        "on-secondary-fixed": "#131b2f",
+                        "surface-container": "#1e2020",
+                        "on-secondary": "#283045",
+                        "tertiary-fixed": "#ffe088",
+                        "secondary": "#bec6e1",
+                        "on-tertiary": "#3c2f00",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#45474b",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#2f3131",
+                        "secondary-fixed": "#dae2fe",
+                        "on-surface": "#e2e2e2",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-primary-fixed": "#1a1c20",
+                        "primary-fixed": "#e2e2e8",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-secondary-container": "#b0b8d2",
+                        "primary": "#c6c6cc",
+                        "surface-variant": "#333535",
+                        "surface-container-low": "#1a1c1c",
+                        "on-error": "#690005",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#38393a",
+                        "surface-tint": "#c6c6cc",
+                        "surface-container-highest": "#333535",
+                        "inverse-primary": "#5d5e63",
+                        "on-primary": "#2f3035",
+                        "secondary-container": "#41495f",
+                        "outline": "#909095",
+                        "inverse-surface": "#e2e2e2",
+                        "on-primary-container": "#7b7c82",
+                        "tertiary-container": "#171000",
+                        "background": "#121414",
+                        "primary-container": "#0f1115",
+                        "surface": "#121414",
+                        "surface-dim": "#121414",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "tertiary": "#e9c349",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-edge": "64px",
+                        "gutter": "32px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121414;
+            color: #e2e2e2;
+        }
+        /* Custom Input Styles */
+        .input-minimal {
+            background-color: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            border-radius: 6px !important;
+            color: #ffffff !important;
+            padding: 14px 16px !important;
+            width: 100% !important;
+            transition: all 0.3s ease !important;
+            font-size: 16px !important;
+            box-shadow: none !important;
+        }
+        .input-minimal:hover {
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            background-color: rgba(255, 255, 255, 0.06) !important;
+        }
+        .input-minimal:focus {
+            outline: none !important;
+            border-color: #e9c349 !important;
+            background-color: rgba(233, 195, 73, 0.05) !important;
+            box-shadow: 0 0 0 1px #e9c349 !important;
+        }
+        .input-minimal::placeholder {
+            color: rgba(255, 255, 255, 0.4) !important;
+            font-weight: 400 !important;
+        }
+
+        /* Custom Radio Styles */
+        .radio-minimal:checked {
+            background-color: #e9c349;
+            border-color: #e9c349;
+        }
+        .radio-minimal:focus {
+            --tw-ring-color: #e9c349;
+        }
+        
+        /* Autofill styles */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px #1a1c1c inset !important;
+            -webkit-text-fill-color: white !important;
+            border-radius: 6px;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        /* Select Options styling */
+        select.input-minimal option {
+            background-color: #1a1c1c;
+            color: #ffffff;
+            padding: 10px;
+        }
+        select.input-minimal option:disabled {
+            color: #909095;
+            background-color: #121414;
+        }
+    </style>
+</head>
+<body class="bg-[#121414] text-[#e2e2e2] min-h-screen flex flex-col antialiased selection:bg-tertiary/30 selection:text-tertiary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-500/10 transition-transform duration-300">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-container-max mx-auto">
+        <!-- Brand Logo -->
+        <a class="font-serif text-2xl tracking-[0.3em] text-yellow-500 hover:opacity-80 transition-opacity" href="#">
+            HOROLOGE
+        </a>
+        <!-- Secure Checkout Indicator -->
+        <div class="flex items-center gap-2 text-surface-tint">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span>
+            <span class="font-label-caps text-label-caps uppercase tracking-widest text-surface-tint">Thanh Toán Bảo Mật</span>
+        </div>
+        <!-- Return to Cart / Empty Space to balance -->
+        <a href="/giohang" class="text-gray-400 hover:text-white transition-colors duration-300 font-label-caps text-label-caps uppercase flex items-center gap-2 group"><span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span> QUAY LẠI GIỎ HÀNG</a>
+    </div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-section-gap px-margin-edge w-full max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+    <!-- Left Column: Checkout Form (Spans 7 columns) -->
+    <div class="lg:col-span-7 flex flex-col gap-16">
+         <!-- Header -->
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-white mb-4">Hoàn Tất Đơn Hàng</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Vui lòng cung cấp thông tin chi tiết để hoàn tất việc mua hàng.</p>
+        </div>
+        <!-- Error Alert -->
+        <div th:if="${error}" class="bg-red-500/10 border border-red-500/30 text-red-400 px-6 py-4 rounded flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-400">error</span>
+            <span class="font-body-md" th:text="${error}">Thông báo lỗi</span>
+        </div>
+        <!-- 1. Contact Information -->
+        <section class="flex flex-col gap-8">
+            <div class="flex items-center gap-4 border-b border-outline-variant/30 pb-4">
+                <span class="material-symbols-outlined text-tertiary text-3xl">contact_mail</span>
+                <h2 class="font-headline-md text-headline-md text-white">1. Thông Tin Liên Hệ</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-caps text-label-caps uppercase text-on-surface-variant" for="email">Địa chỉ Email</label>
+                    <input class="input-minimal focus:border-tertiary" id="email" th:value="${customer != null ? customer.email : ''}" placeholder="client@example.com" type="email"/>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-caps text-label-caps uppercase text-on-surface-variant" for="phone">Số Điện Thoại</label>
+                    <input class="input-minimal focus:border-tertiary" id="phone" th:value="${customer != null ? customer.phone : ''}" placeholder="+84 90 123 4567" type="tel"/>
+                </div>
+            </div>
+        </section>
+        <!-- 2. Shipping Address -->
+        <section class="flex flex-col gap-8">
+            <div class="flex items-center gap-4 border-b border-outline-variant/30 pb-4">
+                <span class="material-symbols-outlined text-tertiary text-3xl">local_shipping</span>
+                <h2 class="font-headline-md text-headline-md text-white">2. Địa Chỉ Giao Hàng</h2>
+            </div>
+            
+            <!-- Danh sách địa chỉ (nếu có) -->
+            <div th:if="${addresses != null and !addresses.isEmpty()}" class="flex flex-col gap-4">
+                <div th:each="addr : ${addresses}" class="flex items-center justify-between p-6 border rounded transition-all bg-surface-container" 
+                     th:classappend="${addr.isDefault ? 'border-tertiary' : 'border-outline-variant/30'}">
+                    <div class="flex items-center gap-4">
+                        <input type="radio" name="selectedAddress" th:value="${addr.id}" th:checked="${addr.isDefault}" class="radio-minimal w-5 h-5 text-tertiary bg-transparent border-outline-variant focus:ring-tertiary focus:ring-offset-background"
+                               th:data-phone="${addr.phoneNumber}">
+                        <div class="flex flex-col">
+                            <span class="font-body-md text-white font-bold" th:text="${addr.receiverName}">Tên người nhận</span>
+                            <span class="font-body-md text-on-surface-variant" th:text="${addr.address}">123 Luxury Ave</span>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="material-symbols-outlined text-sm text-on-surface-variant">phone</span>
+                                <span class="font-body-md text-on-surface-variant text-sm" th:text="${addr.phoneNumber != null ? addr.phoneNumber : 'Chưa có số điện thoại'}">0901234567</span>
+                            </div>
+                            <span th:if="${addr.isDefault}" class="text-tertiary text-xs border border-tertiary px-2 py-1 rounded w-max mt-2">Mặc định</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2 items-end">
+                        <div class="flex gap-2">
+                            <button type="button" 
+                                    th:data-id="${addr.id}"
+                                    th:data-name="${addr.receiverName}"
+                                    th:data-phone="${addr.phoneNumber}"
+                                    th:data-address="${addr.address}"
+                                    th:data-locked="${lockedAddressIds != null and lockedAddressIds.contains(addr.id)}"
+                                    onclick="handleEditClick(this)"
+                                    class="text-xs text-tertiary border border-tertiary/30 hover:border-tertiary px-3 py-1 rounded transition-colors flex items-center gap-1"
+                                    th:classappend="${lockedAddressIds != null and lockedAddressIds.contains(addr.id) ? 'opacity-50 cursor-not-allowed border-gray-500 text-gray-500' : ''}">
+                                <span class="material-symbols-outlined text-sm">edit</span> Sửa
+                            </button>
+                            <form th:if="${!addr.isDefault}" action="/diachi/macdinh" method="post">
+                                <input type="hidden" name="addressId" th:value="${addr.id}">
+                                <input type="hidden" name="productId" th:if="${buyNowProduct != null}" th:value="${buyNowProduct.id}">
+                                <input type="hidden" name="selectedIds" th:if="${selectedIds != null}" th:value="${selectedIds}">
+                                <button type="submit" class="text-xs text-white border border-outline-variant hover:border-white px-3 py-1 rounded">Mặc định</button>
+                            </form>
+                        </div>
+                        <span th:if="${lockedAddressIds != null and lockedAddressIds.contains(addr.id)}" 
+                              class="text-[10px] text-red-400 font-label-caps italic">Địa chỉ đang được dùng cho đơn hàng chờ duyệt</span>
+                    </div>
+                </div>
+                
+                <button type="button" onclick="document.getElementById('addressForm').classList.toggle('hidden')" class="mt-4 w-max border border-tertiary text-tertiary px-6 py-2 rounded hover:bg-tertiary/10 transition-colors">
+                    + Thêm địa chỉ mới
+                </button>
+            </div>
+
+            <!-- Form Thêm/Sửa địa chỉ -->
+            <form action="/diachi/them" method="post" id="addressForm" th:class="${addresses != null and !addresses.isEmpty() ? 'hidden flex flex-col gap-6 mt-4 p-6 border border-outline-variant/30 rounded bg-surface-container' : 'flex flex-col gap-6'}">
+                <input type="hidden" name="productId" th:if="${buyNowProduct != null}" th:value="${buyNowProduct.id}">
+                <input type="hidden" name="selectedIds" th:if="${selectedIds != null}" th:value="${selectedIds}">
+                <input type="hidden" name="addressId" id="formAddressId" value="">
+                
+                <h3 id="formTitle" class="font-serif text-lg text-white tracking-widest uppercase mb-2">Thêm Địa Chỉ Mới</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-caps text-label-caps uppercase text-on-surface-variant" for="receiverName">Tên Người Nhận</label>
+                        <input class="input-minimal focus:border-tertiary" id="formReceiverName" name="receiverName" placeholder="Tên người nhận" type="text" required/>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-caps text-label-caps uppercase text-on-surface-variant" for="phoneNumber">Số Điện Thoại</label>
+                        <input class="input-minimal focus:border-tertiary" id="formPhoneNumber" name="phoneNumber" placeholder="Số điện thoại nhận hàng" type="tel" required/>
+                    </div>
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="font-label-caps text-label-caps uppercase text-on-surface-variant" for="address">Địa Chỉ Chi Tiết</label>
+                        <input class="input-minimal focus:border-tertiary" id="formAddress" name="address" placeholder="Địa chỉ chi tiết (Số nhà, Đường, Phường...)" type="text" required/>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit" id="submitBtn" class="flex-grow bg-tertiary text-black font-bold py-3 rounded hover:bg-yellow-400 transition-colors uppercase tracking-widest text-sm">LƯU ĐỊA CHỈ</button>
+                    <button type="button" onclick="cancelEdit()" id="cancelBtn" class="hidden px-6 border border-outline-variant text-white rounded hover:bg-white/5 transition-colors uppercase text-xs tracking-widest">HỦY</button>
+                </div>
+            </form>
+        </section>
+        <!-- 3. Payment Method -->
+        <section class="flex flex-col gap-8">
+            <div class="flex items-center gap-4 border-b border-outline-variant/30 pb-4">
+                <span class="material-symbols-outlined text-tertiary text-3xl">account_balance_wallet</span>
+                <h2 class="font-headline-md text-headline-md text-white">3. Phương Thức Thanh Toán</h2>
+            </div>
+            <div class="flex flex-col gap-4">
+                <!-- COD Option -->
+                <label class="flex items-center justify-between p-6 border border-tertiary rounded cursor-pointer transition-colors bg-surface-container group">
+                    <div class="flex items-center gap-4">
+                        <input checked="" class="radio-minimal w-5 h-5 text-tertiary bg-transparent border-tertiary focus:ring-tertiary focus:ring-offset-background" name="payment" type="radio" value="cod"/>
+                        <span class="font-body-md text-body-md text-white">Thanh Toán Khi Nhận Hàng (COD)</span>
+                    </div>
+                    <div class="flex gap-2 opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-2xl text-tertiary">payments</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+    </div>
+    <!-- Right Column: Order Summary (Spans 5 columns) -->
+    <div class="lg:col-span-5 relative">
+        <div class="sticky top-32 bg-[#0F1115] p-8 border border-outline-variant/30 shadow-[0_20px_40px_rgba(0,0,0,0.4)] shadow-black/40 rounded flex flex-col gap-8">
+            <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+                <h3 class="font-headline-md text-headline-md text-white">Tóm Tắt Đơn Hàng</h3>
+                
+            </div>
+            <!-- Items List -->
+            <div class="flex flex-col gap-6 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar" th:if="${buyNowProduct != null}">
+                <!-- Mua Ngay Item -->
+                <div class="checkout-item flex gap-4 items-start"
+                     th:data-price="${buyNowProduct.price}"
+                     th:data-quantity="1"
+                     th:data-promotions="${buyNowProduct.promotions != null ? #strings.listJoin(buyNowProduct.promotions.![promotionId], ',') : ''}">
+                    <div class="w-24 h-32 bg-surface-container-highest shrink-0 relative overflow-hidden border border-outline-variant/30">
+                        <img th:src="${buyNowProduct.images != null and !buyNowProduct.images.isEmpty() ? buyNowProduct.images[0].imageUrl : ''}" class="w-full h-full object-cover transition-all duration-500" />
+                    </div>
+                    <div class="flex flex-col flex-grow justify-between h-full py-1">
+                        <div>
+                            <h4 class="font-body-md text-body-md text-white uppercase tracking-wider mb-1" th:text="${buyNowProduct.name}">Tên sản phẩm</h4>
+                        </div>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="font-label-caps text-label-caps text-on-surface-variant">SL: 1</span>
+                            <span class="font-body-md text-body-md text-tertiary" th:text="${#numbers.formatDecimal(buyNowProduct.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">Giá</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-6 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar" th:if="${buyNowProduct == null and cartItems != null}">
+                <!-- Giỏ Hàng Items -->
+                <div th:each="item : ${cartItems}" class="checkout-item flex gap-4 items-start"
+                     th:data-price="${item.product.price}"
+                     th:data-quantity="${item.quantity}"
+                     th:data-promotions="${item.product.promotions != null ? #strings.listJoin(item.product.promotions.![promotionId], ',') : ''}">
+                    <div class="w-24 h-32 bg-surface-container-highest shrink-0 relative overflow-hidden border border-outline-variant/30">
+                        <img th:src="${item.product.images != null and !item.product.images.isEmpty() ? item.product.images[0].imageUrl : ''}" class="w-full h-full object-cover transition-all duration-500" />
+                    </div>
+                    <div class="flex flex-col flex-grow justify-between h-full py-1">
+                        <div>
+                            <h4 class="font-body-md text-body-md text-white uppercase tracking-wider mb-1" th:text="${item.product.name}">Tên sản phẩm</h4>
+                        </div>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="font-label-caps text-label-caps text-on-surface-variant" th:text="'SL: ' + ${item.quantity}">SL: 1</span>
+                            <span class="font-body-md text-body-md text-tertiary" th:text="${#numbers.formatDecimal(item.product.price * item.quantity, 0, 'COMMA', 0, 'POINT')} + ' VND'">Giá</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Coupon Section -->
+            <div class="border-t border-b border-outline-variant/30 py-6">
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-caps text-label-caps uppercase text-on-surface-variant">MÃ GIẢM GIÁ (NẾU CÓ)</label>
+                    <select id="discountSelect" onchange="applyDiscount()" class="input-minimal uppercase text-white focus:border-tertiary cursor-pointer">
+                        <option value="">-- Chọn mã giảm giá --</option>
+                        <option th:each="dc : ${promotions}"
+                                th:value="${dc.promotionId}"
+                                th:data-code="${dc.name}"
+                                th:data-percent="${dc.discountPercent}"
+                                th:data-amount="0"
+                                th:data-min="0"
+                                th:disabled="${dc.isExpired()}"
+                                th:text="${dc.name} + ' - Giảm ' + ${dc.discountPercent} + '%' + (${dc.isExpired()} ? ' (Đã hết hạn)' : '')">
+                        </option>
+                    </select>
+                </div>
+                <!-- Trường ẩn để lưu thông tin đơn hàng -->
+                <input type="hidden" id="hiddenProductId" th:value="${buyNowProduct != null ? buyNowProduct.id : ''}">
+                <input type="hidden" id="hiddenSelectedIds" th:value="${param.selectedIds != null ? param.selectedIds[0] : ''}">
+            </div>
+            <!-- Totals -->
+            <!-- Totals -->
+            <div class="flex flex-col gap-4">
+                <div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+                    <span>Tạm tính</span>
+                    <span class="text-white" th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VND'">$145,450.00</span>
+                </div>
+                <!-- Dòng hiển thị giảm giá (ẩn đi nếu chưa áp dụng) -->
+                <div id="discountRow" class="flex justify-between items-center font-body-md text-body-md text-tertiary hidden">
+                    <span>Giảm giá</span>
+                    <span id="discountAmountDisplay">-0 VND</span>
+                </div>
+                
+                <div class="flex justify-between items-center text-tertiary mt-4 pt-4 border-t border-outline-variant/30">
+                    <span class="font-serif text-lg tracking-widest uppercase">Tổng cộng</span>
+                    <span class="final-total-display font-serif text-2xl tracking-wider" th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VND'">$145,450.00</span>
+                </div>
+            </div>
+            <!-- Action -->
+            <button type="button" onclick="placeOrder()" class="w-full bg-tertiary text-on-tertiary font-label-caps text-label-caps py-5 uppercase tracking-[0.2em] hover:bg-tertiary-fixed-dim transition-colors mt-4 relative overflow-hidden group">
+                <span class="relative z-10 text-black">ĐẶT HÀNG</span>
+                <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+            </button>
+            <p class="font-label-caps text-[10px] text-center text-on-surface-variant mt-2">Bằng cách đặt hàng, bạn đồng ý với Các Điều khoản &amp; Điều kiện của chúng tôi.</p>
+        </div>
+    </div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-32 px-16 mt-32 border-t border-outline-variant/30 bg-[#0F1115] flex flex-col items-center gap-12">
+    <div class="flex gap-8">
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-500 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">GIẤY CHỨNG NHẬN HÀNG THẬT</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-500 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">VẬN CHUYỂN &amp; ĐỔI TRẢ</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-500 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">CHÍNH SÁCH BẢO MẬT</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-500 hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">DỊCH VỤ KHÁCH HÀNG CAO CẤP</a>
+    </div>
+    <p class="font-serif text-[10px] tracking-[0.2em] uppercase text-yellow-500">© 2024 HOROLOGE LUXURY GUILD. BẢO LƯU MỌI QUYỀN.</p>
+</footer>
+<div th:replace="~{fragments/ConciergeWidget :: conciergeWidget}"></div>
+<style>
+    /* Custom Scrollbar for Items List */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: theme('colors.surface-container-highest');
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: theme('colors.outline-variant');
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: theme('colors.tertiary-fixed-dim');
+    }
+</style>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    const baseTotal = /*[[${totalPrice}]]*/ 0;
+
+    // Hệ thống thông báo sang trọng (Luxury Toast Notification System)
+    function showLuxuryToast(message, type = 'warning') {
+        let container = document.getElementById('luxury-toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'luxury-toast-container';
+            container.className = 'fixed top-24 right-8 z-[100] flex flex-col gap-4 max-w-md w-full pointer-events-none';
+            document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto flex items-start gap-4 p-5 rounded-lg border bg-[#0F1115]/95 backdrop-blur-md shadow-[0_15px_40px_rgba(0,0,0,0.6)] transition-all duration-500 transform translate-x-full opacity-0';
+        
+        let icon = 'warning';
+        let borderColor = 'border-yellow-500/20';
+        let iconColor = 'text-yellow-500';
+        let title = 'Thông Báo';
+        let titleColor = 'text-yellow-500';
+
+        if (type === 'error') {
+            icon = 'error';
+            borderColor = 'border-red-500/20';
+            iconColor = 'text-red-500';
+            title = 'Lỗi Hệ Thống';
+            titleColor = 'text-red-500';
+        } else if (type === 'success') {
+            icon = 'check_circle';
+            borderColor = 'border-emerald-500/20';
+            iconColor = 'text-emerald-500';
+            title = 'Thành Công';
+            titleColor = 'text-emerald-500';
+        }
+
+        toast.classList.add(borderColor);
+
+        toast.innerHTML = `
+            <span class="material-symbols-outlined ${iconColor} text-2xl shrink-0" style="font-variation-settings: 'FILL' 1;">${icon}</span>
+            <div class="flex-grow flex flex-col gap-1 pr-2">
+                <h4 class="font-serif text-sm tracking-widest uppercase ${titleColor} font-semibold">${title}</h4>
+                <p class="font-body-md text-sm text-gray-300 leading-relaxed">${message}</p>
+            </div>
+            <button class="text-gray-500 hover:text-white transition-colors shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        `;
+
+        // Event đóng thông báo khi nhấn nút close
+        const closeBtn = toast.querySelector('button');
+        closeBtn.onclick = () => {
+            toast.classList.add('translate-x-full', 'opacity-0');
+            setTimeout(() => toast.remove(), 500);
+        };
+
+        container.appendChild(toast);
+
+        // Kích hoạt hiệu ứng slide-in
+        requestAnimationFrame(() => {
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            toast.classList.add('translate-x-0', 'opacity-100');
+        });
+
+        // Tự động biến mất sau 4.5 giây
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 500);
+            }
+        }, 4500);
+    }
+
+    function handleEditClick(btn) {
+        const isLocked = btn.getAttribute('data-locked') === 'true';
+        if (isLocked) {
+            showLuxuryToast("Địa chỉ này đang được sử dụng cho một đơn hàng đang chờ duyệt. Bạn không thể sửa địa chỉ này cho đến khi đơn hàng được xử lý.", "error");
+            return;
+        }
+        
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        const phone = btn.getAttribute('data-phone');
+        const address = btn.getAttribute('data-address');
+        
+        editAddress(id, name, phone, address);
+    }
+
+    function editAddress(id, name, phone, address) {
+        const form = document.getElementById('addressForm');
+        form.classList.remove('hidden');
+        
+        document.getElementById('formAddressId').value = id;
+        document.getElementById('formReceiverName').value = name;
+        document.getElementById('formPhoneNumber').value = phone;
+        document.getElementById('formAddress').value = address;
+        
+        document.getElementById('formTitle').innerText = "Chỉnh Sửa Địa Chỉ";
+        document.getElementById('submitBtn').innerText = "CẬP NHẬT ĐỊA CHỈ";
+        document.getElementById('cancelBtn').classList.remove('hidden');
+        
+        form.action = "/diachi/sua";
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelEdit() {
+        const form = document.getElementById('addressForm');
+        document.getElementById('formAddressId').value = "";
+        document.getElementById('formReceiverName').value = "";
+        document.getElementById('formPhoneNumber').value = "";
+        document.getElementById('formAddress').value = "";
+        
+        document.getElementById('formTitle').innerText = "Thêm Địa Chỉ Mới";
+        document.getElementById('submitBtn').innerText = "LƯU ĐỊA CHỈ";
+        document.getElementById('cancelBtn').classList.add('hidden');
+        
+        form.action = "/diachi/them";
+        if (/*[[${addresses != null and !addresses.isEmpty()}]]*/ false) {
+            form.classList.add('hidden');
+        }
+    }
+
+    function applyDiscount() {
+        const select = document.getElementById("discountSelect");
+        if (!select) return;
+        
+        const selectedOption = select.options[select.selectedIndex];
+        let finalTotal = baseTotal;
+        let discountValue = 0;
+        
+        if (selectedOption && selectedOption.value !== "") {
+            const minOrder = parseFloat(selectedOption.getAttribute('data-min')) || 0;
+            if (baseTotal < minOrder) {
+                showLuxuryToast("Đơn hàng chưa đạt giá trị tối thiểu để áp dụng mã này (" + new Intl.NumberFormat('vi-VN').format(minOrder) + " VND)", "warning");
+                select.value = "";
+                applyDiscount(); 
+                return;
+            }
+            
+            const percent = parseFloat(selectedOption.getAttribute('data-percent'));
+            const amount = parseFloat(selectedOption.getAttribute('data-amount'));
+            const promotionIdStr = selectedOption.value;
+            
+            if (!isNaN(percent) && percent > 0) {
+                discountValue = 0;
+                let hasEligibleProduct = false;
+                document.querySelectorAll('.checkout-item').forEach(item => {
+                    const price = parseFloat(item.getAttribute('data-price')) || 0;
+                    const qty = parseInt(item.getAttribute('data-quantity')) || 1;
+                    const allowedPromos = item.getAttribute('data-promotions') || "";
+                    const promoIds = allowedPromos.split(',').map(s => s.trim());
+                    if (promoIds.includes(promotionIdStr.toString())) {
+                        discountValue += (price * qty) * (percent / 100);
+                        hasEligibleProduct = true;
+                    }
+                });
+                
+                if (!hasEligibleProduct) {
+                    showLuxuryToast("Mã giảm giá này không áp dụng cho bất kỳ sản phẩm nào trong đơn hàng của bạn!", "warning");
+                    select.value = "";
+                    applyDiscount();
+                    return;
+                }
+            } else if (!isNaN(amount) && amount > 0) {
+                discountValue = amount;
+            }
+            
+            if (discountValue > baseTotal) discountValue = baseTotal;
+            finalTotal = baseTotal - discountValue;
+        }
+        
+        // Cập nhật hiển thị tổng tiền
+        const finalTotalStr = new Intl.NumberFormat('vi-VN').format(finalTotal) + ' VND';
+        document.querySelectorAll('.final-total-display').forEach(el => {
+            el.innerText = finalTotalStr;
+        });
+        
+        // Hiển thị dòng số tiền được giảm
+        const discountRow = document.getElementById("discountRow");
+        const discountAmountDisplay = document.getElementById("discountAmountDisplay");
+        
+        if (discountValue > 0) {
+            if (discountRow) discountRow.classList.remove('hidden');
+            if (discountAmountDisplay) {
+                discountAmountDisplay.innerText = "-" + new Intl.NumberFormat('vi-VN').format(discountValue) + ' VND';
+            }
+        } else {
+            if (discountRow) discountRow.classList.add('hidden');
+        }
+    }
+
+    function placeOrder() {
+        try {
+            const paymentMethodEl = document.querySelector('input[name="payment"]:checked');
+            if (!paymentMethodEl) {
+                showLuxuryToast("Vui lòng chọn phương thức thanh toán.", "warning");
+                return;
+            }
+            
+            const addressEl = document.querySelector('input[name="selectedAddress"]:checked');
+            if (!addressEl) {
+                showLuxuryToast("Vui lòng chọn địa chỉ giao hàng.", "warning");
+                return;
+            }
+
+            const phoneNumber = addressEl.getAttribute('data-phone');
+            if (!phoneNumber || phoneNumber === 'null' || phoneNumber === '') {
+                showLuxuryToast("Địa chỉ này chưa có số điện thoại. Vui lòng thêm địa chỉ mới có số điện thoại để tiếp tục.", "warning");
+                // Tự động mở form thêm địa chỉ nếu cần
+                document.getElementById('addressForm').classList.remove('hidden');
+                document.getElementById('formPhoneNumber').focus();
+                return;
+            }
+
+            const paymentMethod = paymentMethodEl.value;
+            const addressId = addressEl.value;
+            
+            const discountSelect = document.getElementById("discountSelect");
+            const promotionId = discountSelect ? discountSelect.value : null;
+            
+            const totalDisplay = document.querySelector('.final-total-display');
+            if (!totalDisplay) {
+                console.error("Không tìm thấy .final-total-display");
+                return;
+            }
+            const totalAmount = parseInt(totalDisplay.innerText.replace(/\D/g, '')) || 0;
+            
+            const productId = document.getElementById('hiddenProductId').value;
+            const selectedIds = document.getElementById('hiddenSelectedIds').value;
+            
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/dathang';
+            
+            const appendHidden = (name, value) => {
+                if (value === null || value === undefined || value === '') return;
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = value;
+                form.appendChild(input);
+            };
+
+            appendHidden('paymentMethod', paymentMethod);
+            appendHidden('totalAmount', totalAmount);
+            appendHidden('addressId', addressId);
+            if (promotionId) appendHidden('promotionId', promotionId);
+            if (productId) appendHidden('productId', productId);
+            if (selectedIds) appendHidden('selectedIds', selectedIds);
+            
+            document.body.appendChild(form);
+            form.submit();
+        } catch (e) {
+            console.error("Lỗi khi đặt hàng:", e);
+            showLuxuryToast("Có lỗi xảy ra khi xử lý đặt hàng. Vui lòng thử lại.", "error");
+        }
+    }
+    /*]]>*/
+</script>
+</body></html>

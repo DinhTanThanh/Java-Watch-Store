@@ -1,0 +1,403 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Horologe - Category Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7b7c82",
+                        "surface-container-highest": "#333535",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary": "#2f3035",
+                        "background": "#121414",
+                        "secondary": "#bec6e1",
+                        "surface-container": "#1e2020",
+                        "on-background": "#e2e2e2",
+                        "tertiary-fixed": "#ffe088",
+                        "primary-fixed": "#e2e2e8",
+                        "on-secondary-fixed": "#131b2f",
+                        "on-tertiary-container": "#987900",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-bright": "#38393a",
+                        "tertiary-container": "#171000",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-secondary": "#283045",
+                        "surface": "#121414",
+                        "on-tertiary": "#3c2f00",
+                        "on-secondary-container": "#b0b8d2",
+                        "surface-container-high": "#282a2b",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error": "#690005",
+                        "outline-variant": "#45474b",
+                        "outline": "#909095",
+                        "surface-tint": "#c6c6cc",
+                        "on-surface": "#e2e2e2",
+                        "inverse-primary": "#5d5e63",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#45474b",
+                        "secondary-container": "#41495f",
+                        "surface-dim": "#121414",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-container-low": "#1a1c1c",
+                        "on-primary-fixed": "#1a1c20",
+                        "secondary-fixed": "#dae2fe",
+                        "error": "#ffb4ab",
+                        "primary-container": "#0f1115",
+                        "primary": "#c6c6cc",
+                        "tertiary": "#e9c349",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-edge": "64px",
+                        "gutter": "32px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Lora", "serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "display-xl": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #45474b; }
+        
+        /* Remove browser autofill white background */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #1a1c1c inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+            -webkit-text-fill-color: #e2e2e2 !important;
+        }
+
+        /* Customize search cancel button */
+        input[type="search"]::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c6c6cb"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>') no-repeat center center;
+            background-size: contain;
+            cursor: pointer;
+        }
+    
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased selection:bg-tertiary selection:text-tertiary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<aside class="flex flex-col h-full py-8 bg-primary-container dark:bg-primary-container h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <img alt="Admin User Profile" class="w-10 h-10 rounded-full border border-tertiary/30" data-alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCgpac__lFuGDAVUsM9mym0q_ZU_TqKQXFt2s-DdRksjebYi7GIo0YWfNHcDSFHyfFjSQy309q0klgKatGxkZ0c0WOHCUFjR9H0TYJVyMxj6oEpznXJ1mP3LqVEWi8CTcS6m8Q-6pANXEfMjpmabvn1OsqVyPSjGymBeBiMLFTu008OnwmjNItiliE9oxbLg8dPa0FS5XcyLEKDPdE8-cEpzPlmsSdWpf2s1K5PwnEqvmddi4kD3d9O_FeiWzSo8eCOp4VCp2ETAM"/>
+        <div>
+            <p class="font-label text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="font-body text-xs text-on-surface-variant">Quản lý Excellence</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto pb-10 custom-scrollbar">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 bg-blue-900/10 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+                    <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlythuonghieu"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">branding_watermark</span> THƯƠNG HIỆU</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhacungcap"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">local_shipping</span> NHÀ CUNG CẤP</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlynhaphang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_shopping_cart</span> NHẬP HÀNG</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-margin-edge min-h-screen flex flex-col gap-gutter max-w-container-max relative pt-24">
+    <!-- Messages -->
+    <div th:if="${success}" class="auto-hide-message bg-green-500/10 border border-green-500/30 text-green-400 px-6 py-4 rounded-DEFAULT mb-4 transition-opacity duration-500">
+        <span class="material-symbols-outlined align-middle mr-2 text-sm">check_circle</span>
+        <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="auto-hide-message bg-red-500/10 border border-red-500/30 text-red-400 px-6 py-4 rounded-DEFAULT mb-4 transition-opacity duration-500">
+        <span class="material-symbols-outlined align-middle mr-2 text-sm">error</span>
+        <span th:text="${error}"></span>
+    </div>
+
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8 border-b border-outline-variant/30 pb-8">
+        <div class="flex flex-col gap-2">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Quản lý Danh mục</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Thêm mới, sửa đổi và xóa các danh mục sản phẩm.</p>
+        </div>
+        <button onclick="openCreateModal()" class="bg-tertiary text-on-tertiary px-8 py-4 flex items-center gap-3 hover:opacity-80 transition-opacity duration-300 shadow-[0_4px_20px_rgba(233,195,73,0.15)] group rounded-DEFAULT">
+            <span class="material-symbols-outlined group-hover:rotate-90 transition-transform duration-300">add</span>
+            <span class="font-label-caps text-label-caps">THÊM DANH MỤC</span>
+        </button>
+    </header>
+
+    <!-- Search Form -->
+    <section class="w-full">
+        <form action="/quanlydanhmuc" method="get" class="flex flex-wrap items-center gap-4 w-full bg-surface-container-low p-4 border border-outline-variant/20 rounded-DEFAULT">
+            <div class="relative flex-1 min-w-[250px]">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none select-none">search</span>
+                <input name="keyword" th:value="${keyword}" 
+                       class="w-full bg-surface border-b border-outline-variant/50 focus:border-tertiary text-on-surface font-body-md text-body-md pl-12 pr-4 py-3 focus:outline-none focus:ring-0 transition-colors placeholder:text-on-surface-variant/50 bg-transparent rounded-none" 
+                       placeholder="Tìm theo tên danh mục..." type="search"
+                       oninput="if(this.value === '') this.form.submit()"
+                       onkeypress="if(event.key === 'Enter') this.form.submit()"/>
+            </div>
+        </form>
+    </section>
+
+    <!-- Category List -->
+    <section class="flex flex-col gap-2 w-full">
+        <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-outline-variant/30 text-on-surface-variant font-label-caps text-[10px] tracking-[0.2em] uppercase">
+            <div class="col-span-1">ID</div>
+            <div class="col-span-3">TÊN DANH MỤC</div>
+            <div class="col-span-4">MÔ TẢ</div>
+            <div class="col-span-2 text-center">SỐ SẢN PHẨM</div>
+            <div class="col-span-2 text-right">THAO TÁC</div>
+        </div>
+        
+        <div class="flex flex-col gap-2">
+            <th:block th:each="category : ${categories}">
+                <div class="grid grid-cols-12 gap-4 items-center px-6 py-4 bg-surface-container hover:bg-surface-container-high transition-all duration-300 rounded-DEFAULT border-l-2 border-l-transparent hover:border-l-tertiary group">
+                    <div class="col-span-1 font-body-md text-on-surface-variant text-sm" th:text="${category.id}">1</div>
+                    <div class="col-span-3 font-semibold text-on-surface truncate" th:text="${category.name}">Đồng hồ nam</div>
+                    <div class="col-span-4 text-on-surface-variant font-body-md text-xs truncate" th:text="${category.description}">Mô tả...</div>
+                    <div class="col-span-2 text-center">
+                        <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-highest text-tertiary font-bold text-xs" 
+                              th:text="${category.products != null ? category.products.size() : 0}">
+                            10
+                        </span>
+                    </div>
+                    <div class="col-span-2 flex justify-end items-center gap-3">
+                        <button th:data-id="${category.id}"
+                                th:data-name="${category.name}"
+                                th:data-description="${category.description}"
+                                onclick="openEditModalFromData(this)"
+                                class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-lg">edit</span>
+                        </button>
+                        <form th:action="@{/admin/categories/delete}" method="post" class="inline m-0 p-0" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">
+                            <input type="hidden" name="id" th:value="${category.id}">
+                            <button type="submit" 
+                                    class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                                <span class="material-symbols-outlined text-lg">delete</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </th:block>
+            <div th:if="${categories == null or categories.empty}" class="py-20 text-center bg-surface-container rounded-lg border border-dashed border-outline-variant/30">
+                <span class="material-symbols-outlined text-4xl text-on-surface-variant/30 mb-2">category</span>
+                <p class="text-on-surface-variant italic text-sm">Chưa có danh mục nào.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Create Modal -->
+<div id="createModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCreateModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-surface-container border border-outline-variant/30 rounded-lg shadow-2xl overflow-hidden">
+        <div class="p-8">
+            <h3 class="font-headline-md text-2xl text-tertiary mb-2">Thêm Danh Mục</h3>
+            <p class="text-on-surface-variant text-sm mb-8">Tạo danh mục phân loại sản phẩm mới.</p>
+            <form th:action="@{/admin/categories/create}" method="post">
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tên Danh Mục</label>
+                        <input type="text" name="name" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-4 text-on-surface text-sm focus:border-tertiary focus:outline-none transition-all" placeholder="Nhập tên danh mục...">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Mô Tả</label>
+                        <textarea name="description" rows="3" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-4 text-on-surface text-sm focus:border-tertiary focus:outline-none transition-all resize-none" placeholder="Nhập mô tả (không bắt buộc)..."></textarea>
+                    </div>
+                    <div class="flex gap-4 pt-4">
+                        <button type="button" onclick="closeCreateModal()" class="flex-1 px-6 py-4 border border-outline-variant/30 text-on-surface font-label-caps text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all rounded-DEFAULT">Hủy</button>
+                        <button type="submit" class="flex-1 px-6 py-4 bg-tertiary text-on-tertiary font-label-caps text-[10px] tracking-widest uppercase hover:opacity-90 transition-all rounded-DEFAULT shadow-lg shadow-tertiary/10">Lưu lại</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeEditModal()"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-surface-container border border-outline-variant/30 rounded-lg shadow-2xl overflow-hidden">
+        <div class="p-8">
+            <h3 class="font-headline-md text-2xl text-tertiary mb-2">Chỉnh Sửa Danh Mục</h3>
+            <p class="text-on-surface-variant text-sm mb-8">Cập nhật thông tin danh mục.</p>
+            <form th:action="@{/admin/categories/update}" method="post">
+                <input type="hidden" name="id" id="editId">
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tên Danh Mục</label>
+                        <input type="text" name="name" id="editName" required class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-4 text-on-surface text-sm focus:border-tertiary focus:outline-none transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Mô Tả</label>
+                        <textarea name="description" id="editDescription" rows="3" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-4 py-4 text-on-surface text-sm focus:border-tertiary focus:outline-none transition-all resize-none"></textarea>
+                    </div>
+                    <div class="flex gap-4 pt-4">
+                        <button type="button" onclick="closeEditModal()" class="flex-1 px-6 py-4 border border-outline-variant/30 text-on-surface font-label-caps text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all rounded-DEFAULT">Hủy</button>
+                        <button type="submit" class="flex-1 px-6 py-4 bg-tertiary text-on-tertiary font-label-caps text-[10px] tracking-widest uppercase hover:opacity-90 transition-all rounded-DEFAULT shadow-lg shadow-tertiary/10">Cập Nhật</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openCreateModal() {
+        document.getElementById('createModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeCreateModal() {
+        document.getElementById('createModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function openEditModalFromData(btn) {
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        const description = btn.getAttribute('data-description');
+        document.getElementById('editId').value = id;
+        document.getElementById('editName').value = name;
+        document.getElementById('editDescription').value = (description && description !== 'null') ? description : '';
+        document.getElementById('editModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditModal() {
+        document.getElementById('editModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const messages = document.querySelectorAll('.auto-hide-message');
+        messages.forEach(msg => {
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            }, 3000);
+        });
+    });
+</script>
+</body></html>

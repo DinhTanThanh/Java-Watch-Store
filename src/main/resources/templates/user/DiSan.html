@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Horologé Luxury - Di Sản</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Serif:wght@400;600&amp;family=Playfair+Display:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-container": "#b0b8d2",
+                      "on-primary-fixed-variant": "#45474b",
+                      "on-secondary": "#283045",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "tertiary-container": "#171000",
+                      "surface-variant": "#333535",
+                      "surface-container-lowest": "#0c0f0f",
+                      "secondary-fixed-dim": "#bec6e1",
+                      "inverse-surface": "#e2e2e2",
+                      "primary-fixed-dim": "#c6c6cc",
+                      "surface-container-high": "#282a2b",
+                      "secondary-container": "#41495f",
+                      "primary-fixed": "#e2e2e8",
+                      "on-tertiary-fixed": "#241a00",
+                      "surface-dim": "#121414",
+                      "on-surface": "#e2e2e2",
+                      "on-primary-fixed": "#1a1c20",
+                      "error": "#ffb4ab",
+                      "surface-container": "#1e2020",
+                      "primary": "#c6c6cc",
+                      "on-primary-container": "#7b7c82",
+                      "error-container": "#93000a",
+                      "surface-container-highest": "#333535",
+                      "on-tertiary-container": "#987900",
+                      "background": "#121414",
+                      "outline-variant": "#45474b",
+                      "outline": "#909095",
+                      "inverse-primary": "#5d5e63",
+                      "surface-container-low": "#1a1c1c",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "tertiary": "#e9c349",
+                      "secondary-fixed": "#dae2fe",
+                      "primary-container": "#0f1115",
+                      "surface-bright": "#38393a",
+                      "surface": "#121414",
+                      "on-background": "#e2e2e2",
+                      "on-secondary-fixed": "#131b2f",
+                      "on-primary": "#2f3035",
+                      "on-error": "#690005",
+                      "surface-tint": "#c6c6cc",
+                      "inverse-on-surface": "#2f3131",
+                      "secondary": "#bec6e1",
+                      "on-tertiary": "#3c2f00",
+                      "on-surface-variant": "#c6c6cb",
+                      "tertiary-fixed": "#ffe088",
+                      "on-tertiary-fixed-variant": "#574500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Playfair Display"],
+                      "label-caps": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Playfair Display"],
+                      "display-xl": ["Playfair Display"],
+                      "headline": ["Playfair Display"],
+                      "display": ["Playfair Display"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                      "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                      "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                      "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                      "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+              }
+      },
+          },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 300,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col antialiased selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar from JSON -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 dark:bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 dark:border-yellow-500/10 shadow-2xl dark:shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <!-- Mobile Menu Button (Hidden on Desktop) -->
+            <button class="md:hidden text-gray-400 hover:text-white transition-colors duration-300">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 font-headline-lg text-headline-lg flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/home">Trang chủ</a>
+            <!-- Mục này giờ thành màu xám -->
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bosuatap">BỘ SƯU TẬP</a>
+
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/bomay">BỘ MÁY</a>
+
+            <!-- Mục này giờ thành màu vàng -->
+            <a class="text-yellow-600 dark:text-yellow-500 border-b border-yellow-600 dark:border-yellow-500 pb-1 scale-100 active:scale-95 transition-transform" href="/disan">DI SẢN</a>
+
+            <a class="text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-white transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform" href="/cuahang">CỬA HÀNG</a>
+                    <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary hover:text-yellow-500 transition-colors duration-300 hover:opacity-80 scale-100 active:scale-95 transition-transform font-bold" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-600 dark:text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+            <a href="/yeuthich" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">favorite</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a sec:authorize="!isAuthenticated()" href="/dangnhap" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">login</span>
+            </a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity scale-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<main class="flex-grow pt-20">
+    <!-- Section 1: Hero -->
+    <section class="relative w-full h-[921px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 w-full h-full">
+            <img alt="Vintage pocket watch" class="w-full h-full object-cover object-center opacity-60" data-alt="A striking macro photograph of an antique, highly complex mechanical pocket watch resting on a dark, velvet surface. The lighting is cinematic and moody, deeply emphasizing a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red and aged gold. The intricate gears and tourbillon are captured with extraordinary clarity. The mood is serene, timeless, and technologically advanced within a luxury dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOVxSwJugWiUhmiaP7Cl0bRevJOfO2dZKpgsdi7QoKuT_WEx9EuZrH4fjm46TQHMkhaSRecr4mtccm2PlI2l2zYnebCe4ljaft0VQTZS5niXiletgNywe0kOjlu_HK1_5uYAq0hBKMSeemQAi7pKP76j3eSOo3Pn5FJPfJ301T7f_hSfGSah5QJcXnanCHSJGwqewRHFTtmnfa-4qAyRasy51Mg8x_YsAS9aEK5jWsknGMWWxpiPdW4_mrdGH1gKz8cRWJuJzJxFs"/>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background"></div>
+        </div>
+        <!-- Content -->
+        <div class="relative z-10 text-center max-w-4xl px-8 flex flex-col items-center gap-6">
+            <span class="font-label text-[12px] font-semibold tracking-[0.15em] text-tertiary uppercase">Khởi nguồn</span>
+            <h1 class="font-display text-5xl md:text-7xl text-on-surface font-light leading-tight tracking-tight">
+                Di Sản <span class="text-tertiary italic">Thời Gian</span>
+            </h1>
+            <p class="font-body text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                Hơn một thế kỷ chế tác, nơi sự chính xác tuyệt đối gặp gỡ nghệ thuật thủ công vô song. Khám phá hành trình kiến tạo những kiệt tác đo lường thời gian.
+            </p>
+            <div class="mt-8">
+                <span class="block w-px h-24 bg-gradient-to-b from-tertiary to-transparent mx-auto"></span>
+            </div>
+        </div>
+    </section>
+    <!-- Section 2: Timeline - A Century of Excellence -->
+    <section class="py-32 px-8 md:px-16 max-w-[1440px] mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="font-display text-4xl text-on-surface font-light mb-4">Một Thế Kỷ Xuất Chúng</h2>
+            <p class="font-label text-[12px] tracking-[0.15em] text-tertiary uppercase">MỘT THẾ KỶ XUẤT CHÚNG</p>
+        </div>
+        <div class="relative">
+            <!-- Vertical Line -->
+            <div class="absolute left-1/2 transform -translate-x-1/2 w-px h-full bg-outline-variant/30 hidden md:block"></div>
+            <div class="flex flex-col gap-32">
+                <!-- Milestone 1924 -->
+                <div class="flex flex-col md:flex-row items-center justify-between group">
+                    <div class="md:w-5/12 text-right md:pr-16 order-2 md:order-1 mt-8 md:mt-0">
+                        <span class="font-display text-6xl text-yellow-600 font-medium block mb-2 transition-colors duration-500 hover:text-yellow-500">1924</span>
+                        <h3 class="font-headline text-2xl text-on-surface mb-4">Xưởng Chế Tác Đầu Tiên</h3>
+                        <p class="font-body text-on-surface-variant leading-relaxed">
+                            Được thành lập tại Vallée de Joux, xưởng nhỏ của chúng tôi bắt đầu với một tầm nhìn duy nhất: vượt qua ranh giới của cơ học chính xác. Những bản phác thảo đầu tiên về bộ thoát Tourbillon huyền thoại đã được ra đời tại đây.
+                        </p>
+                    </div>
+                    <div class="hidden md:flex w-2/12 justify-center relative order-2 z-10">
+                        <div class="w-4 h-4 rounded-full bg-background border-2 border-tertiary shadow-[0_0_15px_rgba(212,175,55,0.3)]"></div>
+                    </div>
+                    <div class="md:w-5/12 w-full md:pl-16 order-1 md:order-3">
+                        <div class="aspect-[4/3] overflow-hidden rounded-sm relative border border-tertiary/20">
+                            <img alt="Vintage workshop 1924" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:scale-105 transition-all duration-700 sepia-[.3]" data-alt="A moody, vintage-styled photograph of an old watchmaker's workshop from the 1920s. The room is dimly lit, illuminated by warm, directional light filtering through a dusty window, highlighting antique tools and scattered blueprints on a wooden workbench. The color palette relies on deep sepia tones, matte blacks, and aged gold accents to match a luxury dark-mode aesthetic. The mood is intimate, historic, and highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXs3X0UPO8pq_D0vX9dYCWSJOYuKjsv3ZSwICIfk3PlI56dwinofpTsQcGbMbhZZNlx-Jz7p3EJZjDkYNmxnc-oJiiSVW4mdCrT5AbwEg1e2aiPXHG2UlpkG7Rlll3w5aTFs3qNIMLpYuKg8SGashjp_6NxcnvFqERTW4CT-pwZzGhA0x6GILN9UB2QVJqONBxsGgtz1lfaXvyLxyAl0LLBi2G4XxiFBQO_yASgsOo_xUJkQSFC1T1UHJTaQ2TXse3tB_G7pahFss"/>
+                        </div>
+                    </div>
+                </div>
+                <!-- Milestone 1950 -->
+                <div class="flex flex-col md:flex-row items-center justify-between group">
+                    <div class="md:w-5/12 w-full md:pr-16 order-1">
+                        <div class="aspect-[4/3] overflow-hidden rounded-sm relative border border-tertiary/20">
+                            <img alt="Watch movement 1950" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:scale-105 transition-all duration-700 sepia-[.3]" data-alt="A dramatic close-up of a mid-century mechanical watch movement being assembled. The intricate gold and brass gears are in sharp focus against a pure matte black background. The lighting is cinematic, mimicking a high-end museum display, emphasizing the pristine metallic textures and precision engineering. The overall aesthetic is dark, luxurious, and highly sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAij9rcDHfDbCBkPBFoeAlwCgRdbIYU9sbteqNW_7ZCGODFR1DA8X6ZR7kBEc_Az63VXmKyc_SX81uwzPkuHo6-T-5ZUPKgNUkG7Ocf3HI49qlG1xnONUISAlRgWOYrYumoCzoFpSPao-Tl4LCTLsZbh12t3fM2SEfnSnX_mmIdaXDdb-0arBdFhPnidfwXtVb0ICj6uK4cYvtYzdx6vAb6nEzwk5moZo9w_4992v0u0BXX7oUFLtUFNocjW69mfJ3afarg0wKfMcg"/>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex w-2/12 justify-center relative order-2 z-10">
+                        <div class="w-4 h-4 rounded-full bg-background border-2 border-tertiary shadow-[0_0_15px_rgba(212,175,55,0.3)]"></div>
+                    </div>
+                    <div class="md:w-5/12 text-left md:pl-16 order-3 mt-8 md:mt-0">
+                        <span class="font-display text-6xl text-yellow-600 font-medium block mb-2 transition-colors duration-500 hover:text-yellow-500">1950</span>
+                        <h3 class="font-headline text-2xl text-on-surface mb-4">Kỷ Nguyên Vàng Của Chronograph</h3>
+                        <p class="font-body text-on-surface-variant leading-relaxed">
+                            Đánh dấu sự ra đời của bộ máy Chronograph mỏng nhất thế giới thời bấy giờ. Một kiệt tác kết hợp giữa sự thanh lịch vô song và hiệu năng thể thao đỉnh cao, thiết lập tiêu chuẩn mới cho toàn ngành công nghiệp.
+                        </p>
+                    </div>
+                </div>
+                <!-- Milestone Present -->
+                <div class="flex flex-col md:flex-row items-center justify-between group">
+                    <div class="md:w-5/12 text-right md:pr-16 order-2 md:order-1 mt-8 md:mt-0">
+                        <span class="font-display text-6xl text-yellow-600 font-medium block mb-2 transition-colors duration-500 hover:text-yellow-500">Present</span>
+                        <h3 class="font-headline text-2xl text-on-surface mb-4">Kiến Tạo Tương Lai</h3>
+                        <p class="font-body text-on-surface-variant leading-relaxed">
+                            Hôm nay, chúng tôi tiếp tục di sản bằng việc ứng dụng vật liệu tiên tiến như Carbon siêu nhẹ và Sapphire nguyên khối, trong khi vẫn tôn vinh những kỹ thuật hoàn thiện thủ công truyền thống đã làm nên tên tuổi thương hiệu.
+                        </p>
+                    </div>
+                    <div class="hidden md:flex w-2/12 justify-center relative order-2 z-10">
+                        <div class="w-4 h-4 rounded-full bg-background border-2 border-tertiary shadow-[0_0_15px_rgba(212,175,55,0.3)]"></div>
+                    </div>
+                    <div class="md:w-5/12 w-full md:pl-16 order-1 md:order-3">
+                        <div class="aspect-[4/3] overflow-hidden rounded-sm relative border border-tertiary/20 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)]">
+                            <img alt="Modern luxury watch" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="A sleek, hyper-modern luxury watch floating against a midnight blue and matte black gradient background. The watch features a transparent sapphire dial revealing a complex, futuristic movement with subtle gold accents. The lighting is studio-quality, casting soft ambient shadows that give the timepiece a 3D, museum-like presence. The aesthetic is sharp, minimalist, and ultra-premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANLugfnaFfuMwc3AczFDa_Z6CKb73uIBK-0RPiI8tofd7jBb2Eng8byD7bOEXK1UFF_1ToIYL17C9DnJ51gvI_rSZCt_vCVIC4XcpKjkUjptCOy39yHeaXpvj9eAvoFDj5nt1vP7hleDVGqasr4Pr6MZ0veR9vxjcJ_oQit4gFhu2RLmx6geEiKKZF9djocZPFcfb8RGC0VuzE8SyBW4C1WeIBH3eod_NSfC5urDAQcRMQHbXAYBCr9pCb9FLeYSqoNgmwq7ks1JA"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 3: Master Watchmakers - Bento Grid Style -->
+    <section class="py-32 bg-surface-container-lowest">
+        <div class="max-w-[1440px] mx-auto px-8 md:px-16">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div class="max-w-xl">
+                    <h2 class="font-display text-4xl text-on-surface font-light mb-4">Bậc Thầy Chế Tác</h2>
+                    <p class="font-label text-[12px] tracking-[0.15em] text-tertiary uppercase mb-6">NHỮNG BẬC THẦY CHẾ TÁC</p>
+                    <p class="font-body text-on-surface-variant">Những đôi bàn tay vàng đứng sau mỗi kiệt tác. Mỗi nghệ nhân là một kho tàng kiến thức, truyền lại kỹ năng qua nhiều thế hệ để duy trì sự hoàn hảo.</p>
+                </div>
+            </div>
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Profile 1 (Large) -->
+                <div class="md:col-span-2 relative group overflow-hidden rounded-sm border border-outline-variant/20 bg-surface-container-low aspect-[16/9] md:aspect-auto md:h-[500px]">
+                    <img alt="Master watchmaker" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity duration-500 grayscale" data-alt="A portrait of an elderly, highly skilled watchmaker working diligently at his bench, viewed through a macro lens. The scene is enveloped in deep, cinematic shadows with a singular, sharp light illuminating his concentrated face and the intricate watch parts in his hands. The color scheme is predominantly matte black and silver, conveying a sense of profound expertise and timeless luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUScCvGNTDzX3-M13DoL2TUI0irSJXod0UL0ko73fDJmngEXRufNrc3HDQI7fdJjE19k0wZE3SvEpHo0SzKrD_a2W2Z71PQ3jRCvLqtGEZ6FvYXoTIh70KUC2qYeGEg0uWDx-Pq1b0RnoCCJ4eYbiVKIXckgcbCZD1orGkkYuH7Xdpw3RnyAVzBgzubX1ro9kl_m7TkSXcYEIkz7zt5E7YB7xfYQCQSjwewrjZ1QIicUqkFMYn-opTZCRLw4jA3ZqDdS289qxH1IA"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span class="font-label text-[10px] text-tertiary tracking-widest uppercase mb-2 block">Trưởng Ban Chế Tác Cấp Cao</span>
+                        <h3 class="font-headline text-3xl text-on-surface mb-2">Jean-Claude Biver</h3>
+                        <p class="font-body text-on-surface-variant max-w-md hidden md:block">Với hơn 40 năm kinh nghiệm, ông là người thổi hồn vào những cỗ máy siêu phức tạp (Grand Complication).</p>
+                    </div>
+                </div>
+                <!-- Profile 2 -->
+                <div class="relative group overflow-hidden rounded-sm border border-outline-variant/20 bg-surface-container-low h-[400px] md:h-[500px]">
+                    <img alt="Craftsmanship details" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity duration-500 grayscale" data-alt="A minimalist, high-contrast black and white photograph of hands delicately using tweezers to place a tiny ruby jewel into a watch mechanism. The background is pure matte black, ensuring total focus on the precision action. Subtle glints of metallic silver and dark grey emphasize the microscopic scale and intense craftsmanship required. The aesthetic is clinical yet deeply artisanal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJuyoR7lZFEsXuq5bFMptBPHM7azF-bX1SMiPDluplUgeOmDHunjJSBQXBweUEx8Qkl0Nhqp2LZuZVOxd07P-ajA5UtBPd8a7rtMcDkq-GM_H9AfsgxsMA7_QcXHFYm99XrtV-7AiNtB5iWyMflHjVzJj_3gbABC_oU7ZLwRjuMNpZRw-qC4-pNsc84CrUgsV8fSoJR9ueiK4x5wwntUYKcf7qMqZe-j1Ke5OA6zwPJ0-PPKYs6BNxgq3vKMHeUauC6M8GnCsmOsU"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span class="font-label text-[10px] text-tertiary tracking-widest uppercase mb-2 block">Nghệ Nhân Khắc Chạm</span>
+                        <h3 class="font-headline text-2xl text-on-surface">Marie Dubois</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-[#0F1115] dark:bg-[#0F1115] w-full py-32 px-16 mt-32 border-t border-yellow-900/20 flex flex-col items-center gap-12">
+    <div class="flex gap-8 font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600">
+        <a class="hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">CHỨNG NHẬN CHÍNH HÃNG</a>
+        <a class="hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">GIAO HÀNG &amp; TRẢ HÀNG</a>
+        <a class="hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">CHÍNH SÁCH BẢO MẬT</a>
+        <a class="hover:text-yellow-500 transition-colors hover:tracking-[0.3em] transition-all duration-500" href="#">DỊCH VỤ HỖ TRỢ</a>
+    </div>
+    <p class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600">
+        © 2024 LIÊN MINH ĐỒNG HỒ CAO CẤP HOROLOGÉ. BẢO LƯU MỌI QUYỀN.
+    </p>
+</footer>
+<div th:replace="~{fragments/ConciergeWidget :: conciergeWidget}"></div>
+</body></html>

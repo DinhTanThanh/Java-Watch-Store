@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Hàng Thành Công | HOROLOGE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .font-serif { font-family: 'Cinzel', serif; }
+    </style>
+</head>
+<body class="bg-[#121414] text-[#e2e2e2] min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-md w-full bg-[#0F1115] border border-yellow-500/20 p-12 rounded-lg text-center shadow-2xl">
+        <div class="w-24 h-24 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-yellow-500/30">
+            <span class="material-symbols-outlined text-yellow-500 text-5xl">check_circle</span>
+        </div>
+        
+        <h1 class="font-serif text-3xl text-white mb-4 tracking-widest uppercase">Đặt Hàng Thành Công</h1>
+        <p class="text-gray-400 mb-10 leading-relaxed">
+            Cảm ơn bạn đã tin tưởng chọn HOROLOGE. Đơn hàng của bạn đang được xử lý và sẽ sớm được giao tới địa chỉ của bạn.
+        </p>
+        
+        <div class="space-y-4">
+            <a href="/bosuatap" class="block w-full bg-yellow-500 text-black font-bold py-4 rounded tracking-widest hover:bg-yellow-400 transition-colors uppercase text-sm">
+                Tiếp tục mua sắm
+            </a>
+            <a href="/" class="block w-full border border-gray-700 text-gray-400 py-4 rounded tracking-widest hover:text-white hover:border-gray-500 transition-colors uppercase text-sm">
+                Quay về trang chủ
+            </a>
+        </div>
+    </div>
+    
+    <div class="mt-8 text-gray-600 text-xs tracking-widest uppercase">
+        &copy; 2026 HOROLOGE Luxury Timepieces
+    </div>
+    <div th:replace="~{fragments/ConciergeWidget :: conciergeWidget}"></div>
+</body>
+</html>
+

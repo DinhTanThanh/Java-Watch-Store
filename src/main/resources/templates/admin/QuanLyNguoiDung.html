@@ -1,0 +1,470 @@
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Horologe - User Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#333535",
+                        "surface-variant": "#333535",
+                        "background": "#121414",
+                        "surface-container": "#1e2020",
+                        "on-background": "#e2e2e2",
+                        "on-surface-variant": "#c6c6cb",
+                        "surface": "#121414",
+                        "surface-container-high": "#282a2b",
+                        "outline-variant": "#45474b",
+                        "on-surface": "#e2e2e2",
+                        "primary-container": "#0f1115",
+                        "tertiary": "#e9c349",
+                        "error": "#ffb4ab"
+                    },
+                    "fontFamily": {
+                        "serif": ["Lora", "serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Lora", "serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Lora", "serif"],
+                        "display-xl": ["Lora", "serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #45474b; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased selection:bg-tertiary selection:text-black">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0F1115]/90 backdrop-blur-md border-b border-yellow-900/20 shadow-none">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-8">
+            <div class="text-2xl font-serif tracking-[0.3em] text-yellow-500 flex-shrink-0 cursor-pointer">
+                HOROLOGE
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-12 font-serif tracking-widest uppercase text-xs">
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/home">Trang chủ</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/bosuatap">BỘ SƯU TẬP</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/bomay">BỘ MÁY</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/disan">DI SẢN</a>
+            <a class="text-gray-500 hover:text-white transition-colors duration-300" href="/cuahang">CỬA HÀNG</a>
+            <a sec:authorize="hasRole('ROLE_ADMIN')" class="text-tertiary font-bold underline" href="/bangdieukhien">ADMIN</a>
+        </div>
+        <div class="flex items-center gap-6 text-yellow-500">
+            <a href="/giohang" class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">shopping_bag</span></a>
+            <a sec:authorize="isAuthenticated()" href="/thongtincanhan" class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">person</span></a>
+            <a sec:authorize="isAuthenticated()" href="/dangxuat" class="hover:opacity-80 transition-opacity"><span class="material-symbols-outlined">logout</span></a>
+        </div>
+    </div>
+</nav>
+
+<!-- Sidebar -->
+<aside class="flex flex-col h-screen w-64 fixed left-0 top-0 bg-primary-container border-r border-outline-variant/30 shadow-sm shadow-black/50 z-40 pt-24 py-8">
+    <div class="px-6 mb-10 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-full border border-tertiary/30 bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-tertiary">admin_panel_settings</span>
+        </div>
+        <div>
+            <p class="font-bold text-[10px] tracking-widest text-tertiary uppercase">Administrator</p>
+            <p class="text-xs text-on-surface-variant">Hệ thống Horologe</p>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <ul class="flex-1 flex flex-col pt-4 divide-y divide-yellow-900/10">
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/bangdieukhien"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span> BẢNG ĐIỀU KHIỂN</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlydonhang"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">package_2</span> ĐƠN HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlykho"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span> KHO HÀNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all" href="/quanlydanhmuc"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span> DANH MỤC</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 bg-blue-900/10 text-yellow-500 border-l-2 border-yellow-500 pl-4 py-3 font-serif uppercase text-[10px] tracking-wider transition-all" href="/quanlynguoidung"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span> NGƯỜI DÙNG</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlydanhgia"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span> ĐÁNH GIÁ</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/admin/concierge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span> HỖ TRỢ CONCIERGE</a>
+            </li>
+            <li>
+                <a class="flex items-center gap-4 text-gray-500 pl-4 py-3 hover:bg-white/5 font-serif uppercase text-[10px] tracking-wider hover:text-yellow-400 transition-all bg-white/5 active:bg-white/10" href="/quanlybaocao"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">query_stats</span> BÁO CÁO & THỐNG KÊ</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="mt-auto border-t border-outline-variant/20 pt-4">
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="#">
+            <span class="material-symbols-outlined mr-3">help</span> Support
+        </a>
+        <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high hover:text-tertiary transition-all font-label text-[10px] tracking-widest uppercase" href="/dangxuat">
+            <span class="material-symbols-outlined mr-3">logout</span> Sign Out
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-8 min-h-screen flex flex-col gap-8 max-w-[1440px] relative pt-24">
+    <!-- Messages -->
+    <div th:if="${success}" class="auto-hide-message bg-green-500/10 border border-green-500/30 text-green-400 px-6 py-4 rounded mb-4 transition-opacity duration-500">
+        <span class="material-symbols-outlined align-middle mr-2 text-sm">check_circle</span>
+        <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="auto-hide-message bg-red-500/10 border border-red-500/30 text-red-400 px-6 py-4 rounded mb-4 transition-opacity duration-500">
+        <span class="material-symbols-outlined align-middle mr-2 text-sm">error</span>
+        <span th:text="${error}"></span>
+    </div>
+
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-outline-variant/30 pb-8">
+        <div class="flex flex-col gap-2">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Quản lý Người dùng</h2>
+            <p class="text-on-surface-variant">Giám sát tài khoản khách hàng, phân quyền và khóa truy cập.</p>
+        </div>
+        <!-- Search Form -->
+        <form method="get" action="/quanlynguoidung" class="flex gap-2 w-full md:w-96 m-0">
+            <div class="relative w-full">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên, email..." 
+                       class="w-full pl-10 pr-4 py-2 rounded bg-surface-container border border-outline-variant/30 focus:border-tertiary focus:ring-1 focus:ring-tertiary text-sm text-on-surface placeholder:text-on-surface-variant/50 transition-all"/>
+            </div>
+            <button type="submit" class="px-4 py-2 bg-tertiary text-black hover:bg-yellow-400 font-bold text-xs tracking-wider uppercase rounded transition-colors duration-300 flex items-center justify-center">
+                Tìm
+            </button>
+            <a href="/quanlynguoidung" th:if="${keyword != null && keyword != ''}" class="px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/30 rounded text-on-surface-variant flex items-center justify-center transition-colors duration-300" title="Xóa bộ lọc">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </a>
+        </form>
+    </header>
+
+
+    <!-- User List -->
+    <section class="flex flex-col gap-2 w-full mt-4">
+        <!-- Table Header -->
+        <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-outline-variant/30 text-on-surface-variant font-bold text-[10px] tracking-[0.2em] uppercase">
+            <div class="col-span-1">ID</div>
+            <div class="col-span-3">KHÁCH HÀNG</div>
+            <div class="col-span-3">EMAIL & SĐT</div>
+            <div class="col-span-2">QUYỀN</div>
+            <div class="col-span-1 text-center">TRẠNG THÁI</div>
+            <div class="col-span-2 text-right">THAO TÁC</div>
+        </div>
+        
+        <!-- List Items -->
+        <div class="flex flex-col gap-2">
+            <th:block th:each="customer : ${customers}">
+                <div class="grid grid-cols-12 gap-4 items-center px-6 py-4 bg-surface-container hover:bg-surface-container-high transition-all duration-300 rounded-lg group">
+                    <div class="col-span-1 text-on-surface-variant text-sm font-mono" th:text="${'#' + customer.customerId}">#1</div>
+                    <div class="col-span-3 font-semibold text-on-surface truncate flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-tertiary/20 text-tertiary flex items-center justify-center font-bold text-xs" th:text="${#strings.substring(customer.name, 0, 1)}">A</div>
+                        <span th:text="${customer.name}">Nguyễn Văn A</span>
+                    </div>
+                    <div class="col-span-3 flex flex-col justify-center">
+                        <p class="text-sm text-on-surface truncate" th:text="${customer.email}">email@example.com</p>
+                        <p class="text-xs text-on-surface-variant truncate" th:text="${customer.phone}">0123456789</p>
+                    </div>
+                    <div class="col-span-2 flex flex-wrap gap-1">
+                        <span th:each="role : ${customer.roles}" 
+                              class="px-2 py-0.5 text-[9px] uppercase tracking-wider font-bold rounded"
+                              th:classappend="${role.name == 'ROLE_ADMIN' ? 'bg-tertiary/20 text-tertiary' : 'bg-surface-container-highest text-on-surface-variant'}"
+                              th:text="${#strings.replace(role.name, 'ROLE_', '')}">USER</span>
+                    </div>
+                    <div class="col-span-1 flex justify-center">
+                        <span th:if="${!customer.locked}" class="material-symbols-outlined text-green-500 text-lg" title="Đang hoạt động">check_circle</span>
+                        <span th:if="${customer.locked}" class="material-symbols-outlined text-red-500 text-lg" title="Bị khóa">lock</span>
+                    </div>
+                    <div class="col-span-2 flex justify-end items-center gap-2">
+                        <!-- Lịch sử đơn hàng -->
+                        <button type="button" 
+                                th:data-id="${customer.customerId}"
+                                th:data-name="${customer.name}"
+                                onclick="openOrderHistoryModal(this)"
+                                class="px-3 py-2 rounded bg-tertiary/10 text-tertiary hover:bg-tertiary hover:text-black transition-colors text-xs font-bold tracking-wider uppercase flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">history</span> Lịch sử
+                        </button>
+                        
+                        <form th:action="@{/admin/users/toggle-lock}" method="post" class="m-0 flex items-center">
+                            <input type="hidden" name="id" th:value="${customer.customerId}">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <button type="submit" 
+                                    th:if="${!customer.locked}"
+                                    class="px-3 py-2 rounded bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-xs font-bold tracking-wider uppercase flex items-center gap-1"
+                                    onclick="return confirm('Bạn có chắc chắn muốn khóa tài khoản này? Người dùng sẽ không thể đăng nhập nữa.');">
+                                <span class="material-symbols-outlined text-[14px]">lock</span> Khóa
+                            </button>
+                            <button type="submit" 
+                                    th:if="${customer.locked}"
+                                    class="px-3 py-2 rounded bg-green-500/10 text-green-400 hover:bg-green-500 hover:text-white transition-colors text-xs font-bold tracking-wider uppercase flex items-center gap-1"
+                                    onclick="return confirm('Mở khóa tài khoản này? Người dùng sẽ có thể đăng nhập trở lại.');">
+                                <span class="material-symbols-outlined text-[14px]">lock_open</span> Mở khóa
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+    </section>
+
+    <!-- Order History Modal -->
+    <div id="orderHistoryModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface-container border border-outline-variant/30 rounded-xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden transform transition-all duration-300">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center px-6 py-4 border-b border-outline-variant/30 bg-[#0F1115]">
+                <div class="flex flex-col gap-0.5">
+                    <span class="text-[9px] tracking-[0.2em] text-tertiary uppercase font-bold">Lịch sử giao dịch</span>
+                    <h3 id="modalTitle" class="text-base font-serif text-on-surface">Đơn hàng của khách</h3>
+                </div>
+                <button onclick="closeOrderHistoryModal()" class="w-8 h-8 rounded-full hover:bg-white/10 text-on-surface-variant hover:text-white flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-lg">close</span>
+                </button>
+            </div>
+            
+            <!-- Modal Content (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6" id="modalContent">
+                <!-- Loading State -->
+                <div id="modalLoading" class="flex flex-col items-center justify-center py-16 gap-3">
+                    <div class="w-10 h-10 border-2 border-tertiary border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-[10px] text-on-surface-variant uppercase tracking-[0.15em] font-semibold">Đang tải lịch sử đơn hàng...</span>
+                </div>
+                
+                <!-- Empty State -->
+                <div id="modalEmpty" class="hidden flex flex-col items-center justify-center py-16 gap-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl text-on-surface-variant/40">shopping_bag</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <p class="text-sm font-semibold text-on-surface">Chưa có giao dịch nào</p>
+                        <p class="text-xs text-on-surface-variant">Khách hàng này chưa thực hiện bất cứ đơn đặt hàng nào trong hệ thống.</p>
+                    </div>
+                </div>
+                
+                <!-- Orders List -->
+                <div id="ordersContainer" class="hidden space-y-6">
+                    <!-- Order cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    function openOrderHistoryModal(button) {
+        const customerId = button.getAttribute('data-id');
+        const customerName = button.getAttribute('data-name');
+        
+        // Cập nhật tiêu đề modal
+        document.getElementById('modalTitle').textContent = 'Lịch sử mua hàng - ' + customerName;
+        
+        // Hiển thị modal
+        const modal = document.getElementById('orderHistoryModal');
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden'); // Khóa cuộn trang chính
+        
+        // Reset trạng thái
+        const loading = document.getElementById('modalLoading');
+        const empty = document.getElementById('modalEmpty');
+        const container = document.getElementById('ordersContainer');
+        
+        loading.classList.remove('hidden');
+        empty.classList.add('hidden');
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        
+        // Fetch API
+        fetch('/admin/users/' + customerId + '/orders')
+            .then(response => {
+                if (!response.ok) throw new Error('Không thể kết nối dịch vụ hoặc tải dữ liệu đơn hàng');
+                return response.json();
+            })
+            .then(orders => {
+                loading.classList.add('hidden');
+                if (!orders || orders.length === 0) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                
+                orders.forEach(order => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-surface-container-high border border-outline-variant/20 rounded-lg p-5 space-y-4 shadow-sm';
+                    
+                    // Style badge cho trạng thái
+                    let badgeClass = 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20';
+                    if (order.status === 'Hoàn thành') {
+                        badgeClass = 'bg-green-500/10 text-green-400 border border-green-500/20';
+                    } else if (order.status === 'Đang giao') {
+                        badgeClass = 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
+                    } else if (order.status === 'Đã hủy') {
+                        badgeClass = 'bg-red-500/10 text-red-400 border border-red-500/20';
+                    } else if (order.status === 'Đã xác nhận') {
+                        badgeClass = 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
+                    }
+                    
+                    // Phần Header của Order Card
+                    let headerHtml = `
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-outline-variant/30 pb-3 gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-mono text-tertiary font-bold tracking-wider">ĐƠN HÀNG #${order.orderId}</span>
+                                <span class="px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded ${badgeClass}">${order.status}</span>
+                            </div>
+                            <span class="text-[11px] text-on-surface-variant flex items-center gap-1 font-mono">
+                                <span class="material-symbols-outlined text-[13px] text-tertiary">calendar_today</span> ${order.orderDate}
+                            </span>
+                        </div>
+                    `;
+                    
+                    // Phần Địa chỉ & SĐT giao hàng
+                    let shippingHtml = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-background/40 p-3 rounded border border-outline-variant/15">
+                            <div class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-tertiary text-sm mt-0.5">location_on</span>
+                                <div>
+                                    <p class="text-on-surface-variant font-bold uppercase text-[9px] tracking-wider">Địa chỉ giao hàng</p>
+                                    <p class="text-on-surface mt-0.5 leading-relaxed">${order.address}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-tertiary text-sm mt-0.5">phone</span>
+                                <div>
+                                    <p class="text-on-surface-variant font-bold uppercase text-[9px] tracking-wider">Số điện thoại nhận hàng</p>
+                                    <p class="text-on-surface mt-0.5 font-mono">${order.phone}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Phần danh sách sản phẩm
+                    let itemsHtml = `
+                        <div class="space-y-2">
+                            <p class="text-[9px] text-on-surface-variant font-bold uppercase tracking-wider">Chi tiết sản phẩm</p>
+                            <div class="border border-outline-variant/15 rounded overflow-hidden">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead>
+                                        <tr class="bg-background/80 border-b border-outline-variant/20 text-on-surface-variant font-bold text-[9px] tracking-wider uppercase">
+                                            <th class="p-3">Sản phẩm</th>
+                                            <th class="p-3 text-center w-20">Số lượng</th>
+                                            <th class="p-3 text-right w-32">Đơn giá</th>
+                                            <th class="p-3 text-right w-36">Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-outline-variant/10">
+                    `;
+                    
+                    order.items.forEach(item => {
+                        const priceFormatted = item.originalPrice.toLocaleString('vi-VN') + ' ₫';
+                        const subtotalFormatted = (item.originalPrice * item.quantity).toLocaleString('vi-VN') + ' ₫';
+                        itemsHtml += `
+                            <tr class="hover:bg-white/5 transition-colors duration-150">
+                                <td class="p-3 text-on-surface font-medium">${item.productName}</td>
+                                <td class="p-3 text-center text-on-surface-variant font-semibold font-mono">${item.quantity}</td>
+                                <td class="p-3 text-right text-on-surface-variant font-mono">${priceFormatted}</td>
+                                <td class="p-3 text-right text-tertiary font-bold font-mono">${subtotalFormatted}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    const originalTotalFormatted = order.originalTotal.toLocaleString('vi-VN') + ' ₫';
+                    const discountFormatted = '-' + order.discountAmount.toLocaleString('vi-VN') + ' ₫';
+                    const finalTotalFormatted = order.totalAmount.toLocaleString('vi-VN') + ' ₫';
+
+                    itemsHtml += `
+                                    </tbody>
+                                    <tfoot>
+                    `;
+
+                    if (order.discountAmount > 0) {
+                        itemsHtml += `
+                                        <tr class="bg-[#0F1115]/40 font-bold border-t border-outline-variant/25">
+                                            <td colspan="3" class="p-3 text-right text-on-surface-variant uppercase tracking-wider text-[9px]">Tổng tạm tính:</td>
+                                            <td class="p-3 text-right text-on-surface-variant text-[13px] font-mono">${originalTotalFormatted}</td>
+                                        </tr>
+                                        <tr class="bg-[#0F1115]/60 font-bold border-t border-outline-variant/10">
+                                            <td colspan="3" class="p-3 text-right text-green-400 uppercase tracking-wider text-[9px]">Mã giảm giá:</td>
+                                            <td class="p-3 text-right text-green-400 text-[13px] font-mono">${discountFormatted}</td>
+                                        </tr>
+                        `;
+                    }
+
+                    itemsHtml += `
+                                        <tr class="bg-[#0F1115]/80 font-bold border-t border-outline-variant/25">
+                                            <td colspan="3" class="p-3 text-right text-on-surface-variant uppercase tracking-wider text-[9px]">Tổng giá trị đơn hàng:</td>
+                                            <td class="p-3 text-right text-tertiary text-[13px] font-extrabold font-mono">${finalTotalFormatted}</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                    
+                    card.innerHTML = headerHtml + shippingHtml + itemsHtml;
+                    container.appendChild(card);
+                });
+                
+                container.classList.remove('hidden');
+            })
+            .catch(err => {
+                loading.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 gap-3 text-center">
+                        <span class="material-symbols-outlined text-4xl text-red-500">error</span>
+                        <div class="flex flex-col gap-1">
+                            <p class="text-sm font-semibold text-red-400">Đã xảy ra lỗi</p>
+                            <p class="text-xs text-on-surface-variant">${err.message || 'Lỗi khi tải lịch sử đơn hàng.'}</p>
+                        </div>
+                    </div>
+                `;
+                container.classList.remove('hidden');
+            });
+    }
+
+    function closeOrderHistoryModal() {
+        const modal = document.getElementById('orderHistoryModal');
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden'); // Mở khóa cuộn trang chính
+    }
+
+    // Đóng modal khi click ra ngoài vùng nội dung modal
+    document.getElementById('orderHistoryModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeOrderHistoryModal();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const messages = document.querySelectorAll('.auto-hide-message');
+        messages.forEach(msg => {
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            }, 3000);
+        });
+    });
+</script>
+</body>
+</html>
+

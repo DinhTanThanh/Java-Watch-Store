@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Đăng nhập | HOROLOGE LUXURY GUILD</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#41495f",
+                      "on-primary-fixed-variant": "#45474b",
+                      "on-primary": "#2f3035",
+                      "surface-container": "#0F1115",
+                      "outline": "#909095",
+                      "on-surface-variant": "#c6c6cb",
+                      "surface-tint": "#c6c6cc",
+                      "primary-fixed": "#e2e2e8",
+                      "primary-container": "#0f1115",
+                      "surface-bright": "#38393a",
+                      "outline-variant": "#45474b",
+                      "background": "#0F1115",
+                      "on-tertiary-fixed": "#241a00",
+                      "inverse-on-surface": "#2f3131",
+                      "error": "#ffb4ab",
+                      "secondary-fixed": "#dae2fe",
+                      "primary": "#c6c6cc",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#333535",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "tertiary": "#D4AF37",
+                      "on-tertiary": "#1a1c20",
+                      "on-surface": "#e2e2e2",
+                      "surface-dim": "#0F1115",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "on-secondary-container": "#b0b8d2",
+                      "on-secondary": "#283045",
+                      "on-secondary-fixed": "#131b2f",
+                      "inverse-surface": "#e2e2e2",
+                      "tertiary-fixed-dim": "#D4AF37",
+                      "on-primary-container": "#7b7c82",
+                      "on-background": "#e2e2e2",
+                      "primary-fixed-dim": "#c6c6cc",
+                      "surface-container-lowest": "#0c0f0f",
+                      "surface": "#0F1115",
+                      "secondary-fixed-dim": "#bec6e1",
+                      "tertiary-fixed": "#ffe088",
+                      "tertiary-container": "#171000",
+                      "surface-variant": "#333535",
+                      "secondary": "#bec6e1",
+                      "surface-container-high": "#282a2b",
+                      "error-container": "#93000a",
+                      "on-tertiary-container": "#987900",
+                      "on-primary-fixed": "#1a1c20",
+                      "surface-container-low": "#1a1c1c",
+                      "on-error": "#690005",
+                      "inverse-primary": "#5d5e63"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Playfair Display"],
+                      "display": ["Playfair Display"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0F1115;
+            color: #e2e2e2;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                              radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .glass-card {
+            background: rgba(15, 17, 21, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8),
+                        0 0 50px -10px rgba(212, 175, 55, 0.03);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9),
+                        0 0 50px -10px rgba(212, 175, 55, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Premium custom inputs */
+        .premium-input {
+            background-color: transparent !important;
+            border: none !important;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            border-radius: 0 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        /* Completely suppress any bright/white outline, ring, or shadow on focus */
+        .premium-input:focus,
+        input:focus,
+        #remember-me:focus {
+            outline: none !important;
+            box-shadow: none !important;
+            border-color: #D4AF37 !important;
+            border-bottom: 2px solid #D4AF37 !important;
+            --tw-ring-color: transparent !important;
+            --tw-ring-offset-color: transparent !important;
+            --tw-ring-shadow: none !important;
+            --tw-ring-offset-shadow: none !important;
+        }
+
+        /* Make placeholder text turn gold/yellow on focus */
+        .premium-input:focus::placeholder {
+            color: #D4AF37 !important;
+            opacity: 0.5;
+            transition: color 0.3s ease;
+        }
+
+        /* Fix Chrome/Edge/Safari autofill background issue without white flash */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #121417 inset !important;
+            -webkit-text-fill-color: #e2e2e2 !important;
+            transition: background-color 5000s ease-in-out 0s;
+            border-bottom: 2px solid #D4AF37 !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0F1115]/80 backdrop-blur-md border-b border-yellow-900/10 shadow-2xl">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <a href="/home" class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 hover:opacity-85 transition-opacity">HOROLOGE</a>
+        <a href="/home" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-tertiary transition-all duration-300 group">
+            <span class="material-symbols-outlined text-sm transition-transform duration-300 group-hover:-translate-x-1">arrow_back</span>
+            Quay lại trang chủ
+        </a>
+    </div>
+</header>
+<main class="min-h-screen pt-32 pb-20 px-6 flex items-center justify-center relative overflow-hidden">
+    <!-- Background Decorative Element -->
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+        <img alt="Luxury Watch Background" class="object-cover w-full h-full grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChjjtgw4Z0OgFG6Gz5UqD7RCUc3pcM_hyjsyoTgCuFV1SiuxsPv7z7Xhbi2Ncn1ei8v5n7JLwc1-eGG7mFYDyyuKZqknWayJLQtio-yzSryytkFjjCIapISTyfeQ9tLIdYxkvvyl7FgXm41uutVVnIEszhh8JByofRq6GFjFB4MdJVS2mOkl2Snc2k-FQE8LY6srQREqe5zX4nMN5v3lUc-MFJHkeV-ktGPNo47MBasSofKR6_N4dhIzdWHx95DQ3ZXYdXTc_smr8"/>
+    </div>
+    
+    <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+        <!-- Left Side: Visual/Branding -->
+        <div class="hidden lg:block lg:col-span-5">
+            <h1 class="text-6xl font-serif leading-tight mb-8">Nơi Thời Gian <br/> Trở Thành <br/> <span class="text-tertiary">Di Sản.</span></h1>
+            <p class="text-on-surface-variant text-lg max-w-sm leading-relaxed mb-12 font-light">
+                Gia nhập cộng đồng Horologé để khám phá những bộ sưu tập đồng hồ tinh xảo và nhận những đặc quyền dành riêng cho giới mộ điệu.
+            </p>
+            <div class="flex items-center gap-4 text-tertiary uppercase tracking-widest text-xs font-semibold">
+                <span class="w-12 h-px bg-tertiary"></span>
+                CHẾ TÁC THỦ CÔNG TẠI THỤY SĨ
+            </div>
+        </div>
+        
+        <!-- Right Side: Login Form -->
+        <div class="lg:col-span-7 glass-card p-8 md:p-12 rounded-lg relative overflow-hidden">
+            <!-- Sleek Decorative Light Corner -->
+            <div class="absolute -top-16 -right-16 w-32 h-32 bg-yellow-600/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="mb-10 text-center md:text-left relative z-10">
+                <h2 class="text-3xl font-serif mb-2 text-white">Đăng Nhập</h2>
+                <p class="text-yellow-600/70 text-xs font-semibold uppercase tracking-[0.2em]">TRUY CẬP BỘ SƯU TẬP ĐỘC QUYỀN CỦA BẠN</p>
+                
+                <!-- Error Messages -->
+                <div th:if="${error != null or param.error != null}" class="login-alert mt-6 bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded text-xs tracking-wide flex items-center gap-2 justify-center transition-all duration-500 overflow-hidden">
+                    <span class="material-symbols-outlined text-sm flex-shrink-0">error</span>
+                    <span class="break-words min-w-0 flex-1 text-center sm:text-left" th:text="${error != null ? error : (#strings.isEmpty(param.error[0]) or param.error[0] == 'true' ? 'Email hoặc mật khẩu không hợp lệ.' : param.error[0])}">Email hoặc mật khẩu không hợp lệ.</span>
+                </div>
+                <div th:if="${param.logout}" class="login-alert mt-6 bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-3 rounded text-xs tracking-wide flex items-center gap-2 justify-center transition-all duration-500 overflow-hidden">
+                    <span class="material-symbols-outlined text-sm flex-shrink-0">check_circle</span>
+                    <span class="break-words min-w-0 flex-1 text-center sm:text-left">Bạn đã đăng xuất thành công.</span>
+                </div>
+                <div th:if="${success}" class="login-alert mt-6 bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-3 rounded text-xs tracking-wide flex items-center gap-2 justify-center transition-all duration-500 overflow-hidden">
+                    <span class="material-symbols-outlined text-sm flex-shrink-0">check_circle</span>
+                    <span class="break-words min-w-0 flex-1 text-center sm:text-left" th:text="${success}"></span>
+                </div>
+                <div th:if="${param.loginRequired}" class="login-alert mt-6 bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 px-4 py-3 rounded text-xs tracking-wide flex items-center gap-2 justify-center uppercase font-semibold transition-all duration-500">
+                    <span class="material-symbols-outlined text-sm flex-shrink-0">info</span>
+                    <span class="break-words min-w-0 flex-1 text-center sm:text-left">Vui lòng đăng nhập để truy cập tính năng này.</span>
+                </div>
+            </div>
+            
+            <form class="space-y-6 relative z-10" th:action="@{/dangnhap}" method="POST">
+                <!-- Email Input -->
+                <div class="relative group">
+                    <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors" for="username">Địa chỉ Email</label>
+                    <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 px-0 placeholder:text-gray-400 transition-all premium-input font-body" id="username" name="username" placeholder="EMAIL@VIDU.COM" type="email" th:value="${username != null ? username : (session != null ? session.SPRING_SECURITY_LAST_USERNAME : '')}" required/>
+                </div>
+                
+                <!-- Password Input -->
+                <div class="relative group">
+                    <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors" for="password">Mật khẩu</label>
+                    <div class="relative">
+                        <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 pr-10 pl-0 placeholder:text-gray-400 transition-all premium-input font-body" id="password" name="password" placeholder="••••••••" type="password" th:value="${password != null ? password : ''}" required/>
+                        <button type="button" onclick="togglePasswordVisibility('password', 'password-toggle-icon')" class="absolute right-0 top-1/2 -translate-y-1/2 text-gray-300 hover:text-white focus:outline-none transition-colors duration-300">
+                            <span id="password-toggle-icon" class="material-symbols-outlined text-lg">visibility</span>
+                        </button>
+                    </div>
+                    <div class="text-right mt-2">
+                        <button type="button" id="btn-forgot-password" class="text-[10px] tracking-wider uppercase text-white font-bold hover:text-tertiary transition-colors focus:outline-none">Quên mật khẩu?</button>
+                    </div>
+                </div>
+                
+                <!-- Remember Me -->
+                <div class="flex items-center pt-2">
+                    <input id="remember-me" name="remember-me" type="checkbox" class="bg-transparent border-gray-500 text-yellow-600 rounded-sm focus:ring-yellow-600/20 focus:ring-offset-0 focus:ring-1 cursor-pointer"/>
+                    <label for="remember-me" class="ml-2 block text-[10px] tracking-[0.2em] uppercase text-white font-bold cursor-pointer select-none hover:text-gray-300 transition-colors">Ghi nhớ đăng nhập</label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold uppercase tracking-[0.25em] text-xs py-4 rounded-sm hover:from-yellow-500 hover:to-yellow-400 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-yellow-600/10" type="submit">
+                    ĐĂNG NHẬP
+                    <span class="material-symbols-outlined text-base font-bold">arrow_right_alt</span>
+                </button>
+                
+                <!-- Divider -->
+                <div class="flex items-center my-6">
+                    <div class="flex-grow border-t border-gray-700"></div>
+                    <span class="flex-shrink-0 mx-4 text-gray-500 text-[10px] uppercase tracking-widest font-bold">Hoặc</span>
+                    <div class="flex-grow border-t border-gray-700"></div>
+                </div>
+
+                <!-- Google Login Button -->
+                <a href="/oauth2/authorization/google" class="w-full bg-white text-gray-800 font-bold uppercase tracking-[0.15em] text-xs py-3.5 rounded-sm hover:bg-gray-100 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        <path fill="none" d="M1 1h22v22H1z"/>
+                    </svg>
+                    Đăng nhập bằng Google
+                </a>
+                
+                <!-- Back to Sign-up -->
+                <div class="text-center pt-4">
+                    <p class="text-[10px] text-white font-semibold uppercase tracking-widest">
+                        Chưa có tài khoản?
+                        <a class="text-tertiary font-extrabold ml-2 hover:tracking-[0.25em] transition-all duration-300" th:href="@{/dangky}">ĐĂNG KÝ</a>
+                    </p>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-32 px-16 mt-32 bg-[#0F1115] border-t border-yellow-900/20 flex flex-col items-center gap-12">
+    <div class="flex flex-wrap justify-center gap-12">
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">CHỨNG NHẬN CHÍNH HÃNG</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">VẬN CHUYỂN &amp; TRẢ HÀNG</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">CHÍNH SÁCH BẢO MẬT</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">DỊCH VỤ KHÁCH HÀNG</a>
+    </div>
+    <div class="flex gap-8">
+        <span class="material-symbols-outlined text-gray-600 hover:text-tertiary cursor-pointer transition-colors" data-icon="brand_awareness">brand_awareness</span>
+        <span class="material-symbols-outlined text-gray-600 hover:text-tertiary cursor-pointer transition-colors" data-icon="public">public</span>
+        <span class="material-symbols-outlined text-gray-600 hover:text-tertiary cursor-pointer transition-colors" data-icon="diamond">diamond</span>
+    </div>
+    <p class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600">© 2024 HOROLOGE LUXURY GUILD. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPasswordModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <!-- Overlay -->
+    <div id="modalOverlay" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    
+    <!-- Modal content -->
+    <div class="relative z-10 w-full max-w-md p-8 md:p-12 glass-card rounded-lg mx-4 transition-all duration-300 overflow-hidden">
+        <!-- Sleek Decorative Light Corner -->
+        <div class="absolute -top-16 -right-16 w-32 h-32 bg-yellow-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <!-- Close button -->
+        <button id="closeForgotPasswordModal" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors duration-300 z-20">
+            <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+        
+        <!-- Header -->
+        <div class="text-center mb-8 relative z-10">
+            <h2 class="font-serif text-2xl font-light tracking-tight text-white mb-2">Khôi phục mật khẩu</h2>
+            <p class="text-yellow-600/70 text-[9px] font-semibold uppercase tracking-[0.2em]">HỘI HOROLOGE LUXURY GUILD</p>
+        </div>
+
+        <!-- Alert messages container -->
+        <div id="forgotPasswordAlert" class="hidden mb-6 p-4 rounded text-xs border relative z-10"></div>
+
+        <!-- STEP 1: Enter Email -->
+        <div id="stepEmail" class="space-y-6 relative z-10">
+            <div class="relative group">
+                <label class="block text-[10px] font-semibold text-gray-500 uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors" for="forgotEmail">Địa chỉ Email đăng nhập</label>
+                <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 px-0 placeholder:text-gray-700 transition-all premium-input font-body" id="forgotEmail" placeholder="EMAIL@VIDU.COM" type="email" required/>
+            </div>
+            <button id="btnSendCode" class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold uppercase tracking-[0.25em] text-xs py-4 rounded-sm hover:from-yellow-500 hover:to-yellow-400 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-yellow-600/10">
+                GỬI MÃ XÁC THỰC
+                <span class="material-symbols-outlined text-base font-bold">arrow_right_alt</span>
+            </button>
+        </div>
+
+        <!-- STEP 2: Enter OTP -->
+        <div id="stepOtp" class="hidden space-y-6 relative z-10">
+            <p class="text-xs text-gray-400 leading-relaxed text-center" id="otpInstruct">Mã OTP đã được gửi đến email của bạn. Vui lòng nhập mã gồm 6 số để tiếp tục.</p>
+            <div class="relative group">
+                <label class="block text-[10px] font-semibold text-gray-500 uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors" for="forgotOtp">Mã xác thực (OTP)</label>
+                <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 px-0 placeholder:text-gray-700 transition-all premium-input font-body text-center tracking-[1em] text-lg" id="forgotOtp" placeholder="••••••" maxlength="6" type="text" required/>
+            </div>
+            <button id="btnVerifyCode" class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold uppercase tracking-[0.25em] text-xs py-4 rounded-sm hover:from-yellow-500 hover:to-yellow-400 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-yellow-600/10">
+                XÁC THỰC MÃ
+                <span class="material-symbols-outlined text-base font-bold">arrow_right_alt</span>
+            </button>
+            <div class="text-center pt-2">
+                <button id="btnBackToEmail" class="text-[10px] tracking-wider uppercase text-gray-500 hover:text-tertiary transition-colors">
+                    Thay đổi Email hoặc Gửi lại
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Reset Password -->
+        <div id="stepReset" class="hidden space-y-6 relative z-10">
+            <div class="relative group">
+                <label class="block text-[10px] font-semibold text-gray-500 uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors" for="forgotNewPassword">Mật khẩu mới</label>
+                <div class="relative">
+                    <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 pr-10 pl-0 placeholder:text-gray-700 transition-all premium-input font-body" id="forgotNewPassword" placeholder="••••••••" type="password" required/>
+                    <button type="button" onclick="togglePasswordVisibility('forgotNewPassword', 'forgot-new-password-toggle-icon')" class="absolute right-0 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white focus:outline-none transition-colors duration-300">
+                        <span id="forgot-new-password-toggle-icon" class="material-symbols-outlined text-lg">visibility</span>
+                    </button>
+                </div>
+            </div>
+            <div class="relative group">
+                <label class="block text-[10px] font-semibold text-gray-500 uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors" for="forgotConfirmPassword">Xác nhận mật khẩu mới</label>
+                <div class="relative">
+                    <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-on-surface py-3 pr-10 pl-0 placeholder:text-gray-700 transition-all premium-input font-body" id="forgotConfirmPassword" placeholder="••••••••" type="password" required/>
+                    <button type="button" onclick="togglePasswordVisibility('forgotConfirmPassword', 'forgot-confirm-password-toggle-icon')" class="absolute right-0 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white focus:outline-none transition-colors duration-300">
+                        <span id="forgot-confirm-password-toggle-icon" class="material-symbols-outlined text-lg">visibility</span>
+                    </button>
+                </div>
+            </div>
+            <button id="btnResetPassword" class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold uppercase tracking-[0.25em] text-xs py-4 rounded-sm hover:from-yellow-500 hover:to-yellow-400 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-yellow-600/10">
+                ĐỔI MẬT KHẨU MỚI
+                <span class="material-symbols-outlined text-base font-bold">arrow_right_alt</span>
+            </button>
+        </div>
+
+        <!-- STEP 4: Success Screen -->
+        <div id="stepSuccess" class="hidden text-center space-y-6 relative z-10">
+            <div class="flex justify-center text-green-500 mb-2">
+                <span class="material-symbols-outlined text-5xl">check_circle</span>
+            </div>
+            <p class="text-sm text-gray-300 font-light">Đặt lại mật khẩu thành công. Bạn có thể sử dụng mật khẩu mới này để đăng nhập ngay bây giờ.</p>
+            <button id="btnGoToLogin" class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold uppercase tracking-[0.25em] text-xs py-4 rounded-sm hover:from-yellow-500 hover:to-yellow-400 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-yellow-600/10">
+                ĐĂNG NHẬP NGAY
+                <span class="material-symbols-outlined text-base font-bold">arrow_right_alt</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('forgotPasswordModal');
+        const overlay = document.getElementById('modalOverlay');
+        const btnForgotPassword = document.getElementById('btn-forgot-password');
+        const btnClose = document.getElementById('closeForgotPasswordModal');
+        
+        const stepEmail = document.getElementById('stepEmail');
+        const stepOtp = document.getElementById('stepOtp');
+        const stepReset = document.getElementById('stepReset');
+        const stepSuccess = document.getElementById('stepSuccess');
+        
+        const alertBox = document.getElementById('forgotPasswordAlert');
+        
+        // Input fields
+        const inputEmail = document.getElementById('forgotEmail');
+        const inputOtp = document.getElementById('forgotOtp');
+        const inputNewPassword = document.getElementById('forgotNewPassword');
+        const inputConfirmPassword = document.getElementById('forgotConfirmPassword');
+        
+        // Action buttons
+        const btnSendCode = document.getElementById('btnSendCode');
+        const btnVerifyCode = document.getElementById('btnVerifyCode');
+        const btnBackToEmail = document.getElementById('btnBackToEmail');
+        const btnResetPassword = document.getElementById('btnResetPassword');
+        const btnGoToLogin = document.getElementById('btnGoToLogin');
+
+        // Automatically hide all login-related alerts after 3 seconds with a smooth fade-out
+        const loginAlerts = document.querySelectorAll('.login-alert');
+        loginAlerts.forEach(alert => {
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => {
+                    alert.remove();
+                }, 500); // 500ms transition time
+            }, 3000); // 3000ms delay
+        });
+
+        let savedEmail = '';
+        let savedOtp = '';
+
+        // Helper functions
+        function showAlert(message, isError = true) {
+            alertBox.innerText = message;
+            alertBox.className = `mb-6 p-4 rounded text-xs border relative z-10 ${
+                isError 
+                ? 'bg-red-500/10 border-red-500/30 text-red-400' 
+                : 'bg-green-500/10 border-green-500/30 text-green-400'
+            }`;
+            alertBox.classList.remove('hidden');
+        }
+
+        function hideAlert() {
+            alertBox.classList.add('hidden');
+        }
+
+        function showStep(stepToShow) {
+            hideAlert();
+            [stepEmail, stepOtp, stepReset, stepSuccess].forEach(s => s.classList.add('hidden'));
+            stepToShow.classList.remove('hidden');
+        }
+
+        function setSubmitting(button, isSubmitting = true) {
+            if (isSubmitting) {
+                button.disabled = true;
+                button.dataset.originalText = button.innerText;
+                button.innerText = 'ĐANG XỬ LÝ...';
+                button.classList.add('opacity-70');
+            } else {
+                button.disabled = false;
+                button.innerText = button.dataset.originalText || button.innerText;
+                button.classList.remove('opacity-70');
+            }
+        }
+
+        // Open Modal
+        btnForgotPassword.addEventListener('click', function() {
+            // Pre-fill email from login form if exists
+            const loginEmail = document.getElementById('username').value;
+            if (loginEmail) {
+                inputEmail.value = loginEmail;
+            }
+            showStep(stepEmail);
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        });
+
+        // Close Modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            // Clear inputs
+            inputEmail.value = '';
+            inputOtp.value = '';
+            inputNewPassword.value = '';
+            inputConfirmPassword.value = '';
+            savedEmail = '';
+            savedOtp = '';
+        }
+
+        btnClose.addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal);
+
+        // Step 1: Send OTP code
+        btnSendCode.addEventListener('click', async function() {
+            const email = inputEmail.value.trim();
+            if (!email) {
+                showAlert('Vui lòng nhập địa chỉ email.');
+                return;
+            }
+
+            setSubmitting(btnSendCode, true);
+            hideAlert();
+
+            try {
+                const formData = new FormData();
+                formData.append('email', email);
+
+                const response = await fetch('/api/auth/forgot-password/send-code', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    savedEmail = email;
+                    document.getElementById('otpInstruct').innerText = `Mã xác thực đã được gửi đến email ${email}. Vui lòng kiểm tra hộp thư của bạn.`;
+                    showStep(stepOtp);
+                } else {
+                    showAlert(data.message || 'Có lỗi xảy ra khi gửi mã xác thực.');
+                }
+            } catch (err) {
+                showAlert('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+                console.error(err);
+            } finally {
+                setSubmitting(btnSendCode, false);
+            }
+        });
+
+        // Step 2: Verify OTP code
+        btnVerifyCode.addEventListener('click', async function() {
+            const code = inputOtp.value.trim();
+            if (!code || code.length !== 6) {
+                showAlert('Mã xác thực (OTP) phải gồm 6 chữ số.');
+                return;
+            }
+
+            setSubmitting(btnVerifyCode, true);
+            hideAlert();
+
+            try {
+                const formData = new FormData();
+                formData.append('email', savedEmail);
+                formData.append('code', code);
+
+                const response = await fetch('/api/auth/forgot-password/verify-code', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    savedOtp = code;
+                    showStep(stepReset);
+                } else {
+                    showAlert(data.message || 'Mã xác thực không chính xác.');
+                }
+            } catch (err) {
+                showAlert('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+                console.error(err);
+            } finally {
+                setSubmitting(btnVerifyCode, false);
+            }
+        });
+
+        btnBackToEmail.addEventListener('click', function() {
+            showStep(stepEmail);
+        });
+
+        // Step 3: Reset password
+        btnResetPassword.addEventListener('click', async function() {
+            const newPassword = inputNewPassword.value;
+            const confirmPassword = inputConfirmPassword.value;
+
+            if (!newPassword || !confirmPassword) {
+                showAlert('Vui lòng điền đầy đủ cả hai trường mật khẩu.');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                showAlert('Mật khẩu mới phải có độ dài ít nhất 6 ký tự.');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showAlert('Mật khẩu xác nhận không trùng khớp.');
+                return;
+            }
+
+            setSubmitting(btnResetPassword, true);
+            hideAlert();
+
+            try {
+                const formData = new FormData();
+                formData.append('email', savedEmail);
+                formData.append('code', savedOtp);
+                formData.append('newPassword', newPassword);
+                formData.append('confirmPassword', confirmPassword);
+
+                const response = await fetch('/api/auth/forgot-password/reset', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showStep(stepSuccess);
+                } else {
+                    showAlert(data.message || 'Đặt lại mật khẩu thất bại.');
+                }
+            } catch (err) {
+                showAlert('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+                console.error(err);
+            } finally {
+                setSubmitting(btnResetPassword, false);
+            }
+        });
+
+        // Step 4: Go to login
+        btnGoToLogin.addEventListener('click', function() {
+            closeModal();
+            // Pre-fill username/email back to login form
+            document.getElementById('username').value = savedEmail;
+            document.getElementById('password').value = '';
+            document.getElementById('password').focus();
+        });
+    });
+
+    // Show/Hide password toggle function
+    function togglePasswordVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.textContent = "visibility_off";
+        } else {
+            input.type = "password";
+            icon.textContent = "visibility";
+        }
+    }
+    window.togglePasswordVisibility = togglePasswordVisibility;
+</script>
+</body>
+</html>

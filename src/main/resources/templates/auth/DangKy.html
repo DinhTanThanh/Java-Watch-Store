@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HOROLOGE - Đăng Ký Thành Viên</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#41495f",
+                        "on-primary-fixed-variant": "#45474b",
+                        "on-primary": "#2f3035",
+                        "surface-container": "#0F1115",
+                        "outline": "#909095",
+                        "on-surface-variant": "#c6c6cb",
+                        "surface-tint": "#c6c6cc",
+                        "primary-fixed": "#e2e2e8",
+                        "primary-container": "#0f1115",
+                        "surface-bright": "#38393a",
+                        "outline-variant": "#45474b",
+                        "background": "#0F1115",
+                        "on-tertiary-fixed": "#241a00",
+                        "inverse-on-surface": "#2f3131",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#dae2fe",
+                        "primary": "#c6c6cc",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#333535",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary": "#D4AF37",
+                        "on-tertiary": "#1a1c20",
+                        "on-surface": "#e2e2e2",
+                        "surface-dim": "#0F1115",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-secondary-container": "#b0b8d2",
+                        "on-secondary": "#283045",
+                        "on-secondary-fixed": "#131b2f",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary-fixed-dim": "#D4AF37",
+                        "on-primary-container": "#7b7c82",
+                        "on-background": "#e2e2e2",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface": "#0F1115",
+                        "secondary-fixed-dim": "#bec6e1",
+                        "tertiary-fixed": "#ffe088",
+                        "tertiary-container": "#171000",
+                        "surface-variant": "#333535",
+                        "secondary": "#bec6e1",
+                        "surface-container-high": "#282a2b",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#987900",
+                        "on-primary-fixed": "#1a1c20",
+                        "surface-container-low": "#1a1c1c",
+                        "on-error": "#690005",
+                        "inverse-primary": "#5d5e63"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Playfair Display"],
+                        "display": ["Playfair Display"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0F1115;
+            color: #e2e2e2;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                              radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .glass-card {
+            background: rgba(15, 17, 21, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8),
+                        0 0 50px -10px rgba(212, 175, 55, 0.03);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9),
+                        0 0 50px -10px rgba(212, 175, 55, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Premium custom inputs */
+        .premium-input {
+            background-color: transparent !important;
+            border: none !important;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            border-radius: 0 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        /* Completely suppress any bright/white outline, ring, or shadow on focus */
+        .premium-input:focus,
+        input:focus,
+        #terms:focus {
+            outline: none !important;
+            box-shadow: none !important;
+            border-color: #D4AF37 !important;
+            border-bottom: 2px solid #D4AF37 !important;
+            --tw-ring-color: transparent !important;
+            --tw-ring-offset-color: transparent !important;
+            --tw-ring-shadow: none !important;
+            --tw-ring-offset-shadow: none !important;
+        }
+
+        /* Make placeholder text turn gold/yellow on focus */
+        .premium-input:focus::placeholder {
+            color: #D4AF37 !important;
+            opacity: 0.5;
+            transition: color 0.3s ease;
+        }
+
+        /* Fix Chrome/Edge/Safari autofill background issue without white flash */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #121417 inset !important;
+            -webkit-text-fill-color: #e2e2e2 !important;
+            transition: background-color 5000s ease-in-out 0s;
+            border-bottom: 2px solid #D4AF37 !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0F1115]/80 backdrop-blur-md border-b border-yellow-900/10 shadow-2xl">
+    <div class="flex justify-between items-center h-20 px-16 w-full max-w-[1440px] mx-auto">
+        <a href="/home" class="text-2xl font-serif tracking-[0.3em] text-yellow-600 dark:text-yellow-500 hover:opacity-85 transition-opacity">HOROLOGE</a>
+        <a href="/home" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-tertiary transition-all duration-300 group">
+            <span class="material-symbols-outlined text-sm transition-transform duration-300 group-hover:-translate-x-1">arrow_back</span>
+            Quay lại trang chủ
+        </a>
+    </div>
+</header>
+<main class="min-h-screen pt-32 pb-20 px-6 flex items-center justify-center relative overflow-hidden">
+    <!-- Background Decorative Element -->
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+        <img alt="Luxury Watch Background" class="object-cover w-full h-full grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChjjtgw4Z0OgFG6Gz5UqD7RCUc3pcM_hyjsyoTgCuFV1SiuxsPv7z7Xhbi2Ncn1ei8v5n7JLwc1-eGG7mFYDyyuKZqknWayJLQtio-yzSryytkFjjCIapISTyfeQ9tLIdYxkvvyl7FgXm41uutVVnIEszhh8JByofRq6GFjFB4MdJVS2mOkl2Snc2k-FQE8LY6srQREqe5zX4nMN5v3lUc-MFJHkeV-ktGPNo47MBasSofKR6_N4dhIzdWHx95DQ3ZXYdXTc_smr8"/>
+    </div>
+    
+    <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+        <!-- Left Side: Visual/Branding -->
+        <div class="hidden lg:block lg:col-span-5">
+            <h1 class="text-6xl font-serif leading-tight mb-8">Nơi Thời Gian <br/> Trở Thành <br/> <span class="text-tertiary">Di Sản.</span></h1>
+            <p class="text-white font-semibold-variant text-lg max-w-sm leading-relaxed mb-12 font-light">
+                Gia nhập cộng đồng Horologé để khám phá những bộ sưu tập đồng hồ tinh xảo và nhận những đặc quyền dành riêng cho giới mộ điệu.
+            </p>
+            <div class="flex items-center gap-4 text-tertiary uppercase tracking-widest text-xs font-semibold">
+                <span class="w-12 h-px bg-tertiary"></span>
+                CHẾ TÁC THỦ CÔNG TẠI THỤY SĨ
+            </div>
+        </div>
+        
+        <!-- Right Side: Registration Form -->
+        <div class="lg:col-span-7 glass-card p-8 md:p-12 rounded-lg relative overflow-hidden">
+            <!-- Sleek Decorative Light Corner -->
+            <div class="absolute -top-16 -right-16 w-32 h-32 bg-yellow-600/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="mb-10 text-center md:text-left relative z-10">
+                <h2 class="text-3xl font-serif mb-2 text-white">Đăng Ký Thành Viên</h2>
+                <p class="text-yellow-600/70 text-xs font-semibold uppercase tracking-[0.2em]">KIẾN TẠO HÀNH TRÌNH CỦA BẠN</p>
+                
+                <!-- Error Alert Banner -->
+                <div th:if="${error}" class="mt-6 bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded text-xs tracking-wide flex items-center gap-2 justify-center overflow-hidden">
+                    <span class="material-symbols-outlined text-sm flex-shrink-0">error</span>
+                    <span class="break-words min-w-0 flex-1 text-center sm:text-left" th:text="${error}">Đã xảy ra lỗi khi đăng ký.</span>
+                </div>
+            </div>
+            
+            <form class="space-y-6 relative z-10" th:action="@{/dangky}" th:object="${customer}" method="POST">
+                <!-- Name Field -->
+                <div class="relative group">
+                    <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors">Họ và tên</label>
+                    <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 px-0 placeholder:text-gray-400 transition-all premium-input font-body" th:field="*{name}" placeholder="NGUYỄN VĂN A" type="text" required/>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Email Field -->
+                    <div class="relative group">
+                        <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors">Email</label>
+                        <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 px-0 placeholder:text-gray-400 transition-all premium-input font-body" th:field="*{email}" placeholder="EXAMPLE@HOROLOGE.COM" type="email" required/>
+                    </div>
+                    <!-- Phone Field -->
+                    <div class="relative group">
+                        <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors">Số điện thoại</label>
+                        <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 px-0 placeholder:text-gray-400 transition-all premium-input font-body" th:field="*{phone}" placeholder="0901234567" type="tel" pattern="[0-9]{9,11}" title="Số điện thoại chỉ bao gồm chữ số và từ 9 đến 11 ký tự." required/>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Password Field -->
+                    <div class="relative group">
+                        <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors">Mật khẩu</label>
+                        <div class="relative">
+                            <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 pr-10 pl-0 placeholder:text-gray-400 transition-all premium-input font-body" th:field="*{password}" id="password" placeholder="••••••••" type="password" minlength="6" title="Mật khẩu phải từ 6 ký tự trở lên." required/>
+                            <button type="button" onclick="togglePasswordVisibility('password', 'password-toggle-icon')" class="absolute right-0 top-1/2 -translate-y-1/2 text-gray-300 hover:text-white focus:outline-none transition-colors duration-300">
+                                <span id="password-toggle-icon" class="material-symbols-outlined text-lg">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Confirm Password Field -->
+                    <div class="relative group">
+                        <label class="block text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-2 group-focus-within:text-tertiary transition-colors">Xác nhận mật khẩu</label>
+                        <div class="relative">
+                            <input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-white font-semibold py-3 pr-10 pl-0 placeholder:text-gray-400 transition-all premium-input font-body" id="confirm_password" placeholder="••••••••" type="password" required/>
+                            <button type="button" onclick="togglePasswordVisibility('confirm_password', 'confirm-password-toggle-icon')" class="absolute right-0 top-1/2 -translate-y-1/2 text-gray-300 hover:text-white focus:outline-none transition-colors duration-300">
+                                <span id="confirm-password-toggle-icon" class="material-symbols-outlined text-lg">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Terms -->
+                <div class="flex items-start gap-3 pt-2">
+                    <input class="mt-1 bg-transparent border-gray-500 text-yellow-600 rounded-sm focus:ring-yellow-600/20 focus:ring-offset-0 focus:ring-1" id="terms" type="checkbox" required/>
+                    <label class="text-[11px] text-white font-semibold leading-relaxed" for="terms">
+                        Tôi đồng ý với các <a class="text-tertiary hover:underline font-extrabold" href="#">Điều khoản dịch vụ</a> và <a class="text-tertiary hover:underline font-extrabold" href="#">Chính sách bảo mật</a> của Horologé.
+                    </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-bold uppercase tracking-[0.25em] text-xs py-4 rounded-sm hover:from-yellow-500 hover:to-yellow-400 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-yellow-600/10" type="submit">
+                    TẠO TÀI KHOẢN
+                    <span class="material-symbols-outlined text-base font-bold">arrow_right_alt</span>
+                </button>
+                
+                <!-- Back to Login -->
+                <div class="text-center pt-4">
+                    <p class="text-[10px] text-white font-bold uppercase tracking-widest">
+                        Bạn đã có tài khoản?
+                        <a class="text-tertiary font-extrabold ml-2 hover:tracking-[0.25em] transition-all duration-300" th:href="@{/dangnhap}">ĐĂNG NHẬP</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-32 px-16 mt-32 bg-[#0F1115] border-t border-yellow-900/20 flex flex-col items-center gap-12">
+    <div class="flex flex-wrap justify-center gap-12">
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">CERTIFICATE OF AUTHENTICITY</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">SHIPPING &amp; RETURNS</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">PRIVACY POLICY</a>
+        <a class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600 hover:text-yellow-500 hover:tracking-[0.3em] transition-all duration-500" href="#">CONCIERGE</a>
+    </div>
+    <div class="flex gap-8">
+        <span class="material-symbols-outlined text-gray-600 hover:text-tertiary cursor-pointer transition-colors" data-icon="brand_awareness">brand_awareness</span>
+        <span class="material-symbols-outlined text-gray-600 hover:text-tertiary cursor-pointer transition-colors" data-icon="public">public</span>
+        <span class="material-symbols-outlined text-gray-600 hover:text-tertiary cursor-pointer transition-colors" data-icon="diamond">diamond</span>
+    </div>
+    <p class="font-serif text-[10px] tracking-[0.2em] uppercase text-gray-600">© 2024 HOROLOGE LUXURY GUILD. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+    
+    function validatePassword() {
+        if (password.value !== confirmPassword.value) {
+            confirmPassword.setCustomValidity("Mật khẩu xác nhận không khớp.");
+        } else {
+            confirmPassword.setCustomValidity("");
+        }
+    }
+    
+    password.onchange = validatePassword;
+    confirmPassword.onkeyup = validatePassword;
+
+    // Show/Hide password toggle function
+    function togglePasswordVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.textContent = "visibility_off";
+        } else {
+            input.type = "password";
+            icon.textContent = "visibility";
+        }
+    }
+    window.togglePasswordVisibility = togglePasswordVisibility;
+</script>
+</body>
+</html>
